@@ -41,7 +41,7 @@ export const siteConfig = {
   url: siteUrl,
   locale: "en_US",
   language: "en",
-  title: "STRATA AI Technologies | Software, Websites & Business Automation",
+  title: "STRATA AI Technologies",
   tagline: "Smart Software & Websites Built for Growing Businesses.",
   description:
     "STRATA Technologies builds custom software, websites, mobile apps, and automated tools that help businesses save time, work better, and reach more customers.",

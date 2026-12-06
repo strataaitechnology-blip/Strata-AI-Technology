@@ -12,7 +12,7 @@ export function LogoMark({ className }: { className?: string }) {
       alt=""
       width={32}
       height={32}
-      className={cn("h-8 w-8 shrink-0 rounded-[22%]", className)}
+      className={cn("h-8 w-8 shrink-0 object-contain", className)}
     />
   );
 }

@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: { absolute: "STRATA AI Technologies" },
   robots: { index: false, follow: false },
 };
 

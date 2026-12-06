@@ -25,11 +25,11 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataOptions = {}): Metadata {
   const url = absoluteUrl(path);
-  const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.title;
+  const fullTitle = siteConfig.name;
   const image = absoluteUrl("/opengraph-image");
 
   return {
-    title: title ? title : { absolute: siteConfig.title },
+    title: { absolute: siteConfig.name },
     description,
     alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: false } : undefined,
