@@ -78,44 +78,29 @@ export function Logo({
         priority={variant === "light"}
         className="h-9 w-auto shrink-0 object-contain object-left"
       />
-      <span className={cn("flex flex-col", variant === "dark" ? "w-max" : "min-w-0 justify-center")}>
+      <span className="flex w-max flex-col">
         <Image
           src={wordmark.src}
           alt="STRATA"
           width={wordmark.width}
           height={wordmark.height}
           priority={variant === "light"}
-          className={
-            variant === "dark"
-              ? "block h-[1.2rem] w-auto max-w-none shrink-0"
-              : "h-[1.15rem] w-auto max-w-[148px] object-contain object-left sm:h-[1.25rem] sm:max-w-[168px]"
-          }
+          className="block h-[1.15rem] w-auto max-w-none shrink-0 sm:h-[1.25rem]"
         />
-        {variant === "dark" ? (
-          <span
-            className={cn(
-              "mt-1 flex w-full items-baseline font-display text-[0.58rem] font-semibold leading-none text-foreground sm:text-[0.62rem]",
-              compact && "max-[380px]:hidden"
-            )}
-            aria-hidden="true"
-          >
-            <span className="mr-[0.35em] shrink-0 text-accent-text">AI</span>
-            <span className="flex min-w-0 flex-1 justify-between">
-              {Array.from("Technologies").map((letter, index) => (
-                <span key={`${letter}-${index}`}>{letter}</span>
-              ))}
-            </span>
+        <span
+          className={cn(
+            "mt-1 flex w-full items-baseline font-display text-[0.58rem] font-semibold leading-none text-foreground sm:text-[0.62rem]",
+            compact && "max-[380px]:hidden"
+          )}
+          aria-hidden="true"
+        >
+          <span className="mr-[0.75em] shrink-0 text-accent-text">AI</span>
+          <span className="flex min-w-0 flex-1 justify-between">
+            {Array.from("Technologies").map((letter, index) => (
+              <span key={`${letter}-${index}`}>{letter}</span>
+            ))}
           </span>
-        ) : (
-          <span
-            className={cn(
-              "mt-1 whitespace-nowrap font-display text-[0.68rem] font-semibold leading-none tracking-[0.08em] text-foreground",
-              compact && "max-[380px]:hidden"
-            )}
-          >
-            <span className="text-accent-text">AI</span> Technologies
-          </span>
-        )}
+        </span>
       </span>
     </Link>
   );
