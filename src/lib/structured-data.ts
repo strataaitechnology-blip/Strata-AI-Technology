@@ -21,7 +21,7 @@ export function organizationJsonLd() {
     "@id": ORG_ID,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: absoluteUrl("/logo.svg"),
+    logo: absoluteUrl("/logo.png"),
     description: siteConfig.description,
     ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(email || phone

@@ -7,7 +7,7 @@ import { TechnicalGridBackground } from "@/components/ui/enterprise-motifs";
 
 export function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden bg-background">
+    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden bg-background" suppressHydrationWarning>
       {/* Precision technical grid background */}
       <TechnicalGridBackground />
 
@@ -17,6 +17,7 @@ export function Hero() {
             <h1
               id="hero-heading"
               className="text-[clamp(2.15rem,3.8vw,3.5rem)] font-extrabold leading-[1.14] tracking-[-0.03em] text-primary"
+              suppressHydrationWarning
             >
               You Imagine It,{" "}
               <span className="highlight-accent text-primary">We Build It</span>

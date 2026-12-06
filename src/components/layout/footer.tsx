@@ -29,6 +29,7 @@ function SocialItem({ link }: { link: SocialLink }) {
         rel="noopener noreferrer"
         aria-label={`${link.label} (opens in a new tab)`}
         className={`${box} border-border text-muted hover:border-accent hover:text-accent`}
+        suppressHydrationWarning
       >
         <Icon className="h-4 w-4" />
       </a>
@@ -42,6 +43,7 @@ function SocialItem({ link }: { link: SocialLink }) {
       title={`Placeholder: add the ${link.label} URL in src/config/social.ts`}
       data-placeholder="social-link"
       className={`${box} cursor-not-allowed border-dashed border-border text-subtle/60`}
+      suppressHydrationWarning
     >
       <Icon className="h-4 w-4" />
     </span>
@@ -80,8 +82,8 @@ function FooterColumn({
   }
 
   return (
-    <nav aria-label={title}>
-      <h2 className="text-xs font-semibold tracking-[0.12em] uppercase text-foreground">
+    <nav aria-label={title} suppressHydrationWarning>
+      <h2 className="text-xs font-semibold tracking-[0.12em] uppercase text-foreground" suppressHydrationWarning>
         {title}
       </h2>
       <ul className="mt-5 space-y-3">
@@ -91,6 +93,7 @@ function FooterColumn({
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
               className="text-sm text-muted transition-colors hover:text-accent cursor-pointer"
+              suppressHydrationWarning
             >
               {link.label}
             </Link>
@@ -106,12 +109,12 @@ export function Footer() {
 
   return (
     /* force-dark = Deep Navy #0A1929 background */
-    <footer className="force-dark border-t border-border">
+    <footer className="force-dark border-t border-border" suppressHydrationWarning>
       <Container className="pb-10 pt-16 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
           <div className="max-w-sm">
-            <Logo compact={false} />
-            <p className="mt-5 text-sm leading-relaxed text-muted">
+            <Logo compact={false} variant="dark" />
+            <p className="mt-5 text-sm leading-relaxed text-muted" suppressHydrationWarning>
               {siteConfig.footerDescription}
             </p>
             <ul

@@ -70,6 +70,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{document.documentElement.classList.remove('dark');localStorage.removeItem('strata-theme');localStorage.setItem('strata-theme','light');}catch(e){}`,
           }}
         />
+        {process.env.NODE_ENV !== "production" ? (
+          <script
+            id="strip-cursor-refs"
+            dangerouslySetInnerHTML={{
+              __html: `(function(){var n='data-cursor-ref';function c(e){if(e&&e.removeAttribute&&e.hasAttribute&&e.hasAttribute(n))e.removeAttribute(n)}var o=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i];if(r.type==='attributes'&&r.attributeName===n)c(r.target);for(var j=0;j<r.addedNodes.length;j++){var el=r.addedNodes[j];if(!el||el.nodeType!==1)continue;c(el);if(el.querySelectorAll)el.querySelectorAll('['+n+']').forEach(c)}}});o.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:[n]});addEventListener('DOMContentLoaded',function(){setTimeout(function(){o.disconnect()},2500)});})();`,
+            }}
+          />
+        ) : null}
       </head>
       <body className="min-h-dvh antialiased bg-background text-foreground" suppressHydrationWarning>
         <ThemeProvider>

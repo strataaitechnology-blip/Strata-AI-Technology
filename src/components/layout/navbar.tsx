@@ -143,6 +143,7 @@ export function Navbar() {
           ? "border-b border-border bg-[var(--header-bg)] backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       )}
+      suppressHydrationWarning
     >
       <Container
         className={cn(
@@ -179,7 +180,7 @@ export function Navbar() {
                     onClick={(e) => handleNavClick(e, item.href)}
                     aria-current={isSectionActive ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-9 items-center rounded-lg px-3 text-sm transition-all duration-200 cursor-pointer",
+                      "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
                       isSectionActive
                         ? "font-semibold text-accent-text bg-accent-soft"
                         : "font-medium text-muted hover:text-foreground hover:bg-surface"
