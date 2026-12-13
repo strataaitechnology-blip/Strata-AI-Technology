@@ -1,18 +1,28 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/utils";
+import { productionSiteUrl } from "@/config/site";
 
-const staticRoutes: Array<{ path: string; priority: number }> = [
-  { path: "/", priority: 1 },
-  { path: "/privacy-policy", priority: 0.3 },
-  { path: "/terms-and-conditions", priority: 0.3 },
+/** Public, indexable routes. Hash sections on the homepage are not separate URLs. */
+const staticRoutes: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}> = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.3 },
 ];
+
+function canonicalUrl(path: string): string {
+  return path === "/" ? productionSiteUrl : `${productionSiteUrl}${path}`;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return staticRoutes.map(({ path, priority }) => ({
-    url: absoluteUrl(path),
+  return staticRoutes.map(({ path, changeFrequency, priority }) => ({
+    url: canonicalUrl(path),
     lastModified,
+    changeFrequency,
     priority,
   }));
 }

@@ -7,32 +7,48 @@
  * placeholder — it is never invented and never emitted in structured data.
  */
 
-const FALLBACK_URL = "http://localhost:3000";
+const PRODUCTION_URL = "https://www.strataaitechnologies.com";
+const LOCAL_URL = "http://localhost:3000";
 
 function readEnv(value: string | undefined): string | null {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
 }
 
-function resolveSiteUrl(): string {
-  const raw = readEnv(process.env.NEXT_PUBLIC_SITE_URL);
-  if (!raw) {
-    if (process.env.NODE_ENV === "production") {
-      console.warn(
-        "[STRATA] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, sitemap and " +
-          "structured data will point to http://localhost:3000. Set it before deploying."
-      );
-    }
-    return FALLBACK_URL;
-  }
+function isLocalHost(hostname: string): boolean {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+}
+
+function normalizeOrigin(raw: string): string | null {
   try {
-    return new URL(raw).origin;
+    const parsed = new URL(raw.includes("://") ? raw : `https://${raw}`);
+    const hostname = parsed.hostname.replace(/^www\./, "");
+    if (hostname === "strataaitechnologies.com") {
+      return PRODUCTION_URL;
+    }
+    return parsed.origin;
   } catch {
-    console.warn(`[STRATA] NEXT_PUBLIC_SITE_URL ("${raw}") is not a valid URL.`);
-    return FALLBACK_URL;
+    return null;
   }
 }
 
+function resolveSiteUrl(): string {
+  const fromEnv = readEnv(process.env.NEXT_PUBLIC_SITE_URL);
+  const normalized = fromEnv ? normalizeOrigin(fromEnv) : null;
+  const localDev = process.env.NODE_ENV !== "production";
+
+  if (normalized) {
+    const hostname = new URL(normalized).hostname;
+    if (!localDev && isLocalHost(hostname)) {
+      return PRODUCTION_URL;
+    }
+    return normalized;
+  }
+
+  return localDev ? LOCAL_URL : PRODUCTION_URL;
+}
+
+export const productionSiteUrl = PRODUCTION_URL;
 export const siteUrl = resolveSiteUrl();
 
 export const siteConfig = {
