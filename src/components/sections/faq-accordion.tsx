@@ -3,16 +3,17 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Plus } from "lucide-react";
-import { faqs } from "@/data/faqs";
+import { faqs as allFaqs } from "@/data/faqs";
 import { cn } from "@/lib/utils";
+import type { Faq } from "@/types";
 
 /** Accessible accordion with modern rounded cards and animated toggle */
-export function FaqAccordion() {
-  const [openId, setOpenId] = useState<string | null>(faqs[0].id);
+export function FaqAccordion({ items = allFaqs }: { items?: Faq[] }) {
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
     <ul className="space-y-3.5">
-      {faqs.map((faq) => {
+      {items.map((faq) => {
         const open = faq.id === openId;
         return (
           <li

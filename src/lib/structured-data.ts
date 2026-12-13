@@ -107,6 +107,53 @@ export function serviceListJsonLd(
   };
 }
 
+export function mediaUrl(path: string): string {
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return canonicalUrl(path);
+}
+
+export function blogListJsonLd(posts: Array<{ title: string; slug: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${siteConfig.name} Insights & Blogs`,
+    url: canonicalUrl("/blogs"),
+    publisher: { "@id": organizationId },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: canonicalUrl(`/blogs/${post.slug}`),
+    })),
+  };
+}
+
+export function blogPostJsonLd(post: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  coverUrl: string;
+  pdfUrl: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    url: canonicalUrl(`/blogs/${post.slug}`),
+    image: mediaUrl(post.coverUrl),
+    associatedMedia: {
+      "@type": "MediaObject",
+      encodingFormat: "application/pdf",
+      contentUrl: mediaUrl(post.pdfUrl),
+    },
+    publisher: { "@id": organizationId },
+    author: { "@id": organizationId },
+    mainEntityOfPage: canonicalUrl(`/blogs/${post.slug}`),
+  };
+}
+
 /** Serialise JSON-LD safely for use inside a <script> tag. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

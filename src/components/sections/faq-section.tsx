@@ -24,7 +24,7 @@ export function FaqSection({ showContactLink = true }: { showContactLink?: boole
           />
           {showContactLink ? (
             <div className="mt-8">
-              <ButtonLink href="/#contact" variant="secondary" className="gap-2">
+              <ButtonLink href="/contact" variant="secondary" className="gap-2">
                 <span>Have a Question? Contact Our Team</span>
                 <ArrowRight className="h-4 w-4" />
               </ButtonLink>

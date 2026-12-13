@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 export interface NavItem {
   label: string;
   href: string;
+  children?: NavItem[];
 }
 
 /* ── Services ───────────────────────────────────────────── */
@@ -131,10 +132,19 @@ export interface Testimonial {
   isPlaceholder: boolean;
 }
 
+export type FaqCategory =
+  | "General Company Questions"
+  | "Services"
+  | "AI & Automation"
+  | "Development Process"
+  | "Projects & Pricing"
+  | "Support & Maintenance";
+
 export interface Faq {
   id: string;
   question: string;
   answer: string;
+  category: FaqCategory;
 }
 
 /* ── Process / principles ───────────────────────────────── */
@@ -189,10 +199,45 @@ export interface SocialLink {
   href: string | null;
 }
 
+/* ── Blogs ──────────────────────────────────────────────── */
+export const BLOG_CATEGORIES = [
+  "AI",
+  "Machine Learning",
+  "Technology",
+  "Research",
+  "Software",
+  "Business",
+] as const;
+
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  description: string;
+  category: BlogCategory | string;
+  publishedAt: string;
+  coverUrl: string;
+  pdfUrl: string;
+}
+
 /* ── Legal ──────────────────────────────────────────────── */
+export interface LegalTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface LegalSection {
   id: string;
   title: string;
-  paragraphs: string[];
+  paragraphs?: string[];
   list?: string[];
+  table?: LegalTable;
+  subsections?: Array<{
+    id: string;
+    title: string;
+    paragraphs?: string[];
+    list?: string[];
+    table?: LegalTable;
+  }>;
 }

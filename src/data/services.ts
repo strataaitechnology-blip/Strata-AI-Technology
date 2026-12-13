@@ -43,7 +43,7 @@ export const services: Service[] = [
   {
     id: "software-development",
     title: "Custom Business Software",
-    pageHref: "/services/custom-software-development",
+    pageHref: "/services/custom-software",
     summary:
       "We build software shaped around how your business actually works, replacing disorganized spreadsheets with one simple, reliable system.",
     icon: Braces,

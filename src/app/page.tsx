@@ -30,7 +30,7 @@ export default function HomePage() {
       <ProcessSection />
       <TeamSection />
       <FaqSection />
-      <CtaBand />
+      <CtaBand exploreHref="/services" contactHref="/#contact" />
       <ContactSection />
     </>
   );

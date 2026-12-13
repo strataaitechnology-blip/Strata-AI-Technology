@@ -2,7 +2,7 @@ import type { ServicePage } from "@/types";
 
 export const servicePages: ServicePage[] = [
   {
-    slug: "custom-software-development",
+    slug: "custom-software",
     title: "Custom Software Development",
     metaDescription:
       "Custom business software from STRATA AI Technologies. Replace spreadsheets with systems for orders, inventory, teams, and reporting.",
@@ -163,7 +163,7 @@ export const servicePages: ServicePage[] = [
         description: "Options to keep the site online and patched after it goes live.",
       },
     ],
-    relatedSlugs: ["mobile-app-development", "custom-software-development", "ai-solutions"],
+    relatedSlugs: ["mobile-app-development", "custom-software", "ai-solutions"],
   },
   {
     slug: "mobile-app-development",
@@ -241,7 +241,7 @@ export const servicePages: ServicePage[] = [
         description: "Help preparing the app for the public stores you choose to use.",
       },
     ],
-    relatedSlugs: ["web-development", "custom-software-development", "business-automation"],
+    relatedSlugs: ["web-development", "custom-software", "business-automation"],
   },
   {
     slug: "ai-solutions",
@@ -319,7 +319,7 @@ export const servicePages: ServicePage[] = [
         description: "Review steps so important messages and actions are not sent blindly.",
       },
     ],
-    relatedSlugs: ["business-automation", "custom-software-development", "web-development"],
+    relatedSlugs: ["business-automation", "custom-software", "web-development"],
   },
   {
     slug: "business-automation",
@@ -397,7 +397,7 @@ export const servicePages: ServicePage[] = [
         description: "Human sign-off on steps that should not run unattended.",
       },
     ],
-    relatedSlugs: ["ai-solutions", "custom-software-development", "web-development"],
+    relatedSlugs: ["ai-solutions", "custom-software", "web-development"],
   },
 ];
 

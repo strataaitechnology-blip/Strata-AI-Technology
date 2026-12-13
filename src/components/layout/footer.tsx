@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui/logo";
 import { FacebookIcon, InstagramIcon, LinkedinIcon, XIcon } from "@/components/ui/social-icons";
 import { socialLinks } from "@/config/social";
 import { siteConfig } from "@/config/site";
-import { footerServiceLinks, legalNav, mainNav } from "@/data/navigation";
+import { footerNav, footerServiceLinks, legalNav } from "@/data/navigation";
 import type { SocialLink } from "@/types";
 
 const socialIcons = {
@@ -137,7 +137,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            <FooterColumn title="Navigation" links={mainNav} />
+            <FooterColumn title="Navigation" links={footerNav} />
             <FooterColumn title="Services" links={footerServiceLinks} />
             <FooterColumn title="Legal" links={legalNav} />
           </div>

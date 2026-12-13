@@ -1,12 +1,86 @@
-import { TriangleAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { LEGAL_REVIEW_NOTICE } from "@/data/legal";
 import { siteConfig } from "@/config/site";
-import { formatDate } from "@/lib/utils";
-import type { LegalSection } from "@/types";
+import type { LegalSection, LegalTable } from "@/types";
 
 interface LegalDocumentProps {
   sections: LegalSection[];
+}
+
+function formatLegalDate(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function LegalTableView({ table }: { table: LegalTable }) {
+  return (
+    <div className="relative z-10 overflow-x-auto overflow-hidden rounded-xl border border-border bg-card">
+      <table className="w-full min-w-[28rem] border-separate border-spacing-0 text-left text-sm">
+        <thead>
+          <tr>
+            {table.headers.map((header) => (
+              <th
+                key={header}
+                scope="col"
+                className="bg-surface px-4 py-3 font-semibold text-primary"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.join("|")} className="align-top">
+              {row.map((cell, index) => (
+                <td
+                  key={`${row[0]}-${index}`}
+                  className="border-t border-border bg-card px-4 py-3 text-muted"
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function LegalBlocks({
+  paragraphs,
+  list,
+  table,
+}: {
+  paragraphs?: string[];
+  list?: string[];
+  table?: LegalTable;
+}) {
+  return (
+    <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+      {paragraphs?.map((paragraph, index) => (
+        <p key={`${paragraph.slice(0, 40)}-${index}`}>{paragraph}</p>
+      ))}
+      {list ? (
+        <ul className="space-y-2">
+          {list.map((item, index) => (
+            <li key={`${item.slice(0, 40)}-${index}`} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {table ? <LegalTableView table={table} /> : null}
+    </div>
+  );
 }
 
 /** Renders a long-form legal page with a table of contents. */
@@ -14,7 +88,6 @@ export function LegalDocument({ sections }: LegalDocumentProps) {
   return (
     <section aria-label="Document" className="py-14 sm:py-20">
       <Container className="grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20">
-        {/* Sticky table of contents — teal hover on links */}
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-28">
             <p className="text-xs font-semibold tracking-[0.1em] uppercase text-primary">
@@ -35,24 +108,15 @@ export function LegalDocument({ sections }: LegalDocumentProps) {
           </div>
         </nav>
 
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <p className="text-xs text-muted">
-            Last updated: {formatDate(siteConfig.legal.lastUpdated)}
+            Effective Date: {formatLegalDate(siteConfig.legal.effectiveDate)}
+          </p>
+          <p className="mt-1 text-xs text-muted">
+            Last Updated: {formatLegalDate(siteConfig.legal.lastUpdated)}
           </p>
 
-          {/* Notice banner — uses accent-soft teal background */}
-          <p
-            role="note"
-            className="mt-5 flex items-start gap-3 border border-accent/25 bg-accent-soft px-4 py-3.5 text-sm text-foreground"
-          >
-            <TriangleAlert
-              className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
-              aria-hidden="true"
-            />
-            {LEGAL_REVIEW_NOTICE}
-          </p>
-
-          <div className="mt-12 space-y-10">
+          <div className="mt-12 space-y-12">
             {sections.map((section) => (
               <section
                 key={section.id}
@@ -61,32 +125,48 @@ export function LegalDocument({ sections }: LegalDocumentProps) {
               >
                 <h2
                   id={`${section.id}-title`}
-                  className="text-lg font-semibold text-primary"
+                  className="text-lg font-semibold text-primary sm:text-xl"
                 >
                   {section.title}
                 </h2>
-                <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                  {section.list ? (
-                    <ul className="space-y-2">
-                      {section.list.map((item) => (
-                        <li key={item} className="flex gap-3">
-                          {/* Teal bullet dot */}
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+                <LegalBlocks
+                  paragraphs={section.paragraphs}
+                  list={section.list}
+                  table={section.table}
+                />
+                {section.subsections?.map((subsection) => (
+                  <section
+                    key={subsection.id}
+                    id={subsection.id}
+                    aria-labelledby={`${subsection.id}-title`}
+                    className="mt-8"
+                  >
+                    <h3
+                      id={`${subsection.id}-title`}
+                      className="text-base font-semibold text-primary"
+                    >
+                      {subsection.title}
+                    </h3>
+                    <LegalBlocks
+                      paragraphs={subsection.paragraphs}
+                      list={subsection.list}
+                      table={subsection.table}
+                    />
+                  </section>
+                ))}
               </section>
             ))}
           </div>
+
+          <p className="mt-14">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent-text transition-colors hover:text-accent-hover"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Return to the main website
+            </Link>
+          </p>
         </div>
       </Container>
     </section>

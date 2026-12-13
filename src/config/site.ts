@@ -88,9 +88,9 @@ export const siteConfig = {
     city: "Islamabad, Pakistan",
   },
 
-  /** Legal pages. Replace the bracketed placeholders in /src/data/legal.ts. */
   legal: {
-    lastUpdated: "2026-09-21",
+    effectiveDate: "2026-12-13",
+    lastUpdated: "2026-12-13",
   },
 } as const;
 

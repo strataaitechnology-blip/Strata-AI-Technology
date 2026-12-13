@@ -17,7 +17,7 @@ export const capabilities: Capability[] = [
     description: "We create software designed around how your company operates, replacing messy spreadsheets with one simple, organized system.",
     icon: Lightbulb,
     highlights: ["Internal Management Tools", "Order & Inventory Systems", "Custom Client Dashboards"],
-    href: "/services/custom-software-development",
+    href: "/services/custom-software",
   },
   {
     id: "automation",

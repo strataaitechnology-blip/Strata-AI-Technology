@@ -14,18 +14,31 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.56.1", "localhost:3000", "127.0.0.1:3000"],
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+      { protocol: "https", hostname: "*.blob.vercel-storage.com" },
+    ],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/blogs/:path*.pdf",
+        headers: [
+          ...securityHeaders,
+          { key: "Content-Disposition", value: "inline" },
+          { key: "Content-Type", value: "application/pdf" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [
-      { source: "/about", destination: "/#about", permanent: false },
-      { source: "/solutions", destination: "/#solutions", permanent: false },
-      { source: "/portfolio", destination: "/#portfolio", permanent: false },
-      { source: "/team", destination: "/#team", permanent: false },
-      { source: "/faq", destination: "/#faq", permanent: false },
-      { source: "/contact", destination: "/#contact", permanent: false },
+      {
+        source: "/services/custom-software-development",
+        destination: "/services/custom-software",
+        permanent: true,
+      },
     ];
   },
 };

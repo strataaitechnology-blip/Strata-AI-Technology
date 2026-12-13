@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { mainNav, primaryCta } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import type { NavItem } from "@/types";
 
 function subscribeToScroll(callback: () => void) {
   window.addEventListener("scroll", callback, { passive: true });
@@ -18,16 +19,95 @@ function subscribeToScroll(callback: () => void) {
 const getScrolled = () => window.scrollY > 12;
 const getServerScrolled = () => false;
 
-const sectionIds = [
-  "hero",
-  "about",
-  "services",
-  "solutions",
-  "portfolio",
-  "team",
-  "faq",
-  "contact",
-];
+function isActivePath(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function DesktopItem({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: NavItem;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const active = isActivePath(pathname, item.href);
+  const hasChildren = Boolean(item.children?.length);
+
+  return (
+    <li
+      className="relative"
+      onMouseEnter={() => hasChildren && setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      {hasChildren ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="true"
+          className={cn(
+            "relative inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
+            active
+              ? "font-semibold text-accent-text bg-accent-soft"
+              : "font-medium text-muted hover:text-foreground hover:bg-surface"
+          )}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {item.label}
+          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+        </button>
+      ) : (
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          aria-current={active ? "page" : undefined}
+          className={cn(
+            "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
+            active
+              ? "font-semibold text-accent-text bg-accent-soft"
+              : "font-medium text-muted hover:text-foreground hover:bg-surface"
+          )}
+        >
+          {item.label}
+        </Link>
+      )}
+
+      {hasChildren ? (
+        <AnimatePresence>
+          {open ? (
+            <m.ul
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.16 }}
+              className="absolute left-0 top-full z-50 min-w-56 rounded-xl border border-border bg-card py-2 shadow-panel"
+            >
+              {item.children?.map((child) => (
+                <li key={child.href}>
+                  <Link
+                    href={child.href}
+                    onClick={onNavigate}
+                    className={cn(
+                      "block px-4 py-2 text-sm transition-colors hover:bg-accent-soft hover:text-accent-text",
+                      isActivePath(pathname, child.href)
+                        ? "font-semibold text-accent-text"
+                        : "text-muted"
+                    )}
+                  >
+                    {child.label}
+                  </Link>
+                </li>
+              ))}
+            </m.ul>
+          ) : null}
+        </AnimatePresence>
+      ) : null}
+    </li>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -40,49 +120,8 @@ export function Navbar() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [activeSection, setActiveSection] = useState<string>("hero");
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
-  // Track active section via IntersectionObserver when on the homepage
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const handleScroll = () => {
-      // If at the very top, hero is active
-      if (window.scrollY < 120) {
-        setActiveSection("hero");
-        return;
-      }
-
-      // If scrolled to bottom, contact is active
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 100
-      ) {
-        setActiveSection("contact");
-        return;
-      }
-
-      const scrollPosition = window.scrollY + 160;
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
-        const element = document.getElementById(id);
-        if (element) {
-          const top = element.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
-
-  // Handle mobile menu body scroll lock & escape key
   useEffect(() => {
     if (!open) return;
 
@@ -107,33 +146,11 @@ export function Navbar() {
     };
   }, [open]);
 
-  // Smooth scroll handler for single-page navigation
-  function handleNavClick(
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) {
-    if (pathname === "/" && href.startsWith("/#")) {
-      e.preventDefault();
-      const id = href.replace("/#", "");
-      const target = document.getElementById(id);
+  useEffect(() => {
+    setMobileServicesOpen(false);
+  }, [pathname]);
 
-      if (id === "hero") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        window.history.replaceState(null, "", "/");
-        setActiveSection("hero");
-      } else if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-        window.history.replaceState(null, "", `#${id}`);
-        setActiveSection(id);
-      }
-
-      setOpenPath(null);
-    } else {
-      setOpenPath(null);
-    }
-  }
-
-  const solid = scrolled || open;
+  const solid = scrolled || open || pathname !== "/";
 
   return (
     <header
@@ -157,50 +174,26 @@ export function Navbar() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
               window.history.replaceState(null, "", "/");
-              setActiveSection("hero");
               setOpenPath(null);
             }
           }}
         />
 
-        {/* Desktop Navigation Links */}
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {mainNav.map((item) => {
-              const targetId = item.href.replace("/#", "");
-              const isSectionActive =
-                pathname === "/"
-                  ? activeSection === targetId
-                  : pathname === item.href;
-
-              return (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    aria-current={isSectionActive ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
-                      isSectionActive
-                        ? "font-semibold text-accent-text bg-accent-soft"
-                        : "font-medium text-muted hover:text-foreground hover:bg-surface"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="flex items-center gap-0.5">
+            {mainNav.map((item) => (
+              <DesktopItem
+                key={item.label}
+                item={item}
+                pathname={pathname}
+                onNavigate={() => setOpenPath(null)}
+              />
+            ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ButtonLink
-            href={primaryCta.href}
-            onClick={(e) => handleNavClick(e, primaryCta.href)}
-            size="sm"
-            className="max-lg:hidden"
-          >
+          <ButtonLink href={primaryCta.href} size="sm" className="max-lg:hidden">
             {primaryCta.label}
           </ButtonLink>
           <button
@@ -221,7 +214,6 @@ export function Navbar() {
         </div>
       </Container>
 
-      {/* Mobile Drawer Navigation */}
       <AnimatePresence>
         {open ? (
           <m.div
@@ -236,30 +228,63 @@ export function Navbar() {
               <nav aria-label="Mobile">
                 <ul className="space-y-1">
                   {mainNav.map((item) => {
-                    const targetId = item.href.replace("/#", "");
-                    const isSectionActive =
-                      pathname === "/"
-                        ? activeSection === targetId
-                        : pathname === item.href;
+                    const active = isActivePath(pathname, item.href);
+                    if (item.children?.length) {
+                      return (
+                        <li key={item.label}>
+                          <button
+                            type="button"
+                            aria-expanded={mobileServicesOpen}
+                            onClick={() => setMobileServicesOpen((value) => !value)}
+                            className={cn(
+                              "flex min-h-12 w-full items-center justify-between border-b border-border py-3 text-lg font-medium tracking-tight",
+                              active ? "text-accent-text font-bold" : "text-foreground"
+                            )}
+                          >
+                            {item.label}
+                            <ChevronDown
+                              className={cn(
+                                "h-4 w-4 transition-transform",
+                                mobileServicesOpen && "rotate-180"
+                              )}
+                            />
+                          </button>
+                          {mobileServicesOpen ? (
+                            <ul className="mb-2 ml-3 border-l border-border pl-4">
+                              {item.children.map((child) => (
+                                <li key={child.href}>
+                                  <Link
+                                    href={child.href}
+                                    onClick={() => setOpenPath(null)}
+                                    className={cn(
+                                      "flex min-h-11 items-center text-base",
+                                      isActivePath(pathname, child.href)
+                                        ? "font-semibold text-accent-text"
+                                        : "text-muted"
+                                    )}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </li>
+                      );
+                    }
 
                     return (
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          onClick={(e) => handleNavClick(e, item.href)}
-                          aria-current={isSectionActive ? "page" : undefined}
+                          onClick={() => setOpenPath(null)}
+                          aria-current={active ? "page" : undefined}
                           className={cn(
                             "flex min-h-12 items-center justify-between border-b border-border py-3 text-lg font-medium tracking-tight cursor-pointer",
-                            isSectionActive ? "text-accent-text font-bold" : "text-foreground"
+                            active ? "text-accent-text font-bold" : "text-foreground"
                           )}
                         >
                           {item.label}
-                          {isSectionActive ? (
-                            <span
-                              aria-hidden="true"
-                              className="h-2 w-2 rounded-full bg-accent"
-                            />
-                          ) : null}
                         </Link>
                       </li>
                     );
@@ -270,7 +295,7 @@ export function Navbar() {
               <div className="mt-8 flex flex-col gap-4">
                 <ButtonLink
                   href={primaryCta.href}
-                  onClick={(e) => handleNavClick(e, primaryCta.href)}
+                  onClick={() => setOpenPath(null)}
                   size="lg"
                   className="w-full justify-center"
                 >

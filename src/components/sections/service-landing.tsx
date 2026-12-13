@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { processSteps } from "@/data/process";
 import { relatedServicePages, servicePagePath } from "@/data/service-pages";
 import {
   breadcrumbJsonLd,
@@ -56,7 +57,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
             ))}
           </div>
           <div className="mt-8">
-            <ButtonLink href="/#contact" size="lg">
+            <ButtonLink href="/contact" size="lg">
               <span>Start Your Project</span>
               <ArrowRight className="h-4 w-4" />
             </ButtonLink>
@@ -140,6 +141,26 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
               </li>
             ))}
           </ul>
+        </Container>
+      </Section>
+
+      <Section labelledBy="approach-heading">
+        <Container>
+          <h2
+            id="approach-heading"
+            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+          >
+            Our development approach
+          </h2>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {processSteps.map((step) => (
+              <li key={step.id} className="rounded-2xl border border-border bg-card p-5">
+                <p className="font-mono text-xs font-bold text-accent-text">{step.step}</p>
+                <h3 className="mt-2 text-base font-bold text-primary">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </Section>
 

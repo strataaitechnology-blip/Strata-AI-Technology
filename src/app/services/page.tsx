@@ -78,7 +78,7 @@ export default function ServicesIndexPage() {
         </Container>
       </Section>
 
-      <CtaBand exploreHref="/services/custom-software-development" />
+      <CtaBand exploreHref="/services/custom-software" />
     </>
   );
 }
