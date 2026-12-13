@@ -20,6 +20,7 @@ export const services: Service[] = [
   {
     id: "web-development",
     title: "Web & App Development",
+    pageHref: "/services/web-development",
     summary:
       "We build fast, professional websites and mobile apps that make it easy for customers to find you, explore your services, and place orders.",
     icon: Globe,
@@ -42,6 +43,7 @@ export const services: Service[] = [
   {
     id: "software-development",
     title: "Custom Business Software",
+    pageHref: "/services/custom-software-development",
     summary:
       "We build software shaped around how your business actually works, replacing disorganized spreadsheets with one simple, reliable system.",
     icon: Braces,
@@ -63,6 +65,7 @@ export const services: Service[] = [
   {
     id: "agentic-ai",
     title: "Business Automation",
+    pageHref: "/services/business-automation",
     summary:
       "We help businesses save time by connecting everyday software tools and eliminating repetitive manual paperwork and data entry.",
     icon: Bot,
@@ -85,6 +88,7 @@ export const services: Service[] = [
   {
     id: "ai-based-systems",
     title: "AI Solutions & Smart Tools",
+    pageHref: "/services/ai-solutions",
     summary:
       "We create smart tools that reduce repetitive work, answer customer inquiries around the clock, and help your team make faster, better decisions.",
     icon: Cpu,
@@ -106,6 +110,7 @@ export const services: Service[] = [
   {
     id: "ui-ux-design",
     title: "UI/UX & Product Design",
+    pageHref: "/services",
     summary:
       "We design clean, intuitive screens that make it easy and enjoyable for customers to navigate, understand, and use your digital products.",
     icon: PenTool,

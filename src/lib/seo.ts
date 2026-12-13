@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
-import { absoluteUrl } from "@/lib/utils";
+import { productionSiteUrl, siteConfig } from "@/config/site";
 
 interface BuildMetadataOptions {
   /** Page title without the site name. Omit for the homepage. */
@@ -9,6 +8,11 @@ interface BuildMetadataOptions {
   /** Site-relative path used for the canonical URL, e.g. "/about". */
   path?: string;
   noIndex?: boolean;
+}
+
+function publicUrl(path = "/"): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized === "/" ? productionSiteUrl : `${productionSiteUrl}${normalized}`;
 }
 
 /**
@@ -24,12 +28,13 @@ export function buildMetadata({
   path = "/",
   noIndex = false,
 }: BuildMetadataOptions = {}): Metadata {
-  const url = absoluteUrl(path);
-  const fullTitle = siteConfig.name;
-  const image = absoluteUrl("/opengraph-image");
+  const url = publicUrl(path);
+  const isHome = path === "/";
+  const fullTitle = isHome || !title ? siteConfig.title : `${title} | ${siteConfig.name}`;
+  const image = `${productionSiteUrl}/opengraph-image`;
 
   return {
-    title: { absolute: siteConfig.name },
+    title: isHome || !title ? { absolute: siteConfig.title } : title,
     description,
     alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: false } : undefined,

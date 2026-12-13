@@ -62,7 +62,16 @@ function ServiceDetail({ service }: { service: Service }) {
         </div>
       )}
 
-      <div className="mt-7 pt-4 border-t border-border">
+      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-border">
+        {service.pageHref ? (
+          <Link
+            href={service.pageHref}
+            className="inline-flex items-center gap-2 text-xs font-bold text-accent-text underline-offset-4 transition-colors hover:text-accent hover:underline cursor-pointer"
+          >
+            <span>View {service.title} page</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        ) : null}
         <Link
           href="/#contact"
           onClick={(e) => {
@@ -74,7 +83,7 @@ function ServiceDetail({ service }: { service: Service }) {
           }}
           className="inline-flex items-center gap-2 text-xs font-bold text-accent-text underline-offset-4 transition-colors hover:text-accent hover:underline cursor-pointer"
         >
-          <span>Discuss {service.title} with Our Team</span>
+          <span>Discuss this with our team</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

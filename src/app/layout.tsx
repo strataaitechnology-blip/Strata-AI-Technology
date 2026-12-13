@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { BackgroundStickers } from "@/components/ui/background-stickers";
-import { siteConfig } from "@/config/site";
+import { productionSiteUrl, siteConfig } from "@/config/site";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -24,10 +24,10 @@ const body = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(productionSiteUrl),
   title: {
-    default: siteConfig.name,
-    template: siteConfig.name,
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    url: productionSiteUrl,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     title: siteConfig.title,

@@ -16,7 +16,7 @@ export type ServiceVisualId =
   | "ai-systems";
 
 export interface Service {
-  /** URL-safe id, also used as the anchor on /services (e.g. #agentic-ai). */
+  /** URL-safe id, also used as the homepage services anchor (e.g. #agentic-ai). */
   id: string;
   title: string;
   summary: string;
@@ -26,6 +26,23 @@ export interface Service {
   /** Optional named tools or sub-services with a short description. */
   tools?: { name: string; description: string }[];
   featured?: boolean;
+  /** Dedicated landing page, when one exists. */
+  pageHref?: string;
+}
+
+export interface ServicePage {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  heroDescription: string;
+  intro: string[];
+  benefitsHeading: string;
+  benefits: { title: string; description: string }[];
+  useCasesHeading: string;
+  useCases: { title: string; description: string }[];
+  deliverablesHeading: string;
+  deliverables: { name: string; description: string }[];
+  relatedSlugs: string[];
 }
 
 export interface FlowStep {

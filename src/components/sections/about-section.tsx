@@ -38,7 +38,7 @@ export function AboutSection({ showLink = false }: { showLink?: boolean }) {
                   Turning Ideas Into Practical Digital Solutions.
                 </h4>
                 <p className="text-sm leading-relaxed text-muted">
-                  We design and build custom websites, mobile apps, and business software tailored to your specific needs. Whether you want to attract more customers or eliminate hours of manual work, we make technology simple, dependable, and effective.
+                  Based in Islamabad, we design and build custom websites, mobile apps, and business software for Pakistani businesses and for clients in the USA, the UK, Europe, and beyond. Whether you want to attract more customers or eliminate hours of manual work, we make technology simple, dependable, and effective.
                 </p>
 
                 <div className="pt-2 flex flex-wrap gap-2 font-mono text-xs">
@@ -119,7 +119,7 @@ export function AboutSection({ showLink = false }: { showLink?: boolean }) {
 
             {showLink ? (
               <div className="mt-9">
-                <ButtonLink href="/#services" variant="secondary" className="gap-2">
+                <ButtonLink href="/services" variant="secondary" className="gap-2">
                   <span>Explore Our Services</span>
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>

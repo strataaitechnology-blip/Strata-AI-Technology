@@ -6,7 +6,11 @@ import { Container } from "@/components/ui/container";
 /**
  * Closing CTA — High-impact Deep Midnight Navy panel with vibrant blue glow.
  */
-export function CtaBand() {
+export function CtaBand({
+  exploreHref = "/#services",
+}: {
+  exploreHref?: string;
+}) {
   return (
     <section aria-labelledby="cta-heading" className="pb-20 sm:pb-24 lg:pb-32">
       <Container>
@@ -48,7 +52,7 @@ export function CtaBand() {
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
                 <ButtonLink
-                  href="/#services"
+                  href={exploreHref}
                   variant="secondary"
                   size="lg"
                   className="border-border-strong bg-card/60 text-foreground hover:border-accent hover:text-accent-text"

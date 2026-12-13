@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { productionSiteUrl } from "@/config/site";
+import { servicePagePath, servicePages } from "@/data/service-pages";
 
 /** Public, indexable routes. Hash sections on the homepage are not separate URLs. */
 const staticRoutes: Array<{
@@ -8,6 +9,12 @@ const staticRoutes: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/services", changeFrequency: "weekly", priority: 0.9 },
+  ...servicePages.map((page) => ({
+    path: servicePagePath(page.slug),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  })),
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.3 },
 ];

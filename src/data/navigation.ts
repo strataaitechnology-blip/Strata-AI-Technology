@@ -14,11 +14,12 @@ export const mainNav: NavItem[] = [
 export const primaryCta: NavItem = { label: "Start Your Project", href: "/#contact" };
 
 export const footerServiceLinks: NavItem[] = [
-  { label: "App Development", href: "/#services" },
-  { label: "Web Development", href: "/#services" },
-  { label: "AI Solutions", href: "/#services" },
-  { label: "Business Automation", href: "/#services" },
-  { label: "Custom Software", href: "/#services" },
+  { label: "All Services", href: "/services" },
+  { label: "Custom Software", href: "/services/custom-software-development" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "Mobile App Development", href: "/services/mobile-app-development" },
+  { label: "AI Solutions", href: "/services/ai-solutions" },
+  { label: "Business Automation", href: "/services/business-automation" },
 ];
 
 export const legalNav: NavItem[] = [

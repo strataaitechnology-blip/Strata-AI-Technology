@@ -9,7 +9,7 @@ export const capabilities: Capability[] = [
     description: "We build intuitive websites and mobile apps that make it easy for your customers to find you, order services, and stay connected.",
     icon: Braces,
     highlights: ["Mobile Apps (iOS & Android)", "Fast & Modern Websites", "Simple Customer Portals"],
-    href: "/#services",
+    href: "/services",
   },
   {
     id: "software",
@@ -17,7 +17,7 @@ export const capabilities: Capability[] = [
     description: "We create software designed around how your company operates, replacing messy spreadsheets with one simple, organized system.",
     icon: Lightbulb,
     highlights: ["Internal Management Tools", "Order & Inventory Systems", "Custom Client Dashboards"],
-    href: "/#services",
+    href: "/services/custom-software-development",
   },
   {
     id: "automation",
@@ -25,7 +25,7 @@ export const capabilities: Capability[] = [
     description: "We help your business save time by connecting everyday software tools and eliminating repetitive manual data entry.",
     icon: Workflow,
     highlights: ["Automated Daily Workflows", "Connected Apps & Tools", "Fewer Human Errors"],
-    href: "/#services",
+    href: "/services/business-automation",
   },
   {
     id: "ai",
@@ -33,6 +33,6 @@ export const capabilities: Capability[] = [
     description: "We build smart tools that handle routine questions, organize information, and help your team work more efficiently.",
     icon: Cpu,
     highlights: ["24/7 Customer Assistants", "Smart Document Search", "Helpful Business Insights"],
-    href: "/#services",
+    href: "/services/ai-solutions",
   },
 ];

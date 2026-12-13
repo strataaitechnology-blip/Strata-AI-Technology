@@ -26,7 +26,7 @@ const contactDetails = [
   {
     icon: MapPin,
     label: "Office Location",
-    value: siteConfig.contact.address,
+    value: siteConfig.contact.address ?? siteConfig.contact.city,
     href: undefined,
   },
 ];
@@ -46,7 +46,7 @@ export function ContactSection() {
                   <span className="highlight-accent text-primary">Something Great</span>.
                 </span>
               }
-              description="Tell us about your project idea, website need, or daily business challenge. We will review your goals and get back to you within 24 hours with straightforward advice and next steps."
+              description="Tell us about your project idea, website need, or daily business challenge. We work from Islamabad with businesses in Pakistan and with clients internationally, including the USA, the UK, and Europe. We will review your goals and get back to you within 24 hours with straightforward advice and next steps."
             />
 
             {/* Direct Contact Cards */}

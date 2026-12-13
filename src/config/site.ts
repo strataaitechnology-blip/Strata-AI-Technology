@@ -57,14 +57,14 @@ export const siteConfig = {
   url: siteUrl,
   locale: "en_US",
   language: "en",
-  title: "STRATA AI Technologies",
+  title: "STRATA AI Technologies | AI & Software Development",
   tagline: "Smart Software & Websites Built for Growing Businesses.",
   description:
-    "STRATA Technologies builds custom software, websites, mobile apps, and automated tools that help businesses save time, work better, and reach more customers.",
+    "STRATA AI Technologies delivers custom software development, web and mobile app development, AI solutions, and business automation to help businesses grow.",
   footerDescription:
     "We build custom software, websites, mobile apps, and smart business tools that help companies work faster and grow.",
   ogImageAlt:
-    "STRATA Technologies — Smart software, websites, and automation for growing businesses.",
+    "STRATA AI Technologies — Smart software, websites, and automation for growing businesses.",
   keywords: [
     "software development company",
     "web development",
@@ -84,6 +84,8 @@ export const siteConfig = {
     email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "strataaitechnology@gmail.com",
     phone: readEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE),
     address: readEnv(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
+    /** City-level only. Street address is never invented. */
+    city: "Islamabad, Pakistan",
   },
 
   /** Legal pages. Replace the bracketed placeholders in /src/data/legal.ts. */

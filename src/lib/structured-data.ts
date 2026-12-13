@@ -1,9 +1,9 @@
-import { siteConfig } from "@/config/site";
-import { socialLinks } from "@/config/social";
-import { absoluteUrl } from "@/lib/utils";
+import { productionSiteUrl, siteConfig } from "@/config/site";
+import { isOrganizationProfileUrl, socialLinks } from "@/config/social";
 
-const ORG_ID = `${siteConfig.url}/#organization`;
-const SITE_ID = `${siteConfig.url}/#website`;
+export const organizationId = `${productionSiteUrl}/#organization`;
+const SITE_ID = `${productionSiteUrl}/#website`;
+const LOGO_URL = `${productionSiteUrl}/logo.png`;
 
 /**
  * Schema.org Organization.
@@ -13,15 +13,21 @@ const SITE_ID = `${siteConfig.url}/#website`;
  */
 export function organizationJsonLd() {
   const { email, phone } = siteConfig.contact;
-  const sameAs = socialLinks.flatMap((link) => (link.href ? [link.href] : []));
+  const sameAs = socialLinks.flatMap((link) =>
+    link.href && isOrganizationProfileUrl(link.href) ? [link.href] : []
+  );
 
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": ORG_ID,
+    "@id": organizationId,
     name: siteConfig.name,
-    url: siteConfig.url,
-    logo: absoluteUrl("/logo.png"),
+    url: productionSiteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: LOGO_URL,
+    },
+    image: LOGO_URL,
     description: siteConfig.description,
     ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(email || phone
@@ -43,11 +49,61 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": SITE_ID,
-    url: siteConfig.url,
+    url: productionSiteUrl,
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: siteConfig.language,
-    publisher: { "@id": ORG_ID },
+    publisher: { "@id": organizationId },
+  };
+}
+
+export function canonicalUrl(path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized === "/" ? productionSiteUrl : `${productionSiteUrl}${normalized}`;
+}
+
+export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: canonicalUrl(item.path),
+    })),
+  };
+}
+
+export function serviceJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    description: input.description,
+    url: canonicalUrl(input.path),
+    provider: { "@id": organizationId },
+    serviceType: input.name,
+  };
+}
+
+export function serviceListJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${siteConfig.name} services`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: canonicalUrl(item.path),
+    })),
   };
 }
 
