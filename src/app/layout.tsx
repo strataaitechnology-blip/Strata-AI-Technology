@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { BackgroundStickers } from "@/components/ui/background-stickers";
-import { productionSiteUrl, siteConfig } from "@/config/site";
+import { ogImageUrl, productionSiteUrl, siteConfig } from "@/config/site";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -32,9 +32,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.keywords],
-  authors: [{ name: siteConfig.name }],
+  authors: [{ name: siteConfig.name, url: productionSiteUrl }],
   creator: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
+  alternates: { canonical: productionSiteUrl },
   robots: {
     index: true,
     follow: true,
@@ -47,11 +48,22 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [
+      {
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: siteConfig.ogImageAlt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [ogImageUrl],
   },
 };
 

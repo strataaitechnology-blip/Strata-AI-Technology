@@ -7,9 +7,9 @@ import type { SocialLink } from "@/types";
  */
 const readEnv = (value: string | undefined) => value?.trim() || null;
 
-const FACEBOOK_URL = "https://www.facebook.com/";
-const INSTAGRAM_URL = "https://www.instagram.com/";
-const X_URL = "https://x.com/home";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597362871917";
+const INSTAGRAM_URL = "https://www.instagram.com/strata_ai_technologies/";
+const X_URL = "https://x.com/StrataAITech";
 
 export const socialLinks: SocialLink[] = [
   { id: "linkedin", label: "LinkedIn", href: readEnv(process.env.NEXT_PUBLIC_LINKEDIN_URL) },

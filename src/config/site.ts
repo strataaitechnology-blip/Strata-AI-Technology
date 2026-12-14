@@ -19,6 +19,15 @@ function isLocalHost(hostname: string): boolean {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
 }
 
+function isProductionOrDeployed(): boolean {
+  return (
+    process.env.NODE_ENV === "production" ||
+    process.env.VERCEL === "1" ||
+    process.env.VERCEL_ENV === "production" ||
+    process.env.VERCEL_ENV === "preview"
+  );
+}
+
 function normalizeOrigin(raw: string): string | null {
   try {
     const parsed = new URL(raw.includes("://") ? raw : `https://${raw}`);
@@ -26,35 +35,38 @@ function normalizeOrigin(raw: string): string | null {
     if (hostname === "strataaitechnologies.com") {
       return PRODUCTION_URL;
     }
+    if (isLocalHost(hostname)) {
+      return null;
+    }
     return parsed.origin;
   } catch {
     return null;
   }
 }
 
-function resolveSiteUrl(): string {
+/**
+ * Origin used only for local `next dev` (relative links still work).
+ * Production and Vercel builds always use PRODUCTION_URL so a mis-set
+ * NEXT_PUBLIC_SITE_URL cannot leak localhost into canonicals or OG tags.
+ */
+function resolveDevOrigin(): string {
+  if (isProductionOrDeployed()) {
+    return PRODUCTION_URL;
+  }
   const fromEnv = readEnv(process.env.NEXT_PUBLIC_SITE_URL);
   const normalized = fromEnv ? normalizeOrigin(fromEnv) : null;
-  const localDev = process.env.NODE_ENV !== "production";
-
-  if (normalized) {
-    const hostname = new URL(normalized).hostname;
-    if (!localDev && isLocalHost(hostname)) {
-      return PRODUCTION_URL;
-    }
-    return normalized;
-  }
-
-  return localDev ? LOCAL_URL : PRODUCTION_URL;
+  return normalized ?? LOCAL_URL;
 }
 
 export const productionSiteUrl = PRODUCTION_URL;
-export const siteUrl = resolveSiteUrl();
+export const ogImageUrl = `${PRODUCTION_URL}/opengraph-image`;
+/** Local origin in `next dev`; production domain everywhere else. */
+export const siteUrl = resolveDevOrigin();
 
 export const siteConfig = {
   name: "STRATA AI Technologies",
   shortName: "STRATA",
-  url: siteUrl,
+  url: PRODUCTION_URL,
   locale: "en_US",
   language: "en",
   title: "STRATA AI Technologies | AI & Software Development",

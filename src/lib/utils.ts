@@ -1,4 +1,4 @@
-import { siteUrl } from "@/config/site";
+import { productionSiteUrl } from "@/config/site";
 
 type ClassValue = string | number | false | null | undefined;
 
@@ -7,10 +7,10 @@ export function cn(...values: ClassValue[]): string {
   return values.filter(Boolean).join(" ");
 }
 
-/** Build an absolute URL from a site-relative path. */
+/** Public absolute URL. Always uses the production domain. */
 export function absoluteUrl(path = "/"): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return normalized === "/" ? siteUrl : `${siteUrl}${normalized}`;
+  return normalized === "/" ? productionSiteUrl : `${productionSiteUrl}${normalized}`;
 }
 
 /** Format an ISO date (YYYY-MM-DD) for display, e.g. "September 21, 2026". */
