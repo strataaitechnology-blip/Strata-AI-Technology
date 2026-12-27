@@ -14,14 +14,12 @@ interface Slide {
   video: string;
   /** Used in place of the video when set. */
   photo?: ImageAsset | null;
-  /** Background of the video, so its edges blend into the slide. */
-  color: string;
   content: ReactNode;
 }
 
 const SLIDE_MS = 10_000;
 const roundButton =
-  "flex h-12 w-12 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:bg-white hover:text-[#0a192f]";
+  "flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-white text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-white";
 
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const [current, setCurrent] = useState(0);
@@ -50,7 +48,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       id="hero"
       aria-roledescription="carousel"
       aria-label="Introduction"
-      className="relative -mt-[calc(4rem+1px)] grid min-h-[53rem] overflow-hidden bg-[#0a1a3a] lg:-mt-[calc(4.5rem+1px)] lg:min-h-[min(54rem,100svh)]"
+      className="relative -mt-[calc(4rem+1px)] grid min-h-[53rem] overflow-hidden bg-surface-strong lg:-mt-[calc(4.5rem+1px)] lg:min-h-[min(54rem,100svh)]"
       onFocus={() => setAuto(false)}
       onTouchStart={(event) => {
         touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
@@ -72,9 +70,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${slides.length}: ${slide.name}`}
             inert={!active}
-            style={{ backgroundColor: slide.color }}
             className={cn(
-              "relative col-start-1 row-start-1 flex transition-opacity duration-700 motion-reduce:duration-0",
+              "relative col-start-1 row-start-1 flex bg-surface-strong transition-opacity duration-700 motion-reduce:duration-0",
               active ? "z-10 opacity-100" : "z-0 opacity-0"
             )}
           >
@@ -82,14 +79,14 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             {slide.photo ? (
               <>
                 <Image src={slide.photo.src} alt={slide.photo.alt} fill priority sizes="100vw" className="object-cover" />
-                <div aria-hidden="true" className="absolute inset-0 bg-[#0a1a3a]/65" />
+                <div aria-hidden="true" className="absolute inset-0 bg-white/75" />
               </>
             ) : (
               <LoopVideo
                 name={slide.video}
                 playing={active && playing}
                 priority={index === 0}
-                className="hero-film absolute bottom-20 right-0 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:bottom-auto lg:top-1/2 lg:aspect-video lg:h-auto lg:w-[90%] lg:-translate-y-1/2"
+                className="film-on-page absolute bottom-20 right-0 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:bottom-auto lg:top-1/2 lg:aspect-video lg:h-auto lg:w-[90%] lg:-translate-y-1/2"
               />
             )}
             <Container className="relative flex flex-col pt-28 lg:justify-center lg:pb-28 lg:pt-32">
@@ -109,14 +106,14 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-current={index === current ? "true" : undefined}
                 onClick={() => show(index)}
                 className={cn(
-                  "relative border-t-2 border-white/35 pb-2 pt-3 text-left text-sm font-medium transition-colors sm:min-w-32",
-                  index === current ? "text-white" : "text-white/80 hover:text-white"
+                  "relative border-t-2 border-border-strong pb-2 pt-3 text-left text-sm font-medium transition-colors sm:min-w-32",
+                  index === current ? "text-foreground" : "text-muted hover:text-foreground"
                 )}
               >
                 {index === current ? (
                   <span
                     aria-hidden="true"
-                    className={cn("absolute -top-0.5 left-0 h-0.5 bg-[#17c0f5]", auto ? "slide-progress" : "w-full")}
+                    className={cn("absolute -top-0.5 left-0 h-0.5 bg-accent", auto ? "slide-progress" : "w-full")}
                     style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: playing ? "running" : "paused" }}
                   />
                 ) : null}

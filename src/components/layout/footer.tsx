@@ -40,7 +40,7 @@ function FooterColumn({
 
   return (
     <nav aria-label={title} suppressHydrationWarning>
-      <h2 className="text-xs font-semibold tracking-[0.12em] uppercase text-foreground" suppressHydrationWarning>
+      <h2 className="text-sm font-semibold text-foreground" suppressHydrationWarning>
         {title}
       </h2>
       <ul className="mt-5 space-y-3">
@@ -63,12 +63,11 @@ function FooterColumn({
 
 export function Footer() {
   return (
-    /* force-dark = Deep Navy #0A1929 background */
-    <footer className="force-dark border-t border-border" suppressHydrationWarning>
+    <footer className="border-t border-border bg-background" suppressHydrationWarning>
       <Container className="pb-10 pt-16 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
           <div className="max-w-sm">
-            <Logo compact={false} variant="dark" />
+            <Logo compact={false} />
             <p className="mt-5 text-sm leading-relaxed text-muted" suppressHydrationWarning>
               {siteConfig.footerDescription}
             </p>
@@ -82,8 +81,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar — teal accent on copyright link */}
-        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} STRATA AI Technologies. All rights
             reserved.

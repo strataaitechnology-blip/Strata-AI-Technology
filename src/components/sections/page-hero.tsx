@@ -13,23 +13,12 @@ export function PageHero({ title, description, breadcrumbs = [] }: PageHeroProps
   return (
     <section
       aria-labelledby="page-heading"
-      className="relative overflow-hidden border-b border-border bg-surface"
+      className="bg-surface-strong"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="technical-dots absolute inset-0 opacity-60" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, rgb(37 99 235 / 0.08), transparent 70%)",
-          }}
-        />
-      </div>
-
-      <Container className="relative z-10 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+      <Container className="pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
         <Enter>
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/85 px-4 py-1.5 text-xs text-muted shadow-xs backdrop-blur-sm">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
               <li>
                 <Link
                   href="/"
@@ -55,7 +44,7 @@ export function PageHero({ title, description, breadcrumbs = [] }: PageHeroProps
                       aria-current={
                         index === breadcrumbs.length - 1 ? "page" : undefined
                       }
-                      className="font-bold text-primary"
+                      className="font-medium text-foreground"
                     >
                       {crumb.label}
                     </span>
@@ -68,7 +57,7 @@ export function PageHero({ title, description, breadcrumbs = [] }: PageHeroProps
         <Enter delay={0.06}>
           <h1
             id="page-heading"
-            className="max-w-4xl text-[clamp(2.4rem,5.5vw,4.25rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-primary"
+            className="max-w-4xl text-[clamp(2.4rem,5.5vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-primary"
           >
             {title}
           </h1>

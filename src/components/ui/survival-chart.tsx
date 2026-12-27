@@ -30,12 +30,12 @@ export function SurvivalChart() {
             {year === 0 ? "Start" : year === 1 ? "1 year" : `${year}`}
           </text>
         ))}
-        <path d={SPREAD} fill="none" stroke="#0a192f" strokeWidth="3" />
-        <path d={NO_SPREAD} fill="none" stroke="#0b6af0" strokeWidth="3" />
-        <text x="612" y="73" textAnchor="end" className="text-[24px] sm:text-[17px]" fontWeight="600" fill="#0a4be0">
+        <path d={SPREAD} fill="none" stroke="#14171c" strokeWidth="3" />
+        <path d={NO_SPREAD} fill="none" stroke="#1d4ed8" strokeWidth="3" />
+        <text x="612" y="73" textAnchor="end" className="text-[24px] sm:text-[17px]" fontWeight="600" fill="#1d4ed8">
           Not in the lymph nodes
         </text>
-        <text x="612" y="226" textAnchor="end" className="text-[24px] sm:text-[17px]" fontWeight="600" fill="#0a192f">
+        <text x="612" y="226" textAnchor="end" className="text-[24px] sm:text-[17px]" fontWeight="600" fill="#14171c">
           Spread to the lymph nodes
         </text>
       </svg>

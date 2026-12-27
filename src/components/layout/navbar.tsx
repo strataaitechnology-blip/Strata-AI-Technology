@@ -67,7 +67,7 @@ export function Navbar() {
         "sticky top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter] duration-300",
         solid
           ? cn("border-b border-border backdrop-blur-xl", open ? "bg-background" : "bg-[var(--header-bg)]")
-          : "force-dark border-b border-white/15 !bg-transparent"
+          : "border-b border-transparent bg-transparent"
       )}
       suppressHydrationWarning
     >
@@ -94,7 +94,6 @@ export function Navbar() {
             )}
           </button>
         <Logo
-          variant={solid ? "light" : "dark"}
           onClick={(e) => {
             if (pathname === "/") {
               e.preventDefault();
@@ -124,7 +123,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ButtonLink href={primaryCta.href} size="sm" className={cn("max-sm:hidden", !solid && "!bg-white !text-[#0a192f] hover:!bg-slate-200")}>
+          <ButtonLink href={primaryCta.href} size="sm" className="max-sm:hidden">
             {primaryCta.label}
           </ButtonLink>
         </div>

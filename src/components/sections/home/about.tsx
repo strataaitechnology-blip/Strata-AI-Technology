@@ -25,9 +25,9 @@ export function HomeAbout() {
         </div>
         <dl className="mt-14 grid gap-10 sm:grid-cols-3">
           {homeNumbers.map(({ value, label }) => (
-            <div key={label} className="flex flex-col-reverse justify-end border-t-[3px] border-accent pt-6">
-              <dt className="mt-2 text-lg text-foreground">{label}</dt>
-              <dd className="text-7xl font-normal leading-none tracking-[-0.05em] text-accent sm:text-[5.5rem]">
+            <div key={label} className="flex flex-col-reverse justify-end border-t border-border-strong pt-6">
+              <dt className="mt-2 text-lg text-muted">{label}</dt>
+              <dd className="text-7xl font-normal leading-none tracking-[-0.05em] text-foreground sm:text-[5.5rem]">
                 {value}
               </dd>
             </div>
