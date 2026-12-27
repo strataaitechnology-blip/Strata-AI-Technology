@@ -3,14 +3,13 @@ import type { SocialLink } from "@/types";
 /**
  * Public social links.
  * Environment variables override these when a dedicated company profile exists.
- * A link with no URL is hidden on the site. To add LinkedIn, set its
- * constant below to the full profile URL.
+ * A link with no URL is hidden on the site.
  */
 const readEnv = (value: string | undefined) => value?.trim() || null;
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597362871917";
 const INSTAGRAM_URL = "https://www.instagram.com/strata_ai_technologies/";
-const LINKEDIN_URL: string | null = null;
+const LINKEDIN_URL = "https://www.linkedin.com/company/strataaitechnology";
 const X_URL = "https://x.com/StrataAITech";
 
 export const socialLinks: SocialLink[] = [
