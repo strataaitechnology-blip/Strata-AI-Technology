@@ -110,9 +110,6 @@ export function ServicesShowcase() {
                 aria-expanded={isActive}
                 aria-controls={`service-panel-${service.id}`}
                 onClick={() => setActiveId(service.id)}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") setActiveId(service.id);
-                }}
                 className={cn(
                   "group relative flex w-full items-center gap-4 rounded-xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer",
                   isActive

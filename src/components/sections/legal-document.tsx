@@ -108,7 +108,7 @@ export function LegalDocument({ sections }: LegalDocumentProps) {
           </div>
         </nav>
 
-        <div className="max-w-3xl">
+        <div className="min-w-0 max-w-3xl [overflow-wrap:anywhere]">
           <p className="text-xs text-muted">
             Effective Date: {formatLegalDate(siteConfig.legal.effectiveDate)}
           </p>

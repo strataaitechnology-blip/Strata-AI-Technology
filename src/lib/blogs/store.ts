@@ -1,6 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { del, list, put } from "@vercel/blob";
+import { articles } from "@/data/articles";
 import type { BlogPost } from "@/types";
 
 const LOCAL_MANIFEST = path.join(process.cwd(), "src", "data", "blogs.json");
@@ -78,7 +79,7 @@ async function writeBlobManifest(posts: BlogPost[]): Promise<void> {
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
   const [local, remote] = await Promise.all([readLocalManifest(), readBlobManifest()]);
-  return mergePosts(local, remote);
+  return mergePosts([...articles, ...local], remote);
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | undefined> {
@@ -112,7 +113,7 @@ export async function deleteBlogPost(slug: string): Promise<boolean> {
     const next = remote.filter((post) => post.slug !== slug);
     await writeBlobManifest(next);
     try {
-      await del([existing.pdfUrl, existing.coverUrl].filter(Boolean));
+      await del([existing.pdfUrl, existing.coverUrl].filter((url): url is string => Boolean(url)));
     } catch {
       // Manifest update is the source of truth if blob delete fails.
     }

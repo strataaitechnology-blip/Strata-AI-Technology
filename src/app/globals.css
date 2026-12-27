@@ -15,7 +15,7 @@
    Brand:   Deep Executive Navy #0A192F  ·  Precision Tech Blue #1D4ED8 / #2563EB
    Light:   Pure White / Crisp Slate-50 surfaces, Slate-900 headings, Slate-600 body
    Dark:    Midnight Obsidian Navy #060B14, steel-navy surfaces, crisp cool text
-   Force-dark: Deepest Obsidian Navy #050912
+   Force-dark: Brand Navy #081428
    ──────────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
@@ -121,21 +121,21 @@
 .force-dark {
   color-scheme: dark;
 
-  --background: #050912;       /* Deepest obsidian navy */
-  --surface: #08101e;
-  --surface-strong: #0d1a30;
-  --card: #08101e;
+  --background: #081428;       /* Brand navy */
+  --surface: #0c1c36;
+  --surface-strong: #122646;
+  --card: #0c1c36;
 
   --foreground: #ffffff;
-  --muted: #94a3b8;
-  --subtle: #64748b;
+  --muted: #a3b4cc;
+  --subtle: #8296b3;
 
-  --border: #132238;
-  --border-strong: #1c3150;
+  --border: #1a3050;
+  --border-strong: #29446b;
 
   --primary: #ffffff;          /* White font for headings in dark sections */
   --primary-hover: #e2e8f0;
-  --primary-foreground: #050912;
+  --primary-foreground: #081428;
 
   --accent: #2563eb;
   --accent-hover: #3b82f6;
@@ -226,7 +226,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     letter-spacing: -0.028em;
     text-wrap: balance;
     color: var(--primary);
@@ -268,33 +268,6 @@
 .technical-dots {
   background-image: radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
   background-size: 24px 24px;
-}
-
-/* Refined typography highlight for key phrases */
-.highlight-accent {
-  position: relative;
-  display: inline-block;
-  padding-left: 0.05em;
-  padding-right: 0.25em;
-  isolation: isolate;
-}
-.highlight-accent::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0.05em;
-  width: 100%;
-  height: 0.28em;
-  background-color: var(--accent-soft);
-  border-bottom: 3px solid #2563eb;
-  z-index: -1;
-  border-radius: 2px;
-  opacity: 0.95;
-}
-.dark .highlight-accent::after,
-.force-dark .highlight-accent::after {
-  background-color: rgb(37 99 235 / 0.25);
-  border-bottom: 3px solid #3b82f6;
 }
 
 /* Enterprise hardware card styling */
@@ -396,3 +369,26 @@
 }
 
 
+
+/* Homepage slider: the line above the current slide fills until the next one. */
+.slide-progress {
+  animation: slide-progress linear both;
+}
+@keyframes slide-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-progress { animation: none; width: 100%; }
+}
+
+/* Fades the edges of the slider films into the slide's background colour. */
+.hero-film {
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+@media (min-width: 1024px) {
+  .hero-film {
+    mask-image: linear-gradient(90deg, transparent 4%, #000 42%), linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
+  }
+}

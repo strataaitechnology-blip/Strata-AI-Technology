@@ -8,9 +8,8 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
-import { mainNav, primaryCta } from "@/data/navigation";
+import { barNav, mainNav, primaryCta } from "@/data/navigation";
 import { cn } from "@/lib/utils";
-import type { NavItem } from "@/types";
 
 function subscribeToScroll(callback: () => void) {
   window.addEventListener("scroll", callback, { passive: true });
@@ -24,91 +23,6 @@ function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function DesktopItem({
-  item,
-  pathname,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  onNavigate: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const active = isActivePath(pathname, item.href);
-  const hasChildren = Boolean(item.children?.length);
-
-  return (
-    <li
-      className="relative"
-      onMouseEnter={() => hasChildren && setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      {hasChildren ? (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-haspopup="true"
-          className={cn(
-            "relative inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
-            active
-              ? "font-semibold text-accent-text bg-accent-soft"
-              : "font-medium text-muted hover:text-foreground hover:bg-surface"
-          )}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {item.label}
-          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
-        </button>
-      ) : (
-        <Link
-          href={item.href}
-          onClick={onNavigate}
-          aria-current={active ? "page" : undefined}
-          className={cn(
-            "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-sm transition-all duration-200 cursor-pointer lg:px-3",
-            active
-              ? "font-semibold text-accent-text bg-accent-soft"
-              : "font-medium text-muted hover:text-foreground hover:bg-surface"
-          )}
-        >
-          {item.label}
-        </Link>
-      )}
-
-      {hasChildren ? (
-        <AnimatePresence>
-          {open ? (
-            <m.ul
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={{ duration: 0.16 }}
-              className="absolute left-0 top-full z-50 min-w-56 rounded-xl border border-border bg-card py-2 shadow-panel"
-            >
-              {item.children?.map((child) => (
-                <li key={child.href}>
-                  <Link
-                    href={child.href}
-                    onClick={onNavigate}
-                    className={cn(
-                      "block px-4 py-2 text-sm transition-colors hover:bg-accent-soft hover:text-accent-text",
-                      isActivePath(pathname, child.href)
-                        ? "font-semibold text-accent-text"
-                        : "text-muted"
-                    )}
-                  >
-                    {child.label}
-                  </Link>
-                </li>
-              ))}
-            </m.ul>
-          ) : null}
-        </AnimatePresence>
-      ) : null}
-    </li>
-  );
-}
-
 export function Navbar() {
   const pathname = usePathname();
   const scrolled = useSyncExternalStore(
@@ -120,7 +34,7 @@ export function Navbar() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -134,20 +48,15 @@ export function Navbar() {
         buttonRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const onBreakpoint = () => desktop.matches && setOpenPath(null);
-
     document.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", onBreakpoint);
     return () => {
       document.documentElement.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onBreakpoint);
     };
   }, [open]);
 
   useEffect(() => {
-    setMobileServicesOpen(false);
+    setServicesOpen(false);
   }, [pathname]);
 
   const solid = scrolled || open || pathname !== "/";
@@ -157,8 +66,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter] duration-300",
         solid
-          ? "border-b border-border bg-[var(--header-bg)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+          ? cn("border-b border-border backdrop-blur-xl", open ? "bg-background" : "bg-[var(--header-bg)]")
+          : "force-dark border-b border-white/15 !bg-transparent"
       )}
       suppressHydrationWarning
     >
@@ -168,7 +77,24 @@ export function Navbar() {
           scrolled ? "h-16" : "h-16 lg:h-[4.5rem]"
         )}
       >
+        <div className="flex items-center gap-2 sm:gap-4">
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpenPath(open ? null : pathname)}
+            className="flex h-11 w-11 items-center justify-center -ml-2 rounded-md text-foreground transition-colors hover:bg-black/5"
+          >
+            {open ? (
+              <X className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
         <Logo
+          variant={solid ? "light" : "dark"}
           onClick={(e) => {
             if (pathname === "/") {
               e.preventDefault();
@@ -179,65 +105,55 @@ export function Navbar() {
           }}
         />
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
-            {mainNav.map((item) => (
-              <DesktopItem
-                key={item.label}
-                item={item}
-                pathname={pathname}
-                onNavigate={() => setOpenPath(null)}
-              />
+        </div>
+
+        <nav aria-label="Primary" className="ml-auto hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {barNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                  className="py-2 text-[0.95rem] font-medium text-foreground decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ButtonLink href={primaryCta.href} size="sm" className="max-lg:hidden">
+          <ButtonLink href={primaryCta.href} size="sm" className={cn("max-sm:hidden", !solid && "!bg-white !text-[#0a192f] hover:!bg-slate-200")}>
             {primaryCta.label}
           </ButtonLink>
-          <button
-            ref={buttonRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpenPath(open ? null : pathname)}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-border-strong text-foreground transition-colors hover:border-primary hover:text-primary lg:hidden"
-          >
-            {open ? (
-              <X className="h-4.5 w-4.5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4.5 w-4.5" aria-hidden="true" />
-            )}
-          </button>
         </div>
       </Container>
 
       <AnimatePresence>
         {open ? (
           <m.div
-            id="mobile-menu"
+            id="site-menu"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background"
           >
             <Container className="flex min-h-full flex-col pb-10 pt-6">
-              <nav aria-label="Mobile">
-                <ul className="space-y-1">
+              <nav aria-label="All pages">
+                <ul className="gap-x-16 lg:columns-2">
                   {mainNav.map((item) => {
                     const active = isActivePath(pathname, item.href);
                     if (item.children?.length) {
                       return (
-                        <li key={item.label}>
+                        <li key={item.label} className="break-inside-avoid">
                           <button
                             type="button"
-                            aria-expanded={mobileServicesOpen}
-                            onClick={() => setMobileServicesOpen((value) => !value)}
+                            aria-expanded={servicesOpen}
+                            onClick={() => setServicesOpen((value) => !value)}
                             className={cn(
-                              "flex min-h-12 w-full items-center justify-between border-b border-border py-3 text-lg font-medium tracking-tight",
+                              "flex min-h-12 w-full items-center justify-between border-b border-border py-3 text-lg font-medium lg:py-4 lg:text-2xl tracking-tight",
                               active ? "text-accent-text font-bold" : "text-foreground"
                             )}
                           >
@@ -245,11 +161,11 @@ export function Navbar() {
                             <ChevronDown
                               className={cn(
                                 "h-4 w-4 transition-transform",
-                                mobileServicesOpen && "rotate-180"
+                                servicesOpen && "rotate-180"
                               )}
                             />
                           </button>
-                          {mobileServicesOpen ? (
+                          {servicesOpen ? (
                             <ul className="mb-2 ml-3 border-l border-border pl-4">
                               {item.children.map((child) => (
                                 <li key={child.href}>
@@ -274,13 +190,13 @@ export function Navbar() {
                     }
 
                     return (
-                      <li key={item.label}>
+                      <li key={item.label} className="break-inside-avoid">
                         <Link
                           href={item.href}
                           onClick={() => setOpenPath(null)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex min-h-12 items-center justify-between border-b border-border py-3 text-lg font-medium tracking-tight cursor-pointer",
+                            "flex min-h-12 items-center justify-between border-b border-border py-3 text-lg font-medium lg:py-4 lg:text-2xl tracking-tight cursor-pointer",
                             active ? "text-accent-text font-bold" : "text-foreground"
                           )}
                         >
@@ -297,7 +213,7 @@ export function Navbar() {
                   href={primaryCta.href}
                   onClick={() => setOpenPath(null)}
                   size="lg"
-                  className="w-full justify-center"
+                  className="w-full justify-center sm:w-auto sm:self-start"
                 >
                   {primaryCta.label}
                 </ButtonLink>

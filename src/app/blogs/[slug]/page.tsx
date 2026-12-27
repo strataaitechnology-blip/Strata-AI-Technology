@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Download, FileText } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Badge } from "@/components/ui/badge";
+import { ArticleBody } from "@/components/sections/article-body";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { getBlogPost, getBlogPosts } from "@/lib/blogs/store";
@@ -59,9 +59,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       <Section labelledBy="blog-article-heading">
-        <Container className="max-w-3xl">
+        <Container>
+          <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge tone="accent">{post.category}</Badge>
+            <span className="text-sm font-medium text-accent-text">{post.category}</span>
             <time dateTime={post.publishedAt} className="text-sm font-medium text-muted">
               {formatDate(post.publishedAt)}
             </time>
@@ -69,7 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h2 id="blog-article-heading" className="sr-only">
             {post.title}
           </h2>
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="relative mt-6 aspect-[2/1] overflow-hidden bg-surface">
             <Image
               src={post.coverUrl}
               alt={post.title}
@@ -79,7 +80,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               priority
             />
           </div>
-          <p className="mt-8 text-base leading-relaxed text-muted">{post.description}</p>
+          {post.body ? <ArticleBody blocks={post.body} /> : null}
+          {post.pdfUrl ? (
+            <>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={mediaUrl(post.pdfUrl)}
@@ -105,6 +108,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               src={mediaUrl(post.pdfUrl)}
               className="h-[min(80vh,56rem)] w-full"
             />
+          </div>
+            </>
+          ) : null}
           </div>
         </Container>
       </Section>

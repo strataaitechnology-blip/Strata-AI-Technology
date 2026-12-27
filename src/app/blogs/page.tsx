@@ -35,8 +35,8 @@ export default async function BlogsPage() {
       />
 
       <PageHero
-        title="Insights & Blogs"
-        description="Explore our latest insights, research, ideas, and developments in Artificial Intelligence and Technology."
+        title="Blog"
+        description="Plain advice on websites, business software, automation and AI."
         breadcrumbs={[{ label: "Blogs" }]}
       />
 
@@ -53,7 +53,7 @@ export default async function BlogsPage() {
               </p>
             </div>
           ) : (
-            <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {posts.map((post) => (
                 <li key={post.slug}>
                   <BlogCard post={post} />

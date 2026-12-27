@@ -19,7 +19,7 @@ Requires Node.js 20.9 or newer. Fonts (Sora, Instrument Sans) are downloaded and
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production URL. Used for canonical URLs, Open Graph, sitemap, robots and JSON-LD. **Set it at build time.** |
 | `NEXT_PUBLIC_CONTACT_EMAIL / PHONE / ADDRESS` | Shown in the contact section; email and phone are added to JSON-LD only when set. |
-| `NEXT_PUBLIC_LINKEDIN_URL / FACEBOOK_URL / INSTAGRAM_URL / X_URL` | Footer social links and JSON-LD `sameAs`. Empty = dashed placeholder icon. |
+| `NEXT_PUBLIC_LINKEDIN_URL / FACEBOOK_URL / INSTAGRAM_URL / X_URL` | Footer social links and JSON-LD `sameAs`. Empty = hidden. |
 | `CONTACT_PROVIDER` | `none` (default), `console` (dev only) or `resend`. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Required when `CONTACT_PROVIDER=resend`. |
 

@@ -54,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     };
+    if (!post.pdfUrl) return [html];
     const pdfPath = post.pdfUrl.startsWith("http") ? post.pdfUrl : canonicalUrl(post.pdfUrl);
     const pdf: MetadataRoute.Sitemap[number] = {
       url: pdfPath,

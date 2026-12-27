@@ -218,8 +218,16 @@ export interface BlogPost {
   category: BlogCategory | string;
   publishedAt: string;
   coverUrl: string;
-  pdfUrl: string;
+  /** Set for posts published as a PDF from /admin/blogs. */
+  pdfUrl?: string;
+  /** Set for articles written directly in src/data/articles.ts. */
+  body?: ArticleBlock[];
 }
+
+export type ArticleBlock =
+  | { heading: string }
+  | { text: string }
+  | { list: string[] };
 
 /* ── Legal ──────────────────────────────────────────────── */
 export interface LegalTable {

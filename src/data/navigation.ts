@@ -21,6 +21,14 @@ export const mainNav: NavItem[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+/** The few links shown in the bar itself. Everything else is in the menu. */
+export const barNav: NavItem[] = [
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blogs" },
+  { label: "About", href: "/about" },
+];
+
 export const footerNav: NavItem[] = mainNav.map(({ label, href }) => ({ label, href }));
 
 export const primaryCta: NavItem = { label: "Start Your Project", href: "/contact" };

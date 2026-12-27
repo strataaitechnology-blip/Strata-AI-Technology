@@ -133,7 +133,7 @@ export function blogPostJsonLd(post: {
   slug: string;
   publishedAt: string;
   coverUrl: string;
-  pdfUrl: string;
+  pdfUrl?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -143,11 +143,15 @@ export function blogPostJsonLd(post: {
     datePublished: post.publishedAt,
     url: canonicalUrl(`/blogs/${post.slug}`),
     image: mediaUrl(post.coverUrl),
-    associatedMedia: {
-      "@type": "MediaObject",
-      encodingFormat: "application/pdf",
-      contentUrl: mediaUrl(post.pdfUrl),
-    },
+    ...(post.pdfUrl
+      ? {
+          associatedMedia: {
+            "@type": "MediaObject",
+            encodingFormat: "application/pdf",
+            contentUrl: mediaUrl(post.pdfUrl),
+          },
+        }
+      : {}),
     publisher: { "@id": organizationId },
     author: { "@id": organizationId },
     mainEntityOfPage: canonicalUrl(`/blogs/${post.slug}`),
