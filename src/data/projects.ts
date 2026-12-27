@@ -34,10 +34,10 @@ export const projects: Project[] = [
     category: "AI",
     industry: "Healthcare & Diagnostics",
     description:
-      "A high-precision deep learning ensemble model that accurately identifies and classifies multiple types of skin lesions from medical images with over 98% diagnostic accuracy.",
+      "A deep learning ensemble model that identifies and classifies multiple types of skin lesions from medical images.",
     service: "AI Solutions & Smart Tools",
     serviceId: "ai-based-systems",
-    technologies: ["Deep Learning", "Medical Image AI", "Ensemble Models", "98%+ Accuracy"],
+    technologies: ["Deep Learning", "Medical Image AI", "Ensemble Models"],
     image: image("workflow-agent", "Deep learning ensemble model for skin lesion diagnosis"),
     featured: true,
     isPlaceholder: false,
