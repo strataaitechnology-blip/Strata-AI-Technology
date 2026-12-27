@@ -386,3 +386,8 @@
 .film-on-page {
   mix-blend-mode: multiply;
 }
+
+/* Daylight on a coloured wall, behind each slide on the homepage. */
+.studio-wall {
+  background: 60% 0 / cover no-repeat;
+}

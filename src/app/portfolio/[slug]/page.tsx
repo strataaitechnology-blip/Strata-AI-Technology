@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { TechPill } from "@/components/ui/tech-pill";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -55,40 +54,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         ]}
       />
       <Section labelledBy="project-detail-heading">
-        <Container className="max-w-3xl">
+        <Container>
           <h2 id="project-detail-heading" className="sr-only">
             Project details
           </h2>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface">
+          <figure>
             <Image
               src={project.image.src}
               alt={project.image.alt}
-              fill
-              className="object-cover"
-              sizes="768px"
-              priority
+              width={project.image.width}
+              height={project.image.height}
+              className="aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[16/9]"
+              sizes="(min-width: 1280px) 74rem, 100vw"
+              preload
             />
-          </div>
-          <p className="mt-6 text-sm font-semibold text-accent-text">
-            {project.category} · {project.industry}
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-muted">{project.description}</p>
-          <h3 className="mt-8 text-lg font-bold text-primary">Technologies</h3>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <TechPill key={tech}>{tech}</TechPill>
-            ))}
+            {project.imageIsIllustration ? (
+              <figcaption className="mt-3 text-sm text-muted">
+                An illustration of how the app works.
+              </figcaption>
+            ) : null}
+          </figure>
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+            <h3 className="text-3xl font-semibold leading-[1.1] sm:text-4xl">{project.headline}</h3>
+            <dl>
+              {project.points.map(({ who, text }) => (
+                <div key={who} className="border-t border-border-strong py-6">
+                  <dt className="text-xl font-semibold">{who}</dt>
+                  <dd className="mt-1.5 text-lg leading-relaxed text-muted">{text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           {project.projectUrl ? (
-            <a
-              href={project.projectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground"
-            >
-              View on GitHub
-              <ExternalLink className="h-4 w-4" />
-            </a>
+            <ButtonLink href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-8">
+              Visit {project.name}
+            </ButtonLink>
           ) : null}
         </Container>
       </Section>

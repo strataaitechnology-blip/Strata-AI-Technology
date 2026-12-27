@@ -21,7 +21,7 @@ export function Clients() {
         </div>
         <div className="relative min-h-80 overflow-hidden rounded-xl">
           <Image
-            src="/images/art/apps-in-use.jpg"
+            src="/images/art/phones-lilac.jpg"
             alt="Sample app screens: a shop, an order on its way, and a booking calendar"
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"

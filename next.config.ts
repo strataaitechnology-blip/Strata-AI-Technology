@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
         destination: "/services/custom-software",
         permanent: true,
       },
+      ...["hnsc-survival-analysis-xai", "deep-learning-skin-cancer-classification"].map((slug) => ({
+        source: `/portfolio/${slug}`,
+        destination: "/portfolio",
+        permanent: true,
+      })),
+      {
+        source: "/blogs/ai-should-show-its-working",
+        destination: "/blogs",
+        permanent: true,
+      },
     ];
   },
 };

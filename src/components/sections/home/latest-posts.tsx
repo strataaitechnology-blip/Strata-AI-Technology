@@ -8,7 +8,7 @@ export async function LatestPosts() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" aria-labelledby="blog-heading" className="py-16 sm:py-24">
+    <section id="blog" aria-labelledby="blog-heading" className="bg-surface-strong py-16 sm:py-24">
       <Container>
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
           <h2 id="blog-heading" className="text-3xl font-semibold sm:text-5xl">

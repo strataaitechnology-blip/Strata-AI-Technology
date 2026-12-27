@@ -101,8 +101,12 @@ export interface Project {
   /** Title of the STRATA service this project relates to. */
   service: string;
   serviceId: string;
-  technologies: string[];
+  /** One line that says what the project does. */
+  headline: string;
+  points: Array<{ who: string; text: string }>;
   image: ImageAsset;
+  /** True while the picture is a drawing rather than a real screenshot. */
+  imageIsIllustration?: boolean;
   featured?: boolean;
   /** Set to false once this entry describes a real, approved project. */
   isPlaceholder: boolean;

@@ -20,11 +20,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <LatestPosts />
-      <HomeAbout />
-      <ServicesRow />
-      <Clients />
       <Work />
+      <ServicesRow />
+      <HomeAbout />
+      <Clients />
+      <LatestPosts />
       <Steps />
       <TeamSection />
       <Questions />

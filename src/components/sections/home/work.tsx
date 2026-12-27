@@ -1,64 +1,49 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { SurvivalChart } from "@/components/ui/survival-chart";
 import { projects } from "@/data/projects";
 
 export function Work() {
-  const [survival, skin] = projects;
-  const linkClass =
-    "font-medium text-accent-text underline decoration-1 underline-offset-[5px] hover:decoration-2";
-
   return (
-    <section id="portfolio" aria-labelledby="portfolio-heading" className="bg-surface-strong py-16 sm:py-24">
+    <section id="portfolio" aria-labelledby="portfolio-heading" className="py-16 sm:py-24">
       <Container>
-        <h2 id="portfolio-heading" className="text-3xl font-semibold sm:text-5xl">
-          Work you can check
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Two of our research projects are public, code included. Open them and see how we work.
-        </p>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-          <SurvivalChart />
-          <div className="lg:pt-2">
-            <h3 className="text-2xl font-semibold leading-snug sm:text-3xl">
-              Which patients survive head and neck cancer, and why?
-            </h3>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              We trained models on the records of more than 500 patients. For each prediction, the
-              model shows which facts it relied on, such as age, tumour stage or lymph node spread,
-              so a doctor can question it.
-            </p>
-            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href={`/portfolio/${survival.slug}`} className={linkClass}>
-                About this project
-              </Link>
-              <a href={survival.projectUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                Code on GitHub<span className="sr-only"> for the survival project (opens in a new tab)</span>
-              </a>
-            </p>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+          <h2 id="portfolio-heading" className="text-3xl font-semibold sm:text-5xl">
+            Apps we&rsquo;ve built
+          </h2>
+          <Link href="/portfolio" className="font-semibold text-accent-text underline-offset-4 hover:underline">
+            See our portfolio
+          </Link>
         </div>
-
-        <div className="mt-14 grid gap-x-16 gap-y-4 border-t border-border-strong pt-10 lg:grid-cols-[1.35fr_1fr]">
-          <h3 className="max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
-            Telling eight kinds of skin lesion apart from a photo
-          </h3>
-          <div>
-            <p className="text-lg leading-relaxed text-muted">
-              Five image-recognition models each look at the photo, then vote. It is research, not a
-              medical device.
-            </p>
-            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href={`/portfolio/${skin.slug}`} className={linkClass}>
-                About this project
-              </Link>
-              <a href={skin.projectUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                Code on GitHub<span className="sr-only"> for the skin lesion project (opens in a new tab)</span>
-              </a>
-            </p>
-          </div>
-        </div>
+        <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {projects.map((project) => (
+            <li key={project.slug} className="group relative">
+              <div className="overflow-hidden rounded-xl bg-surface-strong">
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="aspect-[7/5] w-full object-cover"
+                />
+              </div>
+              <p className="mt-6 text-muted">{project.name}</p>
+              <h3 className="mt-1 text-2xl font-semibold leading-snug sm:text-3xl">
+                <Link
+                  href={`/portfolio/${project.slug}`}
+                  className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+                >
+                  {project.headline}
+                </Link>
+              </h3>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{project.description}</p>
+            </li>
+          ))}
+        </ul>
+        {projects.some((project) => project.imageIsIllustration) ? (
+          <p className="mt-8 text-sm text-muted">Pictures are illustrations of how each app works.</p>
+        ) : null}
       </Container>
     </section>
   );

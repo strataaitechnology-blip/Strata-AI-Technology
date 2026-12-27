@@ -1,47 +1,60 @@
 import type { Project, ProjectCategory } from "@/types";
 
-export const projectCategories: Array<"All" | ProjectCategory> = [
-  "All",
-  "AI",
-];
+export const projectCategories: Array<"All" | ProjectCategory> = ["All", "Mobile"];
 
-const image = (slug: string, alt: string) => ({
-  src: `/images/projects/${slug}.svg`,
-  alt,
-  width: 1200,
-  height: 800,
-});
-
+/**
+ * The pictures are drawings of how each app works, not screenshots. To use real
+ * screenshots, put them in /public/images/projects, point `image` at them and
+ * set `imageIsIllustration` to false.
+ */
 export const projects: Project[] = [
   {
-    slug: "hnsc-survival-analysis-xai",
-    name: "Cancer Survival Analysis with Explainable AI",
-    category: "AI",
-    industry: "Healthcare & Oncology",
+    slug: "recovero",
+    name: "Recovero",
+    category: "Mobile",
+    industry: "Vehicle recovery",
+    headline: "Recovery trucks bid for the job",
     description:
-      "An intelligent AI framework that predicts patient survival outcomes for cancer treatments using clinical data and Explainable AI (XAI) to provide clear, trusted reasoning behind every prediction.",
-    service: "AI Solutions & Smart Tools",
-    serviceId: "ai-based-systems",
-    technologies: ["Explainable AI (XAI)", "Survival Prediction", "Clinical Data", "Machine Learning"],
-    image: image("knowledge-assistant", "Cancer Survival Analysis using Explainable AI interface"),
+      "An app for booking a recovery truck. When a vehicle needs recovering, the job is broadcast to recovery truck operators, and they bid for it online.",
+    points: [
+      { who: "For the driver", text: "Ask once, and the job goes out to recovery truck operators." },
+      { who: "For the truck operator", text: "See jobs as they are broadcast, and bid for them online." },
+    ],
+    service: "Mobile App Development",
+    serviceId: "web-app-development",
+    image: {
+      src: "/images/projects/recovero-screens.jpg",
+      alt: "Illustration of two phones: a driver receiving bids from recovery trucks, and a truck operator sending a bid",
+      width: 1400,
+      height: 1000,
+    },
+    imageIsIllustration: true,
     featured: true,
     isPlaceholder: false,
-    projectUrl: "https://github.com/NabeelaKausar/HNSC-Survival-Alaysis-using-XAI",
   },
   {
-    slug: "deep-learning-skin-cancer-classification",
-    name: "Deep Learning Skin Cancer Classification",
-    category: "AI",
-    industry: "Healthcare & Diagnostics",
+    slug: "driving-instructor-app",
+    name: "Driving instructor app",
+    category: "Mobile",
+    industry: "Driving lessons, United Kingdom",
+    headline: "Learners find an instructor who is free",
     description:
-      "A deep learning ensemble model that identifies and classifies multiple types of skin lesions from medical images.",
-    service: "AI Solutions & Smart Tools",
-    serviceId: "ai-based-systems",
-    technologies: ["Deep Learning", "Medical Image AI", "Ensemble Models"],
-    image: image("workflow-agent", "Deep learning ensemble model for skin lesion diagnosis"),
+      "An app for the United Kingdom that brings learner drivers and driving instructors together. Learners look for an instructor, and instructors broadcast when they are available to every learner.",
+    points: [
+      { who: "For the learner", text: "Find a driving instructor in the app." },
+      { who: "For the instructor", text: "Broadcast your free times to all learners at once." },
+    ],
+    service: "Mobile App Development",
+    serviceId: "web-app-development",
+    image: {
+      src: "/images/projects/driving-instructor-screens.jpg",
+      alt: "Illustration of two phones: a learner choosing an instructor, and an instructor broadcasting free times",
+      width: 1400,
+      height: 1000,
+    },
+    imageIsIllustration: true,
     featured: true,
     isPlaceholder: false,
-    projectUrl: "https://github.com/NabeelaKausar/Deep-Learning-based-Ensemble-Model-for-Skin-Cancer-Classification",
   },
 ];
 

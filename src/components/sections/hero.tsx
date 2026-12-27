@@ -1,12 +1,11 @@
 import { HeroSlider } from "@/components/sections/home/hero-slider";
 import { ButtonLink } from "@/components/ui/button";
 import { homePhoto } from "@/data/home";
-import { projects } from "@/data/projects";
 
 const titleClass =
   "text-[clamp(2.6rem,4.7vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.04em]";
 const textClass =
-  "mt-5 max-w-[30rem] text-lg leading-relaxed text-muted sm:mt-6 sm:text-xl sm:leading-relaxed";
+  "mt-5 max-w-[30rem] text-lg leading-relaxed text-foreground/80 sm:mt-6 sm:text-xl sm:leading-relaxed";
 
 export function Hero() {
   return (
@@ -14,7 +13,8 @@ export function Hero() {
       slides={[
         {
           name: "What we do",
-          video: "hero-build",
+          video: "light-build",
+          wall: "daylight-lilac",
           photo: homePhoto,
           content: (
             <>
@@ -33,8 +33,29 @@ export function Hero() {
           ),
         },
         {
+          name: "Our work",
+          video: "light-recovero",
+          wall: "daylight-apricot",
+          content: (
+            <>
+              <h2 className={titleClass}>
+                <span className="block">Broken down?</span>{" "}
+                <span className="block">Let the trucks bid.</span>
+              </h2>
+              <p className={textClass}>
+                We built Recovero. It broadcasts each job to recovery truck operators, and they bid for
+                it online.
+              </p>
+              <ButtonLink href="/portfolio" size="lg" className="mt-7 sm:mt-9">
+                See our work
+              </ButtonLink>
+            </>
+          ),
+        },
+        {
           name: "Automation",
-          video: "hero-automation",
+          video: "light-automation",
+          wall: "daylight-mint",
           content: (
             <>
               <h2 className={titleClass}><span className="block">One order in.</span>{" "}
@@ -45,22 +66,6 @@ export function Hero() {
               </p>
               <ButtonLink href="/services/business-automation" size="lg" className="mt-7 sm:mt-9">
                 How automation works
-              </ButtonLink>
-            </>
-          ),
-        },
-        {
-          name: "Research",
-          video: "hero-research",
-          content: (
-            <>
-              <h2 className={titleClass}>AI a doctor can question</h2>
-              <p className={textClass}>
-                Our cancer research model predicts survival, then shows which facts it relied on, such
-                as age, tumour stage or lymph node spread.
-              </p>
-              <ButtonLink href={`/portfolio/${projects[0].slug}`} size="lg" className="mt-7 sm:mt-9">
-                See the project
               </ButtonLink>
             </>
           ),

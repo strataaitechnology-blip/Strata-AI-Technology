@@ -12,6 +12,8 @@ import type { ImageAsset } from "@/types";
 interface Slide {
   name: string;
   video: string;
+  /** Wall behind the film: a file name in /public/images/art. */
+  wall: string;
   /** Used in place of the video when set. */
   photo?: ImageAsset | null;
   content: ReactNode;
@@ -19,7 +21,7 @@ interface Slide {
 
 const SLIDE_MS = 10_000;
 const roundButton =
-  "flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-white text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-white";
+  "flex h-12 w-12 items-center justify-center rounded-full border border-transparent bg-white text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-white";
 
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const [current, setCurrent] = useState(0);
@@ -70,8 +72,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${slides.length}: ${slide.name}`}
             inert={!active}
+            style={{ backgroundImage: `url("/images/art/${slide.wall}.webp")` }}
             className={cn(
-              "relative col-start-1 row-start-1 flex bg-surface-strong transition-opacity duration-700 motion-reduce:duration-0",
+              "studio-wall relative col-start-1 row-start-1 flex transition-opacity duration-700 motion-reduce:duration-0",
               active ? "z-10 opacity-100" : "z-0 opacity-0"
             )}
           >
@@ -106,14 +109,14 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 aria-current={index === current ? "true" : undefined}
                 onClick={() => show(index)}
                 className={cn(
-                  "relative border-t-2 border-border-strong pb-2 pt-3 text-left text-sm font-medium transition-colors sm:min-w-32",
-                  index === current ? "text-foreground" : "text-muted hover:text-foreground"
+                  "relative border-t-2 border-foreground/20 pb-2 pt-3 text-left text-sm font-medium transition-colors sm:min-w-32",
+                  index === current ? "text-foreground" : "text-foreground/70 hover:text-foreground"
                 )}
               >
                 {index === current ? (
                   <span
                     aria-hidden="true"
-                    className={cn("absolute -top-0.5 left-0 h-0.5 bg-accent", auto ? "slide-progress" : "w-full")}
+                    className={cn("absolute -top-0.5 left-0 h-0.5 bg-foreground", auto ? "slide-progress" : "w-full")}
                     style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: playing ? "running" : "paused" }}
                   />
                 ) : null}

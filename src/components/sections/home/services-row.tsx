@@ -56,14 +56,16 @@ export function ServicesRow() {
                     Learn more
                   </span>
                 </div>
-                <Image
-                  src={service.image}
-                  alt=""
-                  width={1100}
-                  height={700}
-                  sizes="(min-width: 640px) 23rem, 82vw"
-                  className="aspect-[11/7] w-full object-cover"
-                />
+                <div style={{ background: `linear-gradient(#fff, ${service.tint} 75%)` }}>
+                  <Image
+                    src={service.image}
+                    alt=""
+                    width={1100}
+                    height={700}
+                    sizes="(min-width: 640px) 23rem, 82vw"
+                    className="film-on-page aspect-[11/7] w-full object-cover"
+                  />
+                </div>
               </Link>
             </li>
           ))}

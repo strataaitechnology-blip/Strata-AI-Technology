@@ -5,7 +5,7 @@ import { LoopVideo } from "@/components/ui/loop-video";
 export function Closing() {
   return (
     <section aria-labelledby="closing-heading" className="relative isolate overflow-hidden bg-background">
-      <LoopVideo name="closing" className="film-on-page absolute inset-0 -z-10 h-full w-full max-md:opacity-40" />
+      <LoopVideo name="colour-closing" className="film-on-page absolute inset-0 -z-10 h-full w-full max-md:opacity-40" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/80 to-transparent"

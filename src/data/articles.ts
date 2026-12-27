@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/types";
 
-const cover = (slug: string) => `/blogs/covers/${slug}.jpg`;
+const cover = (name: string) => `/blogs/covers/${name}.jpg`;
 
 /** Articles written for the site. PDF posts from /admin/blogs appear alongside them. */
 export const articles: BlogPost[] = [
@@ -10,7 +10,7 @@ export const articles: BlogPost[] = [
     description: "A spreadsheet is often the right answer. Here is how to tell when it has stopped being one.",
     category: "Business",
     publishedAt: "2026-12-25",
-    coverUrl: cover("software-or-spreadsheet"),
+    coverUrl: cover("orders-laptop"),
     body: [
       { text: "We build custom software, so you might expect us to say everyone needs it. They don't. If one or two people keep a list of orders and rarely make mistakes, a spreadsheet is cheap, quick to change and easy to understand. Keep it." },
       { text: "The trouble starts when the spreadsheet becomes the business. Nobody plans that. It happens one extra column at a time." },
@@ -36,7 +36,7 @@ export const articles: BlogPost[] = [
     description: "Start with the dull job that happens every day, not the clever one that happens once a month.",
     category: "Business",
     publishedAt: "2026-12-25",
-    coverUrl: cover("what-to-automate-first"),
+    coverUrl: cover("automation-cards"),
     body: [
       { text: "People often want to automate the hardest part of their business first. It is usually the wrong place to start. Hard jobs need judgement, and judgement is the one thing you should keep." },
       { text: "Look for the dull jobs instead. A good first candidate happens often, follows the same steps every time, and causes a problem when somebody forgets it." },
@@ -59,7 +59,7 @@ export const articles: BlogPost[] = [
     description: "Six short answers will get you a clearer quote, whoever you hire.",
     category: "Software",
     publishedAt: "2026-12-25",
-    coverUrl: cover("what-to-send-a-developer"),
+    coverUrl: cover("code-laptop"),
     body: [
       { text: "“How much does a website cost?” is a bit like asking how much a building costs. The honest answer is that it depends, which helps nobody. You'll get a better answer from any developer if you send a few details first. You don't need technical words." },
       { heading: "Answer these six questions" },
@@ -80,22 +80,28 @@ export const articles: BlogPost[] = [
     ],
   },
   {
-    slug: "ai-should-show-its-working",
-    title: "Why an AI model should show its working",
-    description: "A prediction is only useful if somebody can question it. What our cancer research taught us about that.",
-    category: "Research",
-    publishedAt: "2026-12-25",
-    coverUrl: cover("ai-should-show-its-working"),
+    slug: "start-your-app-with-one-job",
+    title: "Planning an app? Start with one job",
+    description: "The apps people keep on their phone usually do one thing well. Here is how to find yours.",
+    category: "Mobile apps",
+    publishedAt: "2026-12-27",
+    coverUrl: cover("phones-lilac"),
     body: [
-      { text: "One of our research projects looks at head and neck cancer. Using the records of more than 500 patients, it tries to predict how long somebody is likely to survive. A model that only gave a number would be close to useless to a doctor. The first question anyone would ask is why." },
-      { heading: "Opening the box" },
-      { text: "Many AI models don't explain themselves. They take in facts and give an answer. So we added a second step, using a method called SHAP, which works out how much each fact pushed the prediction up or down. Age may push it one way, and the stage of the tumour another." },
-      { text: "That changes what a person can do with the answer. If the model leans on something sensible, such as whether the cancer has reached the lymph nodes, a doctor can weigh it against what they know. If it leans on something odd, that is a warning about the data or the model." },
-      { heading: "An explanation is not proof" },
-      { text: "These methods show what the model relied on. They don't show what causes the disease, and they don't make a weak model strong. Ours is research. It is not a tool for making decisions about real patients." },
-      { heading: "The same rule in an ordinary business" },
-      { text: "You may never build a medical model, but the question carries over. If a system flags an order as suspicious, or puts one customer ahead of another, somebody on your team should be able to see the reason. If you are buying an AI tool, ask the supplier to show you why it gave a particular answer. If they can't, think carefully about what you let it decide." },
-      { text: "The code for this project is public, and you can find it on our portfolio page." },
+      { text: "Most first app ideas arrive as a long list: accounts, chat, payments, reviews, points, a map. Each item sounds reasonable. Together they make an app that takes a year to build and is hard to explain in one sentence." },
+      { text: "Start with the sentence instead. “A learner driver finds an instructor who is free this week” is a good one. It says who the app is for, what they need, and how you will know it worked." },
+      { heading: "Find the one job" },
+      { text: "Ask what somebody is doing in the minute before they open your app, and what they want to be true a few minutes later. Everything between those two moments belongs in the first version. The rest can wait." },
+      { heading: "Remember there may be two sides" },
+      { text: "Many apps connect two groups, such as customers and drivers, or learners and teachers. Each side needs its own screens and its own reason to come back. Decide which side is harder to attract, and make life easy for them first. An app full of customers with nobody to serve them won't last." },
+      { heading: "Leave these for later" },
+      { list: [
+        "Points, badges and rewards. They help a habit that already exists.",
+        "Settings for every preference. Pick a sensible default and see if anyone complains.",
+        "A feature that only one person has asked for.",
+      ] },
+      { heading: "Test it before you build it" },
+      { text: "Draw the main screens, put them on a phone, and ask five people who might really use the app to get the job done. Don't help them. The places where they stop and frown are the places to fix, and fixing a drawing costs far less than fixing finished software." },
+      { text: "When you talk to a developer, bring the sentence, the two or three main screens and what you learned from those five people. You'll get a clearer price and a shorter project." },
     ],
   },
 ];
