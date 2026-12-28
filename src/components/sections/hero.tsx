@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, Clock, FileCheck, GraduationCap, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Clock, FileCheck, MapPin, TrendingUp } from "lucide-react";
 import { HeroSlider } from "@/components/sections/home/hero-slider";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -27,7 +27,7 @@ function HeroButtons({ href, children }: { href: string; children: ReactNode }) 
 }
 
 const points = [
-  { text: "Managed by a PhD expert in AI", Icon: GraduationCap },
+  { text: "Offices in Islamabad and Manchester", Icon: MapPin },
   { text: "Grow your business, win more customers", Icon: TrendingUp },
   { text: "Everything agreed in writing", Icon: FileCheck },
   { text: "A reply within 24 hours", Icon: Clock },

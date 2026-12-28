@@ -99,7 +99,10 @@ export const siteConfig = {
     /** WhatsApp number, digits only with the country code. Used by the button on every page. */
     whatsapp: "447808453009",
     /** City-level only. Street address is never invented. */
-    city: "Islamabad, Pakistan",
+    offices: [
+      { place: "Islamabad, Pakistan", href: "/software-house-islamabad" },
+      { place: "Manchester, United Kingdom", href: "/app-development-uk" },
+    ],
   },
 
   legal: {

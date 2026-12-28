@@ -12,7 +12,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Our work: the Recovero truck app, a UK driving instructor app, websites for education agents, an AI customer care agent for online shops, and concept designs.",
+    "Our work: the Recovero truck app, a UK driving instructor app, a booking app for small businesses, an education website, and AI agents for calls and customer care.",
   path: "/portfolio",
 });
 
@@ -37,7 +37,7 @@ export default function PortfolioPage() {
           <h2 id="built-heading" className="type-section">
             What we&rsquo;ve built
           </h2>
-          <ul className="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {builtProjects.map((project) => (
               <li key={project.slug}>
                 <ProjectCard project={project} />
@@ -60,10 +60,10 @@ export default function PortfolioPage() {
               We designed these to show what we could build for a business like yours. They use sample
               content and weren&rsquo;t made for a client.
             </p>
-            <ul className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+            <ul className="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {conceptProjects.map((project) => (
                 <li key={project.slug}>
-                  <ProjectCard project={project} layout="row" />
+                  <ProjectCard project={project} />
                 </li>
               ))}
             </ul>

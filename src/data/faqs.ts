@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
     category: "General Company Questions",
     question: "Where is STRATA AI Technologies based?",
     answer:
-      "We are based in Islamabad, Pakistan, and work with local businesses as well as clients in the USA, the UK, Europe, and other markets.",
+      "We have offices in Islamabad, Pakistan, and Manchester, United Kingdom. We work with local businesses in both countries, and with clients in the USA, Europe, and other markets.",
   },
   {
     id: "services",

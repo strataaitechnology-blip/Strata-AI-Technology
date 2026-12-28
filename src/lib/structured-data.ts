@@ -31,7 +31,10 @@ export function organizationJsonLd() {
     },
     image: LOGO_URL,
     description: siteConfig.footerDescription,
-    address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+    address: [
+      { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+      { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
+    ],
     areaServed: [
       { "@type": "Country", name: "Pakistan" },
       { "@type": "Country", name: "United Kingdom" },

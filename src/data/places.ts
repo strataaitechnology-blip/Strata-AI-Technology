@@ -101,7 +101,7 @@ export const ukPage: PlacePage = {
     "Mobile apps, websites, business software and AI tools for UK businesses, from a software house led by a PhD in AI. Price and dates agreed in writing before we start.",
   title: "App and software development for UK businesses",
   description:
-    "We build mobile apps, websites, business software and AI tools for companies in the United Kingdom, from our team in Islamabad.",
+    "We build mobile apps, websites, business software and AI tools for companies in the United Kingdom, from our offices in Manchester and Islamabad.",
   country: "United Kingdom",
   image: { src: "/images/projects/driving-instructor-screens.jpg", alt: "" },
   introHeading: "Work we have done for the UK",
@@ -157,7 +157,7 @@ export const ukPage: PlacePage = {
     {
       question: "Where is your team based?",
       answer:
-        "In Islamabad, Pakistan. We work with UK clients by email, WhatsApp and phone, and reply within 24 hours.",
+        "We have offices in Manchester and in Islamabad, Pakistan. We work with UK clients by email, WhatsApp and phone, and reply within 24 hours.",
     },
     {
       question: "Will I own the app or website?",

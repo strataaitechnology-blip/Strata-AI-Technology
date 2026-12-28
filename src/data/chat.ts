@@ -204,7 +204,7 @@ export const chatTopics: ChatTopic[] = [
     id: "work",
     question: "Can I see your work?",
     answer:
-      "Yes. We have built Recovero, an app for booking a recovery truck, an app that helps UK learners find a driving instructor, a website for education agents, and an AI agent that manages customer care for online shops. The portfolio also has concept designs, which are labelled as concepts.",
+      "Yes. We have built Recovero, an app for booking a recovery truck, an app that helps UK learners find a driving instructor, a booking app for small businesses, a website for education agents, and AI agents for phone calls and customer care. The portfolio also has concept designs, which are labelled as concepts.",
     link: { label: "See our work", href: "/portfolio" },
     words: [
       "portfolio", "your work", "previous work", "past work", "examples", "example", "case stud*", "projects you", "have you built", "have you made",
@@ -230,7 +230,7 @@ export const chatTopics: ChatTopic[] = [
     answer: faq("location"),
     link: { label: "About us", href: "/about" },
     words: [
-      "where are you", "location", "located", "based", "office", "address", "islamabad", "pakistan", "lahore", "karachi", "rawalpindi", "visit you",
+      "where are you", "location", "located", "based", "office", "address", "islamabad", "manchester", "pakistan", "lahore", "karachi", "rawalpindi", "visit you",
       "which country", "kahan", "kidhar",
     ],
     next: ["uk", "contact", "services"],

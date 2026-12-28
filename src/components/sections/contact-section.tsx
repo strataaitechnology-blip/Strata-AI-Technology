@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Container } from "@/components/ui/container";
@@ -6,7 +7,7 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { siteConfig } from "@/config/site";
 
 export function ContactSection() {
-  const { email, phone, address, city } = siteConfig.contact;
+  const { email, phone, address, offices } = siteConfig.contact;
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-surface-strong py-10 sm:py-12 xl:py-14">
@@ -41,7 +42,19 @@ export function ContactSection() {
             >
               Message us on WhatsApp
             </a>
-            <p>{address ?? city}</p>
+            {address ? <p>{address}</p> : null}
+            <ul className="space-y-1 pt-2">
+              {offices.map((office) => (
+                <li key={office.place}>
+                  <Link
+                    href={office.href}
+                    className="inline-block underline decoration-border-strong underline-offset-[6px] hover:decoration-accent"
+                  >
+                    {office.place}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </address>
           <SocialLinks className="mt-5" />
         </div>
