@@ -100,8 +100,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       })}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
-        <Container className="flex items-center justify-between gap-6 pb-6 sm:pb-8">
-          <div className="pointer-events-auto flex gap-4 sm:gap-8">
+        {/* On small screens the controls keep clear of the chat and WhatsApp buttons on the right. */}
+        <Container className="flex items-center gap-3 pb-6 max-sm:flex-row-reverse max-sm:justify-end sm:justify-between sm:gap-6 sm:pb-8">
+          <div className="pointer-events-auto flex gap-3 sm:gap-8">
             {slides.map((slide, index) => (
               <button
                 key={slide.name}
@@ -124,12 +125,12 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               </button>
             ))}
           </div>
-          <div className="pointer-events-auto flex gap-2">
+          <div className="pointer-events-auto flex gap-2 sm:max-lg:mr-14 lg:max-xl:mr-6">
             <button
               type="button"
               aria-label={playing ? "Pause animation" : "Play animation"}
               onClick={() => setPlaying((value) => !value)}
-              className={roundButton}
+              className={cn(roundButton, "max-sm:h-10 max-sm:w-10")}
             >
               {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
             </button>

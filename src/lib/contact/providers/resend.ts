@@ -1,16 +1,8 @@
+import { escapeHtml, isEmailConfigured, sendToTeam, singleLine } from "@/lib/email";
 import type { ContactPayload, ContactProvider } from "../types";
 
-const RESEND_ENDPOINT = "https://api.resend.com/emails";
-
-const singleLine = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+/** What a visitor typed, made safe to place in the email's HTML. */
+const safe = (value: string) => escapeHtml(singleLine(value));
 
 function buildHtml(payload: ContactPayload): string {
   const submittedAt = new Date().toLocaleString("en-US", {
@@ -42,22 +34,22 @@ function buildHtml(payload: ContactPayload): string {
               <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.7);">STRATA AI Technologies</p>
               <h1 style="margin:0;font-size:24px;font-weight:700;color:#ffffff;line-height:1.3;">New Website Inquiry</h1>
               <p style="margin:8px 0 0;font-size:14px;color:rgba(255,255,255,0.85);">
-                Service: <strong>${singleLine(payload.service)}</strong>
+                Service: <strong>${safe(payload.service)}</strong>
               </p>
             </td>
           </tr>
           <tr>
             <td style="background:#1e293b;padding:0;border-radius:0 0 12px 12px;overflow:hidden;">
               <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-                ${row("Full Name", singleLine(payload.fullName))}
+                ${row("Full Name", safe(payload.fullName))}
                 <tr><td colspan="2" style="height:1px;background:#334155;padding:0;"></td></tr>
-                ${row("Email", `<a href="mailto:${singleLine(payload.email)}" style="color:#38bdf8;text-decoration:none;">${singleLine(payload.email)}</a>`)}
+                ${row("Email", `<a href="mailto:${safe(payload.email)}" style="color:#38bdf8;text-decoration:none;">${safe(payload.email)}</a>`)}
                 <tr><td colspan="2" style="height:1px;background:#334155;padding:0;"></td></tr>
-                ${row("Phone", payload.phone ? singleLine(payload.phone) : '<span style="color:#64748b;">—</span>')}
+                ${row("Phone", payload.phone ? safe(payload.phone) : '<span style="color:#64748b;">—</span>')}
                 <tr><td colspan="2" style="height:1px;background:#334155;padding:0;"></td></tr>
-                ${row("Company", payload.company ? singleLine(payload.company) : '<span style="color:#64748b;">—</span>')}
+                ${row("Company", payload.company ? safe(payload.company) : '<span style="color:#64748b;">—</span>')}
                 <tr><td colspan="2" style="height:1px;background:#334155;padding:0;"></td></tr>
-                ${row("Service", singleLine(payload.service))}
+                ${row("Service", safe(payload.service))}
                 <tr><td colspan="2" style="height:1px;background:#334155;padding:0;"></td></tr>
                 <tr>
                   <td style="padding:10px 16px;font-weight:600;color:#94a3b8;white-space:nowrap;vertical-align:top;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;">Message</td>
@@ -70,7 +62,7 @@ function buildHtml(payload: ContactPayload): string {
               </table>
               <div style="padding:24px;border-top:1px solid #334155;">
                 <p style="margin:0;font-size:13px;color:#94a3b8;line-height:1.6;">
-                  Reply directly to this email to respond to <strong style="color:#ffffff;">${singleLine(payload.fullName)}</strong>.
+                  Reply directly to this email to respond to <strong style="color:#ffffff;">${safe(payload.fullName)}</strong>.
                 </p>
               </div>
             </td>
@@ -96,92 +88,25 @@ function buildText(payload: ContactPayload): string {
   ].join("\n");
 }
 
-import fs from "fs";
-import path from "path";
-
-function readEnvVar(key: string, env: NodeJS.ProcessEnv): string | undefined {
-  if (env[key]?.trim()) return env[key]?.trim();
-  try {
-    const envPath = path.resolve(process.cwd(), ".env.local");
-    if (fs.existsSync(envPath)) {
-      const content = fs.readFileSync(envPath, "utf8");
-      const match = content.match(new RegExp(`^${key}\\s*=\\s*(.*)$`, "m"));
-      if (match && match[1]?.trim()) {
-        const val = match[1].trim();
-        // Also populate process.env for subsequent calls
-        env[key] = val;
-        return val;
-      }
-    }
-  } catch {}
-  return undefined;
-}
-
-export function createResendProvider(env: NodeJS.ProcessEnv = process.env): ContactProvider | null {
-  const apiKey = readEnvVar("RESEND_API_KEY", env);
-  const toRaw = (readEnvVar("CONTACT_TO_EMAIL", env) || "strataaitechnology@gmail.com")
-    .split(",")
-    .map((address) => address.trim())
-    .filter(Boolean);
-  const to = toRaw.length > 0 ? toRaw : ["strataaitechnology@gmail.com"];
-  const from = readEnvVar("CONTACT_FROM_EMAIL", env) || "STRATA AI Technologies <onboarding@resend.dev>";
-
-  if (!apiKey) return null;
+export function createResendProvider(): ContactProvider | null {
+  if (!isEmailConfigured()) return null;
 
   return {
     name: "resend",
     async send(payload) {
-      try {
-        // Build the request body — include attachment when present
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const emailBody: Record<string, any> = {
-          from,
-          to,
-          reply_to: payload.email,
-          subject: `New Website Inquiry — ${singleLine(payload.service)} (${singleLine(payload.fullName)})`,
-          text: buildText(payload),
-          html: buildHtml(payload),
-        };
-
-        if (payload.attachment) {
-          emailBody.attachments = [
-            {
-              filename: payload.attachment.filename,
-              // Resend expects base64-encoded content
-              content: payload.attachment.content.toString("base64"),
-            },
-          ];
-        }
-
-        const response = await fetch(RESEND_ENDPOINT, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(emailBody),
-          signal: AbortSignal.timeout(15_000),
-        });
-
-        if (!response.ok) {
-          const errData = await response.json().catch(() => null);
-          console.error("[contact:resend] Provider error:", response.status, errData);
-          return {
-            ok: false,
-            code: "provider_error",
-            message: errData?.message || "We could not send your inquiry right now. Please try again in a moment.",
-          };
-        }
-        return { ok: true, delivered: true };
-      } catch (error) {
-        console.error("[contact:resend] Request failed", error);
-        return {
-          ok: false,
-          code: "provider_error",
-          message: "We could not reach the email service right now. Please try again in a moment.",
-        };
-      }
+      const result = await sendToTeam({
+        replyTo: payload.email,
+        subject: `New Website Inquiry — ${singleLine(payload.service)} (${singleLine(payload.fullName)})`,
+        text: buildText(payload),
+        html: buildHtml(payload),
+        attachments: payload.attachment ? [payload.attachment] : undefined,
+      });
+      if (result.ok) return { ok: true, delivered: true };
+      return {
+        ok: false,
+        code: "provider_error",
+        message: "We could not send your inquiry right now. Please try again in a moment.",
+      };
     },
   };
 }
-

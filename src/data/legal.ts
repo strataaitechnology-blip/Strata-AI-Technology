@@ -144,7 +144,7 @@ export const privacySections: LegalSection[] = [
       "Transaction data: billing details, invoices, payment status (card details are handled by our payment processors and not stored by us).",
       "Project and client data: materials, source code, datasets, and credentials supplied for the engagement.",
       "Technical data: IP address, device and browser type, pages visited, and usage logs.",
-      "Communications: emails, messages, enquiries, and support requests.",
+      "Communications: emails, messages, website chats, enquiries, and support requests.",
       "Marketing preferences.",
     ],
   },

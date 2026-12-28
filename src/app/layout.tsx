@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Sora } from "next/font/google";
 import { MotionProvider } from "@/components/animations/motion-provider";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
             <Footer />
             <WhatsAppButton />
+            <ChatWidget />
           </MotionProvider>
         </ThemeProvider>
 
