@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface SectionProps {
@@ -15,45 +12,22 @@ interface SectionProps {
    */
   tone?: "default" | "muted" | "dark";
   className?: string;
-  disableAnimation?: boolean;
 }
 
-const easeOutCubic = [0.22, 1, 0.36, 1] as const;
-
-export function Section({
-  children,
-  id,
-  labelledBy,
-  tone = "default",
-  className,
-  disableAnimation = false,
-}: SectionProps) {
-  const base = cn(
-    "relative py-14 sm:py-16 lg:py-20 transition-colors duration-300",
-    tone === "muted" && "bg-surface",
-    tone === "dark" && "force-dark",
-    className
-  );
-
-  if (disableAnimation) {
-    return (
-      <section id={id} aria-labelledby={labelledBy} className={base}>
-        {children}
-      </section>
-    );
-  }
-
+/** Plain markup on purpose: content must be readable before any script has loaded. */
+export function Section({ children, id, labelledBy, tone = "default", className }: SectionProps) {
   return (
-    <m.section
+    <section
       id={id}
       aria-labelledby={labelledBy}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.07 }}
-      transition={{ duration: 0.5, ease: easeOutCubic }}
-      className={base}
+      className={cn(
+        "relative py-14 sm:py-16 lg:py-20",
+        tone === "muted" && "bg-surface",
+        tone === "dark" && "force-dark",
+        className,
+      )}
     >
       {children}
-    </m.section>
+    </section>
   );
 }

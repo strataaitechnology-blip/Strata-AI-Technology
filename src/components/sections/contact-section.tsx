@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Container } from "@/components/ui/container";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -36,7 +37,11 @@ export function ContactSection() {
           <SocialLinks className="mt-8" />
         </div>
         <div className="bg-background p-6 sm:p-10">
-          <ContactForm />
+          {/* The form reads ?service= from the address, which only the browser knows. Without this
+              boundary the whole page would wait for it and be sent as "Loading…". */}
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[56.5rem] sm:min-h-[41rem]" />}>
+            <ContactForm />
+          </Suspense>
         </div>
       </Container>
     </section>

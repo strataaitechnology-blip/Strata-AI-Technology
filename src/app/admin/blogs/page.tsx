@@ -17,7 +17,7 @@ export default function AdminBlogsPage() {
         description="Upload a PDF, add a title, description, category, date, and cover image. It appears on the Blogs page."
         breadcrumbs={[{ label: "Blog publisher" }]}
       />
-      <Section labelledBy="admin-blogs-heading" disableAnimation>
+      <Section labelledBy="admin-blogs-heading">
         <Container>
           <h2 id="admin-blogs-heading" className="sr-only">
             Publish blogs
