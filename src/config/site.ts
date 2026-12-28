@@ -93,7 +93,7 @@ export const siteConfig = {
    * details exist. `null` renders a visible placeholder in the UI.
    */
   contact: {
-    email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "strataaitechnologies@gmail.com",
+    email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "info@strataaitechnologies.com",
     phone: readEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE),
     address: readEnv(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
     /** City-level only. Street address is never invented. */
