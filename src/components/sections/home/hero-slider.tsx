@@ -12,6 +12,8 @@ import type { ImageAsset } from "@/types";
 interface Slide {
   name: string;
   video: string;
+  /** The film is cropped close to its subject (1400 × 860) instead of being a wide 16:9 scene. */
+  closeUp?: boolean;
   /** Wall behind the film: a file name in /public/images/art. */
   wall: string;
   /** Used in place of the video when set. */
@@ -89,7 +91,12 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 name={slide.video}
                 playing={active && playing}
                 priority={index === 0}
-                className="film-on-page absolute bottom-20 right-0 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:bottom-auto lg:top-[52%] lg:aspect-video lg:h-auto lg:w-[90%] lg:max-w-[min(74rem,136svh)] lg:-translate-y-1/2"
+                className={cn(
+                  "film-on-page absolute right-0 lg:bottom-auto lg:-translate-y-1/2",
+                  slide.closeUp
+                    ? "bottom-28 aspect-[70/43] w-full sm:bottom-24 sm:w-[31rem] lg:top-[51%] lg:w-[57vw] lg:max-w-[min(62rem,124svh)]"
+                    : "bottom-20 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:top-[52%] lg:aspect-video lg:h-auto lg:w-[90%] lg:max-w-[min(74rem,136svh)]"
+                )}
               />
             )}
             <Container className="relative flex flex-col pt-28 lg:justify-center lg:pb-24 lg:pt-28">
