@@ -30,7 +30,7 @@ export function organizationJsonLd() {
       url: LOGO_URL,
     },
     image: LOGO_URL,
-    description: siteConfig.footerDescription,
+    description: siteConfig.description,
     address: [
       { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
       { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },

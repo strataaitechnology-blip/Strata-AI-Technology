@@ -74,7 +74,7 @@ export const siteConfig = {
   description:
     "Software house in Islamabad, led by a PhD in AI. We build websites, mobile apps, business software and AI tools for companies in Pakistan, the UK and beyond.",
   footerDescription:
-    "STRATA AI Technologies is a software house in Islamabad. We build websites, mobile apps, business software and AI tools for companies in Pakistan, the UK, the USA and Europe.",
+    "We design and build websites, mobile apps, business software and AI tools that help businesses grow. Our offices are in Islamabad and Manchester.",
   ogImageAlt:
     "STRATA AI Technologies — Smart software, websites, and automation for growing businesses.",
   keywords: [

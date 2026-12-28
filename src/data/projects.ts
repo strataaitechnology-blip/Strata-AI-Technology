@@ -24,8 +24,8 @@ export const projects: Project[] = [
     service: "Mobile App Development",
     serviceId: "web-app-development",
     image: {
-      src: "/images/projects/recovero-screens.jpg",
-      alt: "Illustration of two phones: a driver receiving bids from recovery trucks, and a truck operator sending a bid",
+      src: "/images/projects/recovero-app.jpg",
+      alt: "Illustration of two phones: a customer choosing a bid for a recovery truck, and the truck driver who sent it",
       width: 1400,
       height: 1000,
     },

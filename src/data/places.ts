@@ -28,7 +28,7 @@ export const islamabadPage: PlacePage = {
   description:
     "We design and build websites, mobile apps, business software and AI tools for companies in Islamabad and across Pakistan.",
   country: "Pakistan",
-  image: { src: "/images/projects/recovero-screens.jpg", alt: "" },
+  image: { src: "/images/projects/recovero-app.jpg", alt: "" },
   introHeading: "Who we are",
   intro: [
     "STRATA AI Technologies is based in Islamabad. Our CEO, Dr. Nabeela Kausar, holds a PhD in Artificial Intelligence.",
