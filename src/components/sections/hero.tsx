@@ -23,8 +23,9 @@ export function Hero() {
                 <span className="block">We build it.</span>
               </h1>
               <p className={textClass}>
-                The world is developing and changing fast, and every business needs innovation to keep
-                up. We build the websites, apps and software to do it.
+                The world won&rsquo;t wait. New ideas are transforming businesses every day. At Strata AI
+                Technologies, we turn innovation into opportunity, helping your business stay ahead, work
+                smarter and grow faster.
               </p>
               <ButtonLink href="/#contact" size="lg" className="mt-7 sm:mt-9">
                 Start your project
