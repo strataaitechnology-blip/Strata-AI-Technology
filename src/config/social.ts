@@ -7,7 +7,7 @@ import type { SocialLink } from "@/types";
  */
 const readEnv = (value: string | undefined) => value?.trim() || null;
 
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597362871917";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597189907060";
 const INSTAGRAM_URL = "https://www.instagram.com/strata_ai_technologies/";
 const LINKEDIN_URL = "https://www.linkedin.com/company/strataaitechnology";
 const X_URL = "https://x.com/StrataAITech";
