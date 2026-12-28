@@ -16,7 +16,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
   description:
-    "STRATA AI Technologies is an Islamabad-based software and AI company building websites, mobile apps, custom software, and practical automation for businesses in Pakistan and internationally.",
+    "STRATA AI Technologies is a software house in Islamabad, led by a PhD in AI. See our vision, how we work and what we can build for your business.",
   path: "/about",
 });
 

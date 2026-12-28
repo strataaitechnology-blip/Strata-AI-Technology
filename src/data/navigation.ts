@@ -1,3 +1,4 @@
+import { placePages } from "@/data/places";
 import type { NavItem } from "@/types";
 
 export const serviceNav: NavItem[] = [
@@ -33,7 +34,10 @@ export const footerNav: NavItem[] = mainNav.map(({ label, href }) => ({ label, h
 
 export const primaryCta: NavItem = { label: "Start Your Project", href: "/contact" };
 
-export const footerServiceLinks: NavItem[] = serviceNav;
+export const footerServiceLinks: NavItem[] = [
+  ...serviceNav,
+  ...placePages.map(({ linkLabel, path }) => ({ label: linkLabel, href: path })),
+];
 
 export const legalNav: NavItem[] = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },

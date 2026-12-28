@@ -34,6 +34,8 @@ export interface Service {
 export interface ServicePage {
   slug: string;
   title: string;
+  /** Title shown in search results, when it should say more than the page heading. */
+  metaTitle?: string;
   metaDescription: string;
   heroDescription: string;
   intro: string[];

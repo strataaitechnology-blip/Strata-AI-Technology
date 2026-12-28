@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, ceoJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Leadership and Vision",
@@ -34,6 +34,7 @@ export default function TeamPage() {
           { name: "Team", path: "/team" },
         ])}
       />
+      <JsonLd id="ceo-jsonld" data={ceoJsonLd()} />
       <PageHero
         title="Leadership and vision"
         description="Who leads Strata AI Technologies, and what we are working towards."

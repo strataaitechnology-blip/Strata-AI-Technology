@@ -24,7 +24,7 @@ export async function generateMetadata({
   }
 
   return buildMetadata({
-    title: page.title,
+    title: page.metaTitle ?? page.title,
     description: page.metaDescription,
     path: servicePagePath(page.slug),
   });

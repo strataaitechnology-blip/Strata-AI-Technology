@@ -12,7 +12,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Work by STRATA AI Technologies, including the Recovero recovery truck app and a driving instructor app for the United Kingdom, with concept designs for websites, software, automation and AI.",
+    "Our work: the Recovero recovery truck app, a driving instructor app for the UK, and concept designs for websites, software, automation and AI.",
   path: "/portfolio",
 });
 

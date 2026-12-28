@@ -4,6 +4,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "custom-software",
     title: "Custom Software Development",
+    metaTitle: "Custom Software Development Company in Islamabad",
     metaDescription:
       "Custom business software from STRATA AI Technologies. Replace spreadsheets with systems for orders, inventory, teams, and reporting.",
     heroDescription:
@@ -86,6 +87,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "web-development",
     title: "Web Development",
+    metaTitle: "Web Development Company in Islamabad",
     metaDescription:
       "Professional websites for growing businesses: fast, mobile-friendly sites, customer portals, and online booking built by STRATA AI Technologies.",
     heroDescription:
@@ -168,6 +170,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
+    metaTitle: "Mobile App Development for iPhone and Android",
     metaDescription:
       "iPhone and Android app development from STRATA AI Technologies. Customer-facing apps designed for both platforms.",
     intro: [
@@ -246,6 +249,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ai-solutions",
     title: "AI Solutions",
+    metaTitle: "AI Tools and Assistants for Business",
     metaDescription:
       "AI solutions for business: customer assistants, document search, summaries, and decision support.",
     heroDescription:
@@ -324,6 +328,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "business-automation",
     title: "Business Automation",
+    metaTitle: "Business Automation Services",
     metaDescription:
       "Business automation that connects email, spreadsheets, and CRMs so invoices, follow-ups, and data entry require less manual work.",
     heroDescription:

@@ -5,9 +5,9 @@ import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { faqCategories, faqsByCategory } from "@/data/faqs";
+import { faqCategories, faqs, faqsByCategory } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "FAQ",
@@ -26,6 +26,7 @@ export default function FaqPage() {
           { name: "FAQ", path: "/faq" },
         ])}
       />
+      <JsonLd id="faq-jsonld" data={faqJsonLd(faqs)} />
       <PageHero
         title="Frequently Asked Questions"
         description="Straightforward answers about our services, process, and how we work with businesses."

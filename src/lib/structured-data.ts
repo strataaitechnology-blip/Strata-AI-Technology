@@ -3,6 +3,7 @@ import { isOrganizationProfileUrl, socialLinks } from "@/config/social";
 
 export const organizationId = `${productionSiteUrl}/#organization`;
 const SITE_ID = `${productionSiteUrl}/#website`;
+export const ceoId = `${productionSiteUrl}/team#nabeela-kausar`;
 const LOGO_URL = `${productionSiteUrl}/logo.png`;
 
 /**
@@ -22,13 +23,34 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": organizationId,
     name: siteConfig.name,
+    alternateName: ["STRATA AI", "Strata AI Technologies"],
     url: productionSiteUrl,
     logo: {
       "@type": "ImageObject",
       url: LOGO_URL,
     },
     image: LOGO_URL,
-    description: siteConfig.description,
+    description: siteConfig.footerDescription,
+    address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+    areaServed: [
+      { "@type": "Country", name: "Pakistan" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Place", name: "Europe" },
+    ],
+    knowsAbout: [
+      "Artificial intelligence",
+      "Web development",
+      "Mobile app development",
+      "Custom business software",
+      "Business automation",
+    ],
+    employee: {
+      "@type": "Person",
+      "@id": ceoId,
+      name: "Dr. Nabeela Kausar",
+      jobTitle: "CEO",
+    },
     ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(email || phone
       ? {
@@ -40,6 +62,33 @@ export function organizationJsonLd() {
           },
         }
       : {}),
+  };
+}
+
+/** The CEO, as described on the team page. */
+export function ceoJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": ceoId,
+    name: "Dr. Nabeela Kausar",
+    jobTitle: "CEO",
+    description: "CEO of STRATA AI Technologies, with a PhD in Artificial Intelligence.",
+    knowsAbout: "Artificial intelligence",
+    worksFor: { "@id": organizationId },
+    url: canonicalUrl("/team"),
+  };
+}
+
+export function faqJsonLd(items: Array<{ question: string; answer: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
   };
 }
 
@@ -79,6 +128,8 @@ export function serviceJsonLd(input: {
   name: string;
   description: string;
   path: string;
+  /** Country names. Defaults to everywhere we work. */
+  areaServed?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -88,6 +139,10 @@ export function serviceJsonLd(input: {
     url: canonicalUrl(input.path),
     provider: { "@id": organizationId },
     serviceType: input.name,
+    areaServed: (input.areaServed ?? ["Pakistan", "United Kingdom", "United States"]).map((name) => ({
+      "@type": "Country",
+      name,
+    })),
   };
 }
 
@@ -141,6 +196,8 @@ export function blogPostJsonLd(post: {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    inLanguage: siteConfig.language,
     url: canonicalUrl(`/blogs/${post.slug}`),
     image: mediaUrl(post.coverUrl),
     ...(post.pdfUrl

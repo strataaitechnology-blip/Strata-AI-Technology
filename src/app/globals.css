@@ -47,6 +47,11 @@
   --accent-soft: #f0f4fe;
   --accent-tint: rgba(37, 99, 235, 0.08);
 
+  /* ── Main buttons: the orange of the logo, with dark text so it is easy to read ── */
+  --cta: #f58220;
+  --cta-hover: #e97312;
+  --cta-foreground: #14171c;
+
   /* ── Semantic states ─────────────────────────────────────── */
   --success: #15803d;
   --danger: #b91c1c;
@@ -186,6 +191,10 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
+
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
 
   --color-success: var(--success);
   --color-danger: var(--danger);

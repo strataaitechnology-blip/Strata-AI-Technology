@@ -67,14 +67,14 @@ export const siteConfig = {
   name: "STRATA AI Technologies",
   shortName: "STRATA",
   url: PRODUCTION_URL,
-  locale: "en_US",
+  locale: "en_GB",
   language: "en",
-  title: "STRATA AI Technologies | AI & Software Development",
+  title: "STRATA AI Technologies | Software House in Islamabad, Pakistan",
   tagline: "Smart Software & Websites Built for Growing Businesses.",
   description:
-    "STRATA AI Technologies delivers custom software development, web and mobile app development, AI solutions, and business automation to help businesses grow.",
+    "Software house in Islamabad, led by a PhD in AI. We build websites, mobile apps, business software and AI tools for companies in Pakistan, the UK and beyond.",
   footerDescription:
-    "We build custom software, websites, mobile apps, and smart business tools that help companies work faster and grow.",
+    "STRATA AI Technologies is a software house in Islamabad. We build websites, mobile apps, business software and AI tools for companies in Pakistan, the UK, the USA and Europe.",
   ogImageAlt:
     "STRATA AI Technologies — Smart software, websites, and automation for growing businesses.",
   keywords: [

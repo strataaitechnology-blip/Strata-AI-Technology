@@ -12,12 +12,12 @@ const base =
   "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants: Record<Variant, string> = {
-  /** Primary CTA — Vibrant tech blue, crisp corporate look */
+  /** The main action on a page, in the orange of the logo. */
   primary:
-    "rounded-lg bg-accent text-accent-foreground font-semibold shadow-sm hover:bg-accent-hover hover:shadow-md active:scale-[0.98]",
+    "rounded-lg bg-cta text-cta-foreground font-semibold shadow-sm hover:bg-cta-hover hover:shadow-md active:scale-[0.98]",
   /** Accent — High-visibility primary action */
   accent:
-    "rounded-lg bg-accent text-accent-foreground font-semibold shadow-sm hover:bg-accent-hover hover:shadow-md active:scale-[0.98]",
+    "rounded-lg bg-cta text-cta-foreground font-semibold shadow-sm hover:bg-cta-hover hover:shadow-md active:scale-[0.98]",
   /** Outlined — secondary actions with refined hover border and subtle tint */
   secondary:
     "rounded-lg border border-border-strong bg-background/80 text-foreground font-medium hover:border-accent hover:text-accent-text hover:bg-accent-soft/40 active:scale-[0.98]",

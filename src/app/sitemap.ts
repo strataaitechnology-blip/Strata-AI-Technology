@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { productionSiteUrl } from "@/config/site";
 import { getBlogPosts } from "@/lib/blogs/store";
+import { placePages } from "@/data/places";
 import { projects } from "@/data/projects";
 import { servicePagePath, servicePages } from "@/data/service-pages";
 
@@ -17,6 +18,7 @@ const staticRoutes: Array<{
     changeFrequency: "monthly" as const,
     priority: 0.8,
   })),
+  ...placePages.map((page) => ({ path: page.path, changeFrequency: "monthly" as const, priority: 0.9 })),
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/solutions", changeFrequency: "monthly", priority: 0.8 },
   { path: "/portfolio", changeFrequency: "monthly", priority: 0.7 },

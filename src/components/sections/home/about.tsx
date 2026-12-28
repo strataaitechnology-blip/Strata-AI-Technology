@@ -15,6 +15,17 @@ export function HomeAbout() {
               Then we build something that fits it. We explain things in plain words, and we agree the
               work, the price and the dates in writing before we start.
             </p>
+            <p className="mt-3 type-body text-muted">
+              We are a{" "}
+              <Link href="/software-house-islamabad" className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-accent">
+                software house in Islamabad
+              </Link>
+              , and we also build{" "}
+              <Link href="/app-development-uk" className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-accent">
+                apps and software for UK businesses
+              </Link>
+              .
+            </p>
             <Link
               href="/about"
               className="mt-3 inline-block type-body font-semibold text-accent-text underline-offset-4 hover:underline"
