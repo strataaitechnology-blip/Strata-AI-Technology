@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The STRATA 3D S mark used for loading states and compact placements. */
+/** The ribbon mark on its navy tile, for loading states and compact placements. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <Image
-      src="/logo-icon.png"
+      src="/logo-tile.png"
       alt=""
       width={32}
       height={32}
@@ -28,11 +28,11 @@ interface LogoProps {
 
 const assets = {
   light: {
-    mark: { src: "/logo-s-light.png", width: 360, height: 270 },
+    mark: { src: "/logo-ribbon-light.png", width: 380, height: 400 },
     wordmark: { src: "/logo-strata-light.png", width: 586, height: 87 },
   },
   dark: {
-    mark: { src: "/logo-s-dark.png", width: 370, height: 293 },
+    mark: { src: "/logo-ribbon-dark.png", width: 380, height: 400 },
     wordmark: { src: "/logo-strata-dark.png", width: 576, height: 88 },
   },
 } as const;
@@ -67,7 +67,7 @@ export function Logo({
       href="/"
       onClick={handleClick}
       aria-label="STRATA AI Technologies — home"
-      className={cn("group inline-flex items-center gap-2 rounded-md", className)}
+      className={cn("group inline-flex items-center gap-2.5 rounded-md", className)}
       suppressHydrationWarning
     >
       <Image
@@ -76,7 +76,7 @@ export function Logo({
         width={mark.width}
         height={mark.height}
         priority={variant === "light"}
-        className="h-9 w-auto shrink-0 object-contain object-left"
+        className="h-11 w-auto shrink-0 object-contain object-left lg:h-12"
       />
       <span className="flex w-max flex-col">
         <Image

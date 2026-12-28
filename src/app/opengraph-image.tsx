@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
           color: "#14171c",
         }}
       >
-        <img src={logoSrc} width={420} height={117} alt="STRATA AI Technologies" />
+        <img src={logoSrc} width={455} height={150} alt="STRATA AI Technologies" />
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 920 }}>
           <div
             style={{

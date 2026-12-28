@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Eye, Target } from "lucide-react";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
@@ -36,7 +37,8 @@ export default function AboutPage() {
       />
 
       <Section labelledBy="about-intro-heading">
-        <Container className="max-w-3xl">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <div>
           <h2
             id="about-intro-heading"
             className="text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
@@ -49,6 +51,15 @@ export default function AboutPage() {
             first, then building tools that fit it — including AI where it reduces routine work without removing human
             control.
           </p>
+          </div>
+          <Image
+            src="/images/art/strata-logo-full.jpg"
+            alt="The STRATA AI Technologies logo: a blue and orange ribbon in the shape of an S around an AI chip, with symbols for code, apps, APIs and automation"
+            width={1200}
+            height={1200}
+            sizes="(min-width: 1024px) 32rem, 100vw"
+            className="w-full max-w-lg rounded-xl"
+          />
         </Container>
       </Section>
 
