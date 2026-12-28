@@ -3,74 +3,56 @@ import { team } from "@/data/team";
 import { cn } from "@/lib/utils";
 import type { TeamMember } from "@/types";
 
-const tints = [
-  "from-[#c3bdf6] to-[#f9c7b8]",
-  "from-[#ffc5a1] to-[#f6b7c6]",
-  "from-[#a5d8f3] to-[#c5b8f5]",
-  "from-[#a6e0d8] to-[#b9d8f5]",
-  "from-[#f8d679] to-[#f7b9a4]",
+export const teamMembers = team.filter((member) => !member.isPlaceholder && member.name);
+export const leaders = teamMembers.filter((member) => member.leadership);
+export const developers = teamMembers.filter((member) => !member.leadership);
+
+const walls = [
+  "bg-[url(/images/art/daylight-lilac.webp)] bg-[position:30%_20%]",
+  "bg-[url(/images/art/daylight-apricot.webp)] bg-[position:60%_30%]",
+  "bg-[url(/images/art/daylight-mint.webp)] bg-[position:40%_30%]",
+  "bg-[url(/images/art/daylight-lilac.webp)] bg-[position:75%_60%]",
+  "bg-[url(/images/art/daylight-apricot.webp)] bg-[position:15%_70%]",
 ];
 
-export const teamMembers = team.filter((member) => !member.isPlaceholder && member.name);
+/** A photo when there is one, otherwise the person's initials on the same coloured walls as the homepage. */
+export function Portrait({ member, className, sizes }: { member: TeamMember; className?: string; sizes: string }) {
+  const frame = cn("relative aspect-[4/5] shrink-0 overflow-hidden rounded-xl bg-surface-strong", className);
 
-function Person({ member, large = false }: { member: TeamMember; large?: boolean }) {
-  const tint = tints[teamMembers.indexOf(member) % tints.length];
-  const size = large ? "h-28 w-28 sm:h-36 sm:w-36" : "h-20 w-20 sm:h-24 sm:w-24";
+  if (member.photo) {
+    return (
+      <div className={frame}>
+        <Image src={member.photo.src} alt={member.photo.alt} fill sizes={sizes} className="object-cover" />
+      </div>
+    );
+  }
 
   return (
-    <li className={cn("flex items-center", large ? "gap-6 sm:gap-8" : "gap-5")}>
-      {member.photo ? (
-        <Image
-          src={member.photo.src}
-          alt={member.photo.alt}
-          width={288}
-          height={288}
-          className={cn(size, "shrink-0 rounded-xl object-cover")}
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className={cn(
-            size,
-            tint,
-            "flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br font-semibold text-[#14171c]",
-            large ? "text-4xl sm:text-5xl" : "text-3xl",
-          )}
-        >
-          {member.initials}
-        </span>
+    <div
+      aria-hidden="true"
+      className={cn(
+        frame,
+        walls[teamMembers.indexOf(member) % walls.length],
+        "@container flex items-center justify-center bg-cover",
       )}
-      <div className="min-w-0">
-        <h3 className={cn("font-semibold leading-tight", large ? "text-2xl sm:text-3xl" : "text-xl")}>
-          {member.name}
-        </h3>
-        <p className={cn("mt-1.5 text-accent-text", large ? "text-lg font-medium" : "font-medium")}>{member.role}</p>
-        {member.bio ? <p className="mt-1 text-muted">{member.bio}</p> : null}
-      </div>
-    </li>
+    >
+      <span className="text-[34cqw] font-semibold leading-none tracking-[-0.04em] text-[#14171c]">
+        {member.initials}
+      </span>
+    </div>
   );
 }
 
-export function TeamList() {
-  const leaders = teamMembers.filter((member) => member.leadership);
-  const others = teamMembers.filter((member) => !member.leadership);
+export function Areas({ member, className }: { member: TeamMember; className?: string }) {
+  if (!member.areas?.length) return null;
 
   return (
-    <div className="space-y-12 sm:space-y-14">
-      {leaders.length > 0 ? (
-        <ul className="grid gap-x-8 gap-y-8 md:grid-cols-2">
-          {leaders.map((member) => (
-            <Person key={member.id} member={member} large />
-          ))}
-        </ul>
-      ) : null}
-      {others.length > 0 ? (
-        <ul className="grid gap-x-8 gap-y-8 border-t border-border-strong pt-12 sm:pt-14 md:grid-cols-2 lg:grid-cols-3">
-          {others.map((member) => (
-            <Person key={member.id} member={member} />
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <ul className={cn("text-foreground", className)}>
+      {member.areas.map((area) => (
+        <li key={area} className="border-t border-border-strong py-3 last:border-b">
+          {area}
+        </li>
+      ))}
+    </ul>
   );
 }

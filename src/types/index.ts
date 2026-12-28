@@ -123,6 +123,10 @@ export interface TeamMember {
   name?: string;
   bio?: string;
   photo?: ImageAsset;
+  /** A qualification, shown under the role. */
+  credential?: string;
+  /** Two or three things this person is responsible for. */
+  areas?: string[];
   /** Shown in place of a photo until there is one. */
   initials?: string;
   /** Leaders are shown first, on their own row. */
