@@ -50,7 +50,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       id="hero"
       aria-roledescription="carousel"
       aria-label="Introduction"
-      className="relative -mt-[calc(4rem+1px)] grid min-h-[53rem] overflow-hidden bg-surface-strong lg:-mt-[calc(4.5rem+1px)] lg:min-h-[min(44rem,100svh)]"
+      className="relative -mt-[calc(4rem+1px)] grid min-h-[50rem] overflow-hidden bg-surface-strong lg:-mt-[calc(4.5rem+1px)] lg:min-h-[min(42rem,calc(100svh-4.25rem))]"
       onFocus={() => setAuto(false)}
       onTouchStart={(event) => {
         touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
@@ -89,10 +89,10 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 name={slide.video}
                 playing={active && playing}
                 priority={index === 0}
-                className="film-on-page absolute bottom-20 right-0 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:bottom-auto lg:top-[52%] lg:aspect-video lg:h-auto lg:w-[90%] lg:max-w-[min(74rem,152svh)] lg:-translate-y-1/2"
+                className="film-on-page absolute bottom-20 right-0 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:bottom-auto lg:top-[52%] lg:aspect-video lg:h-auto lg:w-[90%] lg:max-w-[min(74rem,136svh)] lg:-translate-y-1/2"
               />
             )}
-            <Container className="relative flex flex-col pt-28 lg:justify-center lg:pb-28 lg:pt-32">
+            <Container className="relative flex flex-col pt-28 lg:justify-center lg:pb-24 lg:pt-28">
               <div className="lg:max-w-[45%]">{slide.content}</div>
             </Container>
           </div>

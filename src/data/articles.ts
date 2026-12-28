@@ -79,6 +79,7 @@ export const articles: BlogPost[] = [
     category: "Websites",
     publishedAt: "2026-12-28",
     coverUrl: cover("slow-phone"),
+    squareCover: true,
     body: [
       { text: "Your own website always seems quick to you. You open it on a good connection, on a phone that has already saved half of it. A new customer on a train sees something different." },
       { heading: "Check it in a minute" },
@@ -112,6 +113,7 @@ export const articles: BlogPost[] = [
     category: "Business",
     publishedAt: "2026-12-28",
     coverUrl: cover("shop-checkout"),
+    squareCover: true,
     body: [
       { text: "An online shop can be ready in a few weeks. Shops that struggle after that rarely have a website problem. Usually nobody decided who packs the parcels." },
       { heading: "1. What you will sell first" },

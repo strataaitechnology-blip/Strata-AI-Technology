@@ -440,3 +440,45 @@
 .studio-wall {
   background: 60% 0 / cover no-repeat;
 }
+
+/* A row of pictures that glides to the left for ever. See ui/moving-row.tsx. */
+.moving-row-frame {
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.moving-row {
+  display: flex;
+  width: max-content;
+  animation: moving-row linear infinite paused;
+}
+.moving-row[data-running="true"] {
+  animation-play-state: running;
+  will-change: transform;
+}
+.moving-row-frame:active .moving-row,
+.moving-row-frame:has(:focus-visible) .moving-row {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .moving-row-frame:hover .moving-row {
+    animation-play-state: paused;
+  }
+}
+@keyframes moving-row {
+  to {
+    transform: translate3d(calc(-100% / var(--copies)), 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving-row-frame {
+    overflow-x: auto;
+    touch-action: auto;
+  }
+  .moving-row {
+    animation: none;
+  }
+  .moving-row [data-copy] {
+    display: none;
+  }
+}

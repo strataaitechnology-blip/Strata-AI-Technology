@@ -10,6 +10,7 @@ export const projectCategories: Array<"All" | ProjectCategory> = ["All", "Mobile
 export const projects: Project[] = [
   {
     slug: "recovero",
+    squareImage: true,
     name: "Recovero",
     category: "Mobile",
     industry: "Vehicle recovery",
@@ -34,6 +35,7 @@ export const projects: Project[] = [
   },
   {
     slug: "driving-instructor-app",
+    squareImage: true,
     name: "Driving instructor app",
     category: "Mobile",
     industry: "Driving lessons, United Kingdom",

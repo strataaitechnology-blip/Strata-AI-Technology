@@ -107,6 +107,8 @@ export interface Project {
   image: ImageAsset;
   /** True while the picture is a drawing rather than a real screenshot. */
   imageIsIllustration?: boolean;
+  /** The picture still reads well cropped to a square, used in the moving row. */
+  squareImage?: boolean;
   /** True for a design made to show what we can build. Always labelled as such, never as client work. */
   isConcept?: boolean;
   featured?: boolean;
@@ -232,6 +234,8 @@ export interface BlogPost {
   category: BlogCategory | string;
   publishedAt: string;
   coverUrl: string;
+  /** The cover still reads well cropped to a square, used in the moving row. */
+  squareCover?: boolean;
   /** Set for posts published as a PDF from /admin/blogs. */
   pdfUrl?: string;
   /** Set for articles written directly in src/data/articles.ts. */
