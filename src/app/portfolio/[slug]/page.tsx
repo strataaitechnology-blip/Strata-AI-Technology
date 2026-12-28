@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </figcaption>
             ) : project.imageIsIllustration ? (
               <figcaption className="mt-3 text-sm text-muted">
-                An illustration of how the app works.
+                An illustration of how it works.
               </figcaption>
             ) : null}
           </figure>

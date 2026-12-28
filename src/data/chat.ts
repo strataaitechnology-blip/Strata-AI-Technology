@@ -204,11 +204,11 @@ export const chatTopics: ChatTopic[] = [
     id: "work",
     question: "Can I see your work?",
     answer:
-      "Yes. We have built Recovero, an app for booking a recovery truck, and an app that helps UK learners find a driving instructor. The portfolio also shows our own website and some concept designs, which are labelled as concepts.",
+      "Yes. We have built Recovero, an app for booking a recovery truck, an app that helps UK learners find a driving instructor, a website for education agents, and an AI agent that manages customer care for online shops. The portfolio also has concept designs, which are labelled as concepts.",
     link: { label: "See our work", href: "/portfolio" },
     words: [
       "portfolio", "your work", "previous work", "past work", "examples", "example", "case stud*", "projects you", "have you built", "have you made",
-      "show me", "samples", "sample", "your clients", "references", "experience", "recovero", "driving instructor",
+      "show me", "samples", "sample", "your clients", "references", "experience", "recovero", "driving instructor", "education agent*",
     ],
     next: ["team", "pricing", "start"],
   },

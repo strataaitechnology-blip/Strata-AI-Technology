@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
         destination: "/services/custom-software",
         permanent: true,
       },
-      ...["hnsc-survival-analysis-xai", "deep-learning-skin-cancer-classification"].map((slug) => ({
+      ...["hnsc-survival-analysis-xai", "deep-learning-skin-cancer-classification", "strata-website"].map((slug) => ({
         source: `/portfolio/${slug}`,
         destination: "/portfolio",
         permanent: true,
