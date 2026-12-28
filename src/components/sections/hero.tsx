@@ -61,7 +61,7 @@ export function Hero() {
         slides={[
           {
             name: "What we do",
-            video: "sketch-to-app",
+            video: "code-to-app",
             closeUp: true,
             wall: "daylight-lilac",
             photo: homePhoto,
