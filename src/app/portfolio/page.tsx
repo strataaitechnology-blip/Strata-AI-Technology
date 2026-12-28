@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { ProjectCard } from "@/components/sections/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { projects } from "@/data/projects";
+import { builtProjects, conceptProjects } from "@/data/projects";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Apps built by STRATA AI Technologies, including Recovero for recovery trucks and a driving instructor app for the United Kingdom.",
+    "Work by STRATA AI Technologies, including the Recovero recovery truck app and a driving instructor app for the United Kingdom, with concept designs for websites, software, automation and AI.",
   path: "/portfolio",
 });
 
 export default function PortfolioPage() {
-  const published = projects.filter((project) => !project.isPlaceholder);
-
   return (
     <>
       <JsonLd
@@ -31,50 +28,51 @@ export default function PortfolioPage() {
       />
       <PageHero
         title="Portfolio"
-        description="Apps we have designed and built."
+        description="Work we have designed and built, and concept designs that show what we could make for you."
         breadcrumbs={[{ label: "Portfolio" }]}
       />
 
-      <Section labelledBy="portfolio-list-heading">
+      <Section labelledBy="built-heading">
         <Container>
-          <h2 id="portfolio-list-heading" className="sr-only">
-            Projects
+          <h2 id="built-heading" className="text-3xl font-semibold sm:text-5xl">
+            What we&rsquo;ve built
           </h2>
-          {published.length === 0 ? (
-            <p className="text-muted">Project case studies will appear here when they are ready to share.</p>
-          ) : (
-            <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {published.map((project) => (
-                <li key={project.slug} className="group relative">
-                  <div className="overflow-hidden rounded-xl bg-surface-strong">
-                    <Image
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      width={project.image.width}
-                      height={project.image.height}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="aspect-[7/5] w-full object-cover"
-                    />
-                  </div>
-                  <p className="mt-6 text-muted">{project.industry}</p>
-                  <h3 className="mt-1 text-2xl font-semibold leading-snug sm:text-3xl">
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                    >
-                      {project.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{project.description}</p>
+          <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {builtProjects.map((project, index) => {
+              const alone = builtProjects.length % 2 === 1 && index === builtProjects.length - 1;
+              return (
+                <li key={project.slug} className={alone ? "md:col-span-2" : undefined}>
+                  <ProjectCard project={project} layout={alone ? "wide" : "stacked"} />
                 </li>
-              ))}
-            </ul>
-          )}
-          {published.some((project) => project.imageIsIllustration) ? (
-            <p className="mt-10 text-sm text-muted">Pictures are illustrations of how each app works.</p>
+              );
+            })}
+          </ul>
+          {builtProjects.some((project) => project.imageIsIllustration) ? (
+            <p className="mt-10 text-sm text-muted">App pictures are illustrations of how each app works.</p>
           ) : null}
         </Container>
       </Section>
+
+      {conceptProjects.length > 0 ? (
+        <Section labelledBy="concepts-heading" className="border-t border-border">
+          <Container>
+            <h2 id="concepts-heading" className="text-3xl font-semibold sm:text-5xl">
+              Concept designs
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+              We designed these to show what we could build for a business like yours. They use sample
+              content and weren&rsquo;t made for a client.
+            </p>
+            <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+              {conceptProjects.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
       <CtaBand />
     </>
   );

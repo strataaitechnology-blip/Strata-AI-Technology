@@ -27,7 +27,8 @@ function isBlogPost(value: unknown): value is BlogPost {
 }
 
 function sortPosts(posts: BlogPost[]): BlogPost[] {
-  return [...posts].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+  // Posts from the same day keep the order they are listed in.
+  return [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 function mergePosts(local: BlogPost[], remote: BlogPost[]): BlogPost[] {

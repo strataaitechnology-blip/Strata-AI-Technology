@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProjectBySlug(slug);
   if (!project || project.isPlaceholder) return {};
   return buildMetadata({
-    title: project.name,
+    title: project.isConcept ? `${project.name} (concept design)` : project.name,
     description: project.description,
     path: `/portfolio/${project.slug}`,
   });
@@ -64,11 +64,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               alt={project.image.alt}
               width={project.image.width}
               height={project.image.height}
-              className="aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[16/9]"
+              className="aspect-[7/5] w-full rounded-xl object-cover sm:aspect-[16/10]"
               sizes="(min-width: 1280px) 74rem, 100vw"
               preload
             />
-            {project.imageIsIllustration ? (
+            {project.isConcept ? (
+              <figcaption className="mt-4 text-base text-muted">
+                This is a concept design with sample content. We made it to show what we can build, and it
+                wasn&rsquo;t made for a client.
+              </figcaption>
+            ) : project.imageIsIllustration ? (
               <figcaption className="mt-3 text-sm text-muted">
                 An illustration of how the app works.
               </figcaption>

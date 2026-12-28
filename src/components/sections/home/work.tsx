@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ProjectCard } from "@/components/sections/project-card";
 import { Container } from "@/components/ui/container";
-import { projects } from "@/data/projects";
+import { builtProjects, conceptProjects } from "@/data/projects";
+
+const featured = builtProjects.filter((project) => project.featured);
 
 export function Work() {
   return (
@@ -16,33 +18,30 @@ export function Work() {
           </Link>
         </div>
         <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {projects.map((project) => (
-            <li key={project.slug} className="group relative">
-              <div className="overflow-hidden rounded-xl bg-surface-strong">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="aspect-[7/5] w-full object-cover"
-                />
-              </div>
-              <p className="mt-6 text-muted">{project.name}</p>
-              <h3 className="mt-1 text-2xl font-semibold leading-snug sm:text-3xl">
-                <Link
-                  href={`/portfolio/${project.slug}`}
-                  className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                >
-                  {project.headline}
-                </Link>
-              </h3>
-              <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{project.description}</p>
+          {featured.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} />
             </li>
           ))}
         </ul>
-        {projects.some((project) => project.imageIsIllustration) ? (
+        {featured.some((project) => project.imageIsIllustration) ? (
           <p className="mt-8 text-sm text-muted">Pictures are illustrations of how each app works.</p>
+        ) : null}
+
+        {conceptProjects.length > 0 ? (
+          <div className="mt-16 border-t border-border-strong pt-12 sm:mt-20 sm:pt-16">
+            <h2 className="text-2xl font-semibold sm:text-3xl">Concept designs</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+              Designs we made to show what we could build for a business like yours.
+            </p>
+            <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {conceptProjects.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} layout="small" />
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </Container>
     </section>

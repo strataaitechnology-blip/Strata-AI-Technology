@@ -107,6 +107,8 @@ export interface Project {
   image: ImageAsset;
   /** True while the picture is a drawing rather than a real screenshot. */
   imageIsIllustration?: boolean;
+  /** True for a design made to show what we can build. Always labelled as such, never as client work. */
+  isConcept?: boolean;
   featured?: boolean;
   /** Set to false once this entry describes a real, approved project. */
   isPlaceholder: boolean;
@@ -231,7 +233,8 @@ export interface BlogPost {
 export type ArticleBlock =
   | { heading: string }
   | { text: string }
-  | { list: string[] };
+  | { list: string[] }
+  | { sources: Array<{ label: string; href: string }> };
 
 /* ── Legal ──────────────────────────────────────────────── */
 export interface LegalTable {

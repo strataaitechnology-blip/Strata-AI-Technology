@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Download, FileText } from "lucide-react";
+import { BlogCard } from "@/components/sections/blog-card";
 import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArticleBody } from "@/components/sections/article-body";
@@ -39,6 +40,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) notFound();
+  const more = (await getBlogPosts()).filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
     <>
@@ -70,14 +72,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h2 id="blog-article-heading" className="sr-only">
             {post.title}
           </h2>
-          <div className="relative mt-6 aspect-[2/1] overflow-hidden bg-surface">
+          <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-xl bg-surface">
             <Image
               src={post.coverUrl}
-              alt={post.title}
+              alt=""
               fill
               sizes="(min-width: 768px) 768px, 100vw"
               className="object-cover"
-              priority
+              preload
             />
           </div>
           {post.body ? <ArticleBody blocks={post.body} /> : null}
@@ -114,6 +116,23 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </Container>
       </Section>
+
+      {more.length > 0 ? (
+        <Section labelledBy="more-articles-heading" className="bg-surface-strong">
+          <Container>
+            <h2 id="more-articles-heading" className="text-3xl font-semibold sm:text-4xl">
+              More articles
+            </h2>
+            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((item) => (
+                <li key={item.slug}>
+                  <BlogCard post={item} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
     </>
   );
 }

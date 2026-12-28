@@ -11,9 +11,9 @@ import { blogListJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Insights & Blogs",
+  title: "Blog",
   description:
-    "Explore our latest insights, research, ideas, and developments in Artificial Intelligence and Technology.",
+    "Plain advice on websites, apps, business software, automation and AI, from STRATA AI Technologies.",
   path: "/blogs",
 });
 
@@ -36,7 +36,7 @@ export default async function BlogsPage() {
 
       <PageHero
         title="Blog"
-        description="Plain advice on websites, business software, automation and AI."
+        description="Plain advice on websites, apps, business software, automation and AI."
         breadcrumbs={[{ label: "Blogs" }]}
       />
 
@@ -53,13 +53,16 @@ export default async function BlogsPage() {
               </p>
             </div>
           ) : (
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <BlogCard post={post} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <BlogCard post={posts[0]} lead />
+              <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {posts.slice(1).map((post) => (
+                  <li key={post.slug}>
+                    <BlogCard post={post} />
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </Container>
       </Section>
