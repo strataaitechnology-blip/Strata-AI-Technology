@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -11,16 +11,31 @@ import { cn } from "@/lib/utils";
 export function LoopVideo({
   name,
   playing = true,
-  priority = false,
+  shown = true,
+  preload = "none",
+  still,
   className,
+  style,
 }: {
   /** File name in /public/video, without the extension. */
   name: string;
   playing?: boolean;
-  priority?: boolean;
+  /** The film goes back to its first frame each time this turns true, so a story is never joined halfway. */
+  shown?: boolean;
+  preload?: "none" | "metadata" | "auto";
+  /** Another picture for visitors who prefer no motion, when the first frame says little by itself. */
+  still?: string;
   className?: string;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !shown) return;
+    if (still && window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.poster = `/video/${still}.jpg`;
+    else if (video.currentTime > 0) video.currentTime = 0;
+  }, [shown, still]);
 
   useEffect(() => {
     const video = ref.current;
@@ -43,11 +58,12 @@ export function LoopVideo({
       muted
       loop
       playsInline
-      preload={priority ? "metadata" : "none"}
+      preload={preload}
       poster={`/video/${name}.jpg`}
       aria-hidden="true"
       tabIndex={-1}
       className={cn("object-cover", className)}
+      style={style}
     >
       <source src={`/video/${name}.webm`} type="video/webm" />
       <source src={`/video/${name}.mp4`} type="video/mp4" />

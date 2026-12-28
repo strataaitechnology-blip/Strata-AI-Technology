@@ -61,8 +61,7 @@ export function Hero() {
         slides={[
           {
             name: "What we do",
-            video: "code-to-app",
-            closeUp: true,
+            film: { name: "draw-code-app", ratio: 1400 / 860, seconds: 10, height: "min(38rem, 77svh)" },
             wall: "daylight-lilac",
             photo: homePhoto,
             content: (
@@ -82,7 +81,7 @@ export function Hero() {
           },
           {
             name: "Our work",
-            video: "light-recovero",
+            film: { name: "recovery-job", ratio: 1080 / 860, seconds: 18, height: "min(34rem, 77svh)", inset: true },
             wall: "daylight-apricot",
             content: (
               <>
@@ -100,7 +99,7 @@ export function Hero() {
           },
           {
             name: "Automation",
-            video: "light-automation",
+            film: { name: "order-flow", ratio: 1260 / 860, seconds: 12, height: "min(36rem, 71svh)" },
             wall: "daylight-mint",
             content: (
               <>

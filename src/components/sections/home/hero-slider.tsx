@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -11,9 +11,11 @@ import type { ImageAsset } from "@/types";
 
 interface Slide {
   name: string;
-  video: string;
-  /** The film is cropped close to its subject (1400 × 860) instead of being a wide 16:9 scene. */
-  closeUp?: boolean;
+  /**
+   * The film: its width divided by its height, its length (the slide stays for one full play),
+   * and how tall it may be on a large screen so that it clears the menu and the arrows.
+   */
+  film: { name: string; ratio: number; seconds: number; height: string; inset?: boolean };
   /** Wall behind the film: a file name in /public/images/art. */
   wall: string;
   /** Used in place of the video when set. */
@@ -21,26 +23,15 @@ interface Slide {
   content: ReactNode;
 }
 
-const SLIDE_MS = 10_000;
 const roundButton =
   "flex h-12 w-12 items-center justify-center rounded-full border border-transparent bg-white text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-white";
 
 export function HeroSlider({ slides }: { slides: Slide[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
-  /** Slides move on by themselves until the visitor picks one. */
+  /** Slides move on by themselves, when the bar above their name is full, until the visitor picks one. */
   const [auto, setAuto] = useState(true);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    if (!auto || !playing) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(
-      () => setCurrent((index) => (index + 1) % slides.length),
-      SLIDE_MS
-    );
-    return () => window.clearTimeout(timer);
-  }, [auto, playing, current, slides.length]);
 
   const show = (index: number) => {
     setAuto(false);
@@ -88,14 +79,21 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               </>
             ) : (
               <LoopVideo
-                name={slide.video}
+                name={slide.film.name}
+                still={`${slide.film.name}-still`}
                 playing={active && playing}
-                priority={index === 0}
+                shown={active}
+                // The next film is fetched while this one plays, so it can start at once.
+                preload={active || (auto && index === (current + 1) % slides.length) ? "auto" : "none"}
+                style={{ "--ratio": slide.film.ratio, "--tall": slide.film.height, aspectRatio: slide.film.ratio } as CSSProperties}
                 className={cn(
-                  "film-on-page absolute right-0 lg:bottom-auto lg:-translate-y-1/2",
-                  slide.closeUp
-                    ? "bottom-28 aspect-[70/43] w-full sm:bottom-24 sm:w-[31rem] lg:top-[51%] lg:w-[57vw] lg:max-w-[min(62rem,124svh)]"
-                    : "bottom-20 h-[22rem] w-full object-[100%_50%] sm:h-[25rem] lg:top-[52%] lg:aspect-video lg:h-auto lg:w-[90%] lg:max-w-[min(74rem,136svh)]"
+                  "film-on-page absolute bottom-[6.25rem] max-sm:inset-x-0 max-sm:mx-auto max-sm:w-[min(100%,calc(var(--ratio)*18rem))]",
+                  "sm:bottom-24 sm:h-[19rem]",
+                  "lg:bottom-auto lg:top-[51%] lg:h-auto lg:w-[min(57vw,calc(var(--ratio)*var(--tall)))] lg:-translate-y-1/2",
+                  // A film that fades out on both sides may stand clear of the edge.
+                  slide.film.inset
+                    ? "sm:right-[4vw] lg:top-[48%] [@media(min-width:1180px)_and_(max-height:700px)]:right-[14vw]"
+                    : "sm:right-0"
                 )}
               />
             )}
@@ -125,7 +123,8 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   <span
                     aria-hidden="true"
                     className={cn("absolute -top-0.5 left-0 h-0.5 bg-foreground", auto ? "slide-progress" : "w-full")}
-                    style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: playing ? "running" : "paused" }}
+                    style={{ animationDuration: `${slide.film.seconds}s`, animationPlayState: playing ? "running" : "paused" }}
+                    onAnimationEnd={() => setCurrent((index + 1) % slides.length)}
                   />
                 ) : null}
                 {slide.name}
