@@ -42,7 +42,7 @@ function HeroPoints() {
           {points.map(({ text, Icon }) => (
             <li
               key={text}
-              className="flex items-center gap-3 text-sm font-medium leading-snug lg:border-l lg:border-border-strong lg:pl-4 lg:text-[0.875rem] lg:first:border-l-0 lg:first:pl-0 xl:pl-6 xl:text-[0.9375rem] 2xl:pl-8"
+              className="flex items-center gap-3 text-sm font-medium leading-snug lg:gap-2 lg:border-l lg:border-border-strong lg:pl-3 lg:text-[0.8125rem] xl:gap-3 lg:first:border-l-0 lg:first:pl-0 xl:pl-6 xl:text-[0.9375rem] 2xl:pl-8"
             >
               <Icon className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
               {text}
