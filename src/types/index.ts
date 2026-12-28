@@ -123,6 +123,10 @@ export interface TeamMember {
   name?: string;
   bio?: string;
   photo?: ImageAsset;
+  /** Shown in place of a photo until there is one. */
+  initials?: string;
+  /** Leaders are shown first, on their own row. */
+  leadership?: boolean;
   linkedin?: string;
   /** Set to false once this entry describes a real team member. */
   isPlaceholder: boolean;
