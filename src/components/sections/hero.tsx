@@ -23,8 +23,8 @@ export function Hero() {
                 <span className="block">We build it.</span>
               </h1>
               <p className={textClass}>
-                We&rsquo;re a software house in Islamabad. We build websites, mobile apps and business
-                software for companies in Pakistan, the UK, the USA and Europe.
+                The world is developing and changing fast, and every business needs innovation to keep
+                up. We build the websites, apps and software to do it.
               </p>
               <ButtonLink href="/#contact" size="lg" className="mt-7 sm:mt-9">
                 Start your project
