@@ -81,7 +81,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-col gap-2 border-t border-border pt-6 sm:max-2xl:pr-28 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-2 border-t border-border pt-6 sm:max-2xl:pr-12 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} STRATA AI Technologies. All rights
             reserved.

@@ -38,7 +38,7 @@ function HeroPoints() {
   return (
     <div className="border-b border-border bg-white">
       <Container>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 lg:flex lg:h-[4.25rem] lg:items-center lg:justify-between lg:gap-0 lg:py-0 lg:max-2xl:pr-32">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 lg:flex lg:h-[4.25rem] lg:items-center lg:justify-between lg:gap-0 lg:py-0 lg:max-2xl:pr-12">
           {points.map(({ text, Icon }) => (
             <li
               key={text}
