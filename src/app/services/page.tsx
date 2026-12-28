@@ -52,8 +52,8 @@ export default function ServicesIndexPage() {
             {servicePages.map((page) => (
               <li key={page.slug}>
                 <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
-                  <h3 className="text-xl font-bold text-primary">{page.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                  <h3 className="type-sub text-primary">{page.title}</h3>
+                  <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">
                     {page.heroDescription}
                   </p>
                   <div className="mt-6">

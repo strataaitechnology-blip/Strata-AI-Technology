@@ -2,11 +2,11 @@ import type { ArticleBlock } from "@/types";
 
 export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
-    <div className="mt-10 text-lg leading-[1.75] text-foreground">
+    <div className="mt-10 text-[1.0625rem] leading-[1.75] text-foreground">
       {blocks.map((block, index) => {
         if ("heading" in block) {
           return (
-            <h2 key={index} className="mb-3 mt-10 text-2xl font-semibold leading-snug">
+            <h2 key={index} className="type-sub mb-3 mt-10">
               {block.heading}
             </h2>
           );

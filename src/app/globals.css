@@ -195,6 +195,46 @@
 }
 
 /* ────────────────────────────────────────────────────────────
+   TYPE SCALE
+   One set of sizes for the whole site. Use these instead of text-3xl, text-5xl
+   and so on, so every page keeps the same calm rhythm.
+   Phone → computer:  page 30 → 44, section 24 → 34, sub 20 → 24, item 17,
+   lead 17, body 16.
+   ──────────────────────────────────────────────────────────── */
+@utility type-page {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.024em;
+  font-weight: 600;
+}
+@utility type-section {
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@utility type-sub {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  font-weight: 600;
+}
+@utility type-item {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-lead {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ────────────────────────────────────────────────────────────
    BASE STYLES
    ──────────────────────────────────────────────────────────── */
 @layer base {

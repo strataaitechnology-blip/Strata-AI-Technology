@@ -27,7 +27,7 @@ export default function NotFound() {
         </p>
         <h1
           id="not-found-heading"
-          className="mt-4 text-2xl font-semibold text-primary sm:text-3xl"
+          className="mt-4 type-section text-primary"
         >
           This page isn&apos;t part of the stack.
         </h1>

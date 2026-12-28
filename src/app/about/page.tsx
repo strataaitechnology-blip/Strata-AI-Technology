@@ -41,7 +41,7 @@ export default function AboutPage() {
           <div>
           <h2
             id="about-intro-heading"
-            className="text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="type-section text-primary"
           >
             An AI-focused research and development company
           </h2>
@@ -77,8 +77,8 @@ export default function AboutPage() {
               return (
                 <li key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-xs">
                   <Icon className="h-6 w-6 text-accent" strokeWidth={1.8} />
-                  <h3 className="mt-4 text-xl font-bold text-primary">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                  <h3 className="mt-4 type-item text-primary">{item.title}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
                 </li>
               );
             })}
@@ -90,16 +90,16 @@ export default function AboutPage() {
         <Container>
           <h2
             id="approach-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             How we approach real-world problems
           </h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step) => (
               <li key={step.id} className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-xs font-bold text-accent-text">{step.step}</p>
-                <h3 className="mt-2 text-base font-bold text-primary">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                <p className="text-sm font-semibold text-accent-text">{step.step}</p>
+                <h3 className="mt-2 type-item text-primary">{step.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -110,16 +110,16 @@ export default function AboutPage() {
         <Container>
           <h2
             id="expertise-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             Technical expertise
           </h2>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {technologyGroups.map((group) => (
               <li key={group.id} className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="text-lg font-bold text-primary">{group.title}</h3>
-                <p className="mt-2 text-sm text-muted">{group.description}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-muted">
+                <h3 className="type-item text-primary">{group.title}</h3>
+                <p className="mt-2 text-[0.95rem] text-muted">{group.description}</p>
+                <ul className="mt-4 space-y-1.5 text-[0.95rem] text-muted">
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -134,15 +134,15 @@ export default function AboutPage() {
         <Container>
           <h2
             id="principles-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             Research and development principles
           </h2>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {principles.map((principle) => (
               <li key={principle.id} className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="text-lg font-bold text-primary">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{principle.description}</p>
+                <h3 className="type-item text-primary">{principle.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{principle.description}</p>
               </li>
             ))}
           </ul>

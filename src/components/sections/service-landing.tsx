@@ -51,7 +51,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           <h2 id="service-overview-heading" className="sr-only">
             About {page.title}
           </h2>
-          <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[1.05rem]">
+          <div className="space-y-5 type-body text-muted">
             {page.intro.map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
@@ -69,7 +69,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
         <Container>
           <h2
             id="benefits-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             {page.benefitsHeading}
           </h2>
@@ -79,8 +79,8 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
                 key={benefit.title}
                 className="rounded-2xl border border-border bg-card p-6 shadow-xs"
               >
-                <h3 className="text-lg font-bold text-primary">{benefit.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <h3 className="type-item text-primary">{benefit.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
                   {benefit.description}
                 </p>
               </li>
@@ -93,7 +93,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
         <Container>
           <h2
             id="use-cases-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             {page.useCasesHeading}
           </h2>
@@ -103,8 +103,8 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
                 key={useCase.title}
                 className="rounded-2xl border border-border bg-card p-6 shadow-xs"
               >
-                <h3 className="text-lg font-bold text-primary">{useCase.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <h3 className="type-item text-primary">{useCase.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
                   {useCase.description}
                 </p>
               </li>
@@ -117,7 +117,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
         <Container>
           <h2
             id="deliverables-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             {page.deliverablesHeading}
           </h2>
@@ -133,8 +133,8 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 className="text-sm font-bold text-primary">{item.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                  <h3 className="text-sm font-semibold text-primary">{item.name}</h3>
+                  <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">
                     {item.description}
                   </p>
                 </div>
@@ -148,16 +148,16 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
         <Container>
           <h2
             id="approach-heading"
-            className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+            className="max-w-3xl type-section text-primary"
           >
             Our development approach
           </h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step) => (
               <li key={step.id} className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-xs font-bold text-accent-text">{step.step}</p>
-                <h3 className="mt-2 text-base font-bold text-primary">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                <p className="text-sm font-semibold text-accent-text">{step.step}</p>
+                <h3 className="mt-2 text-base font-semibold text-primary">{step.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -169,7 +169,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           <Container>
             <h2
               id="related-services-heading"
-              className="max-w-3xl text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+              className="max-w-3xl type-section text-primary"
             >
               Related services
             </h2>
@@ -180,10 +180,10 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
                     href={servicePagePath(item.slug)}
                     className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-200 hover:border-accent/40 hover:shadow-panel"
                   >
-                    <h3 className="text-lg font-bold text-primary group-hover:text-accent-text">
+                    <h3 className="type-item text-primary group-hover:text-accent-text">
                       {item.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                    <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">
                       {item.heroDescription}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-accent-text">

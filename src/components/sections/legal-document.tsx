@@ -125,7 +125,7 @@ export function LegalDocument({ sections }: LegalDocumentProps) {
               >
                 <h2
                   id={`${section.id}-title`}
-                  className="text-lg font-semibold text-primary sm:text-xl"
+                  className="type-item text-primary"
                 >
                   {section.title}
                 </h2>

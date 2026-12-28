@@ -7,17 +7,17 @@ export function ContactSection() {
   const { email, phone, address, city } = siteConfig.contact;
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-surface-strong py-16 sm:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="bg-surface-strong py-14 sm:py-20">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div>
-          <h2 id="contact-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="contact-heading" className="type-section">
             Tell us what you need
           </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+          <p className="mt-4 max-w-md type-lead text-muted">
             A few lines is enough. Someone from our team will reply within 24 hours with honest advice
             and a next step.
           </p>
-          <address className="mt-8 space-y-2 text-lg not-italic">
+          <address className="mt-7 space-y-1.5 not-italic">
             {email ? (
               <a
                 href={`mailto:${email}`}

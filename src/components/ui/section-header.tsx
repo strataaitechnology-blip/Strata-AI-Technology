@@ -48,12 +48,12 @@ export function SectionHeader({
       ) : null}
       <Heading
         id={id}
-        className="text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-primary"
+        className="type-section text-primary"
       >
         {title}
       </Heading>
       {description ? (
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
+        <p className="mt-4 max-w-2xl type-lead text-muted">
           {description}
         </p>
       ) : null}

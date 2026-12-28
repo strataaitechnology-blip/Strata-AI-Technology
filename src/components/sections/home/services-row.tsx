@@ -16,10 +16,10 @@ export function ServicesRow() {
   };
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="overflow-hidden bg-surface-strong py-16 sm:py-24">
+    <section id="services" aria-labelledby="services-heading" className="overflow-hidden bg-surface-strong py-14 sm:py-20">
       <Container>
         <div className="flex items-end justify-between gap-6">
-          <h2 id="services-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="services-heading" className="type-section">
             Our services
           </h2>
           <div className="hidden gap-2 sm:flex">
@@ -50,7 +50,7 @@ export function ServicesRow() {
                 className="group flex h-full flex-col overflow-hidden rounded-xl bg-white"
               >
                 <div className="flex-1 p-7">
-                  <h3 className="text-[1.7rem] font-semibold leading-tight">{service.title}</h3>
+                  <h3 className="type-sub">{service.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{service.text}</p>
                   <span className="mt-5 inline-block font-semibold text-accent-text underline-offset-4 group-hover:underline">
                     Learn more

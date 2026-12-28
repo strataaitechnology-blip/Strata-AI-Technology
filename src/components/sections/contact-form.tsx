@@ -410,7 +410,7 @@ export function ContactForm() {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
           <CircleCheck className="h-7 w-7" aria-hidden="true" />
         </span>
-        <h3 className="text-2xl font-semibold text-foreground">{delivered ? "Message Sent!" : "Message Received!"}</h3>
+        <h3 className="type-sub text-foreground">{delivered ? "Message Sent!" : "Message Received!"}</h3>
         <p className="max-w-md text-muted">{feedback || "Thank you for reaching out. We will review your request and get back to you within 24 hours."}</p>
         <Button variant="secondary" onClick={reset}>
           Send another message

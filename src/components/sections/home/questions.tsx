@@ -7,10 +7,10 @@ export function Questions() {
   const items = homeFaqIds.flatMap((id) => faqs.filter((faq) => faq.id === id));
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="border-t border-border py-16 sm:py-24">
+    <section id="faq" aria-labelledby="faq-heading" className="border-t border-border py-14 sm:py-20">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <div>
-          <h2 id="faq-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="faq-heading" className="type-section">
             Before you ask
           </h2>
           <Link
@@ -23,13 +23,13 @@ export function Questions() {
         <div className="border-b border-border-strong">
           {items.map((faq) => (
             <details key={faq.id} className="group border-t border-border-strong">
-              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-xl font-medium [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-4 text-[1.0625rem] font-medium [&::-webkit-details-marker]:hidden">
                 {faq.question}
-                <span aria-hidden="true" className="text-2xl leading-none text-accent group-open:rotate-45">
+                <span aria-hidden="true" className="text-xl leading-none text-accent group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">{faq.answer}</p>
+              <p className="max-w-2xl pb-6 type-body text-muted">{faq.answer}</p>
             </details>
           ))}
         </div>

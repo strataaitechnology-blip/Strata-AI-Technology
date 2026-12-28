@@ -37,7 +37,7 @@ export function FaqAccordion({ items = allFaqs }: { items?: Faq[] }) {
               >
                 <span
                   className={cn(
-                    "text-base font-bold leading-snug tracking-tight transition-colors sm:text-lg",
+                    "type-item transition-colors",
                     open ? "text-primary font-bold" : "text-foreground group-hover:text-primary"
                   )}
                 >

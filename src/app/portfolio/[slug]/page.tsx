@@ -80,12 +80,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ) : null}
           </figure>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-            <h3 className="text-3xl font-semibold leading-[1.1] sm:text-4xl">{project.headline}</h3>
+            <h3 className="type-section">{project.headline}</h3>
             <dl>
               {project.points.map(({ who, text }) => (
                 <div key={who} className="border-t border-border-strong py-6">
-                  <dt className="text-xl font-semibold">{who}</dt>
-                  <dd className="mt-1.5 text-lg leading-relaxed text-muted">{text}</dd>
+                  <dt className="type-item">{who}</dt>
+                  <dd className="mt-1 type-body text-muted">{text}</dd>
                 </div>
               ))}
             </dl>

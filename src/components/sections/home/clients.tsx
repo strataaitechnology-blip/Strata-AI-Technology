@@ -4,17 +4,17 @@ import { homeClients } from "@/data/home";
 
 export function Clients() {
   return (
-    <section id="clients" aria-labelledby="clients-heading" className="py-16 sm:py-24">
+    <section id="clients" aria-labelledby="clients-heading" className="py-14 sm:py-20">
       <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
-          <h2 id="clients-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="clients-heading" className="type-section">
             Who we work with
           </h2>
-          <dl className="mt-10">
+          <dl className="mt-8">
             {homeClients.map(({ name, text }) => (
               <div key={name} className="border-t border-border-strong py-5">
-                <dt className="text-xl font-semibold">{name}</dt>
-                <dd className="mt-1.5 max-w-lg text-lg leading-relaxed text-muted">{text}</dd>
+                <dt className="type-item">{name}</dt>
+                <dd className="mt-1 max-w-lg type-body text-muted">{text}</dd>
               </div>
             ))}
           </dl>

@@ -29,7 +29,7 @@ export function Section({
   disableAnimation = false,
 }: SectionProps) {
   const base = cn(
-    "relative py-16 sm:py-20 lg:py-24 transition-colors duration-300",
+    "relative py-14 sm:py-16 lg:py-20 transition-colors duration-300",
     tone === "muted" && "bg-surface",
     tone === "dark" && "force-dark",
     className

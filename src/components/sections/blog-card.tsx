@@ -28,7 +28,7 @@ export function BlogCard({ post, lead = false }: BlogCardProps) {
       </div>
       <div className={cn("mt-5", lead && "md:mt-0")}>
         <p className="text-sm text-muted">{post.category}</p>
-        <h3 className={cn("mt-1.5 font-semibold leading-snug", lead ? "text-2xl sm:text-4xl" : "text-xl")}>
+        <h3 className={cn("mt-1.5", lead ? "type-section" : "type-item")}>
           <Link
             href={`/blogs/${post.slug}`}
             className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -36,7 +36,7 @@ export function BlogCard({ post, lead = false }: BlogCardProps) {
             {post.title}
           </Link>
         </h3>
-        {lead ? <p className="mt-4 text-lg leading-relaxed text-muted">{post.description}</p> : null}
+        {lead ? <p className="mt-3 type-lead text-muted">{post.description}</p> : null}
       </div>
     </article>
   );

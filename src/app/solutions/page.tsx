@@ -47,8 +47,8 @@ export default function SolutionsPage() {
                   className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
                 >
                   <Icon className="h-6 w-6 text-accent" strokeWidth={1.8} />
-                  <h3 className="mt-4 text-xl font-bold text-primary">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
+                  <h3 className="mt-4 type-item text-primary">{item.title}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.summary}</p>
                   <p className="mt-4 text-sm text-muted">
                     <span className="font-semibold text-primary">Problem: </span>
                     {item.problem}

@@ -49,7 +49,7 @@ export function Areas({ member, className }: { member: TeamMember; className?: s
   return (
     <ul className={cn("text-foreground", className)}>
       {member.areas.map((area) => (
-        <li key={area} className="border-t border-border-strong py-3 last:border-b">
+        <li key={area} className="border-t border-border-strong py-2.5 text-[0.95rem] last:border-b">
           {area}
         </li>
       ))}

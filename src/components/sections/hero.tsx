@@ -3,9 +3,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { homePhoto } from "@/data/home";
 
 const titleClass =
-  "text-[clamp(2.6rem,4.7vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.04em]";
+  "text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.032em]";
 const textClass =
-  "mt-5 max-w-[30rem] text-lg leading-relaxed text-foreground/80 sm:mt-6 sm:text-xl sm:leading-relaxed";
+  "type-lead mt-5 max-w-[29rem] text-foreground/80";
 
 export function Hero() {
   return (

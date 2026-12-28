@@ -44,7 +44,7 @@ export default function FaqPage() {
                 <section key={category} aria-labelledby={`${category}-heading`}>
                   <h2
                     id={`${category}-heading`}
-                    className="mb-5 text-xl font-bold text-primary"
+                    className="mb-5 type-sub text-primary"
                   >
                     {category}
                   </h2>

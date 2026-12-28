@@ -42,25 +42,25 @@ export default function TeamPage() {
 
       <Section labelledBy="leadership-heading">
         <Container>
-          <h2 id="leadership-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="leadership-heading" className="type-section">
             Leadership
           </h2>
-          <ul className="mt-10 space-y-14 sm:mt-12 lg:space-y-16">
+          <ul className="mt-8 space-y-12 lg:space-y-14">
             {leaders.map((member) => (
               <li
                 key={member.id}
-                className="grid gap-7 sm:grid-cols-[12rem_1fr] sm:gap-10 lg:grid-cols-[17rem_1fr_17rem] lg:gap-14"
+                className="grid gap-7 sm:grid-cols-[10rem_1fr] sm:gap-9 lg:grid-cols-[13rem_1fr_17rem] lg:gap-12"
               >
                 <Portrait
                   member={member}
-                  className="w-40 self-start sm:w-full"
-                  sizes="(min-width: 1024px) 17rem, 12rem"
+                  className="w-32 self-start sm:w-full"
+                  sizes="(min-width: 1024px) 13rem, 10rem"
                 />
                 <div>
-                  <h3 className="text-3xl font-semibold leading-tight sm:text-4xl">{member.name}</h3>
-                  <p className="mt-2 text-xl font-medium text-accent-text">{member.role}</p>
-                  {member.credential ? <p className="mt-1 text-lg font-medium">{member.credential}</p> : null}
-                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{member.bio}</p>
+                  <h3 className="type-sub">{member.name}</h3>
+                  <p className="mt-1 font-medium text-accent-text">{member.role}</p>
+                  {member.credential ? <p className="mt-0.5 font-medium">{member.credential}</p> : null}
+                  <p className="mt-4 max-w-xl type-body text-muted">{member.bio}</p>
                 </div>
                 <div className="sm:col-start-2 lg:col-start-3">
                   <p className="pb-3 font-semibold">Responsible for</p>
@@ -74,20 +74,20 @@ export default function TeamPage() {
 
       <Section labelledBy="development-heading" className="border-t border-border">
         <Container>
-          <h2 id="development-heading" className="text-3xl font-semibold sm:text-5xl">
+          <h2 id="development-heading" className="type-section">
             Development
           </h2>
           <ul className="mt-10 grid gap-x-10 gap-y-14 sm:mt-12 lg:grid-cols-3">
             {developers.map((member) => (
               <li key={member.id} className="flex flex-col">
                 <div className="flex items-end gap-5">
-                  <Portrait member={member} className="w-28" sizes="7rem" />
+                  <Portrait member={member} className="w-24" sizes="6rem" />
                   <div>
-                    <h3 className="text-2xl font-semibold leading-tight">{member.name}</h3>
-                    <p className="mt-1.5 font-medium text-accent-text">{member.role}</p>
+                    <h3 className="type-item">{member.name}</h3>
+                    <p className="mt-0.5 text-[0.95rem] font-medium text-accent-text">{member.role}</p>
                   </div>
                 </div>
-                <p className="mb-7 mt-6 text-lg leading-relaxed text-muted">{member.bio}</p>
+                <p className="mb-6 mt-5 type-body text-muted">{member.bio}</p>
                 <Areas member={member} className="mt-auto" />
               </li>
             ))}
@@ -100,14 +100,14 @@ export default function TeamPage() {
         className="bg-[url(/images/art/daylight-lilac.webp)] bg-cover bg-[position:60%_20%]"
       >
         <Container>
-          <h2 id="promises-heading" className="max-w-2xl text-3xl font-semibold sm:text-5xl">
+          <h2 id="promises-heading" className="max-w-2xl type-section">
             What you can count on
           </h2>
           <dl className="mt-10 grid gap-x-10 gap-y-9 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map(({ title, text }) => (
               <div key={title} className="border-t border-[#14171c]/25 pt-5">
-                <dt className="text-xl font-semibold leading-snug">{title}</dt>
-                <dd className="mt-2 leading-relaxed text-[#3b4250]">{text}</dd>
+                <dt className="type-item">{title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-[#3b4250]">{text}</dd>
               </div>
             ))}
           </dl>

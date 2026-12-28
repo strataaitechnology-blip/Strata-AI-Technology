@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {more.length > 0 ? (
         <Section labelledBy="more-articles-heading" className="bg-surface-strong">
           <Container>
-            <h2 id="more-articles-heading" className="text-3xl font-semibold sm:text-4xl">
+            <h2 id="more-articles-heading" className="type-section">
               More articles
             </h2>
             <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

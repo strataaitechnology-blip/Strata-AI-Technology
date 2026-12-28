@@ -29,13 +29,10 @@ export function ProjectCard({ project, layout = "stacked" }: ProjectCardProps) {
           className="aspect-[7/5] w-full object-cover"
         />
       </div>
-      <div className={cn(small ? "mt-5" : "mt-6", wide && "md:mt-0 md:pl-4")}>
-        <p className={cn("text-muted", small && "text-sm")}>{project.industry}</p>
+      <div className={cn(small ? "mt-4" : "mt-5", wide && "md:mt-0 md:pl-4")}>
+        <p className="text-sm text-muted">{project.industry}</p>
         <h3
-          className={cn(
-            "mt-1 font-semibold leading-snug",
-            small ? "text-xl" : "text-2xl sm:text-3xl",
-          )}
+          className={cn("mt-1", small ? "type-item" : "type-sub")}
         >
           <Link
             href={`/portfolio/${project.slug}`}
@@ -45,7 +42,7 @@ export function ProjectCard({ project, layout = "stacked" }: ProjectCardProps) {
           </Link>
         </h3>
         {small ? null : (
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-2 max-w-xl type-body text-muted">{project.description}</p>
         )}
       </div>
     </article>
