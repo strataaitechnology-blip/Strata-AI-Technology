@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         ]}
       />
       <Section labelledBy="project-detail-heading">
-        <Container>
+        <Container className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <h2 id="project-detail-heading" className="sr-only">
             Project details
           </h2>
@@ -64,12 +64,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               alt={project.image.alt}
               width={project.image.width}
               height={project.image.height}
-              className="aspect-[7/5] w-full rounded-xl object-cover sm:aspect-[16/10]"
-              sizes="(min-width: 1280px) 74rem, 100vw"
+              className="aspect-[7/5] w-full rounded-lg object-cover"
+              sizes="(min-width: 1024px) 40rem, 100vw"
               preload
             />
             {project.isConcept ? (
-              <figcaption className="mt-4 text-base text-muted">
+              <figcaption className="mt-3 text-sm leading-relaxed text-muted">
                 This is a concept design with sample content. We made it to show what we can build, and it
                 wasn&rsquo;t made for a client.
               </figcaption>
@@ -79,22 +79,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </figcaption>
             ) : null}
           </figure>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div>
             <h3 className="type-section">{project.headline}</h3>
-            <dl>
+            <dl className="mt-5">
               {project.points.map(({ who, text }) => (
-                <div key={who} className="border-t border-border-strong py-6">
+                <div key={who} className="border-t border-border-strong py-4">
                   <dt className="type-item">{who}</dt>
                   <dd className="mt-1 type-body text-muted">{text}</dd>
                 </div>
               ))}
             </dl>
+            {project.projectUrl ? (
+              <ButtonLink href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5">
+                Visit {project.name}
+              </ButtonLink>
+            ) : null}
           </div>
-          {project.projectUrl ? (
-            <ButtonLink href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-8">
-              Visit {project.name}
-            </ButtonLink>
-          ) : null}
         </Container>
       </Section>
       <CtaBand />

@@ -1,70 +1,44 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { homeServices } from "@/data/home";
 
+/** All five services in one row on a computer, two across on a tablet, a list on a phone. */
 export function ServicesRow() {
-  const row = useRef<HTMLUListElement>(null);
-  const move = (direction: number) => {
-    const card = row.current?.firstElementChild;
-    if (!row.current || !card) return;
-    row.current.scrollBy({ left: direction * (card.clientWidth + 20), behavior: "smooth" });
-  };
-
   return (
-    <section id="services" aria-labelledby="services-heading" className="overflow-hidden bg-surface-strong py-14 sm:py-20">
+    <section id="services" aria-labelledby="services-heading" className="bg-surface-strong py-10 sm:py-12 xl:py-14">
       <Container>
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <h2 id="services-heading" className="type-section">
             Our services
           </h2>
-          <div className="hidden gap-2 sm:flex">
-            {[
-              { step: -1, label: "Previous services", Icon: ChevronLeft },
-              { step: 1, label: "More services", Icon: ChevronRight },
-            ].map(({ step, label, Icon }) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                onClick={() => move(step)}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-white"
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
+          <Link href="/services" className="type-body font-semibold text-accent-text underline-offset-4 hover:underline">
+            See all services
+          </Link>
         </div>
-        <ul
-          ref={row}
-          className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mr-[max(3rem,calc((100vw-80rem)/2+3rem))] lg:ml-0 lg:scroll-px-0 lg:pl-0 lg:pr-12"
-        >
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
           {homeServices.map((service) => (
-            <li key={service.title} className="w-[82vw] max-w-[23rem] shrink-0 snap-start">
+            <li key={service.title}>
               <Link
                 href={service.href}
-                className="group flex h-full flex-col overflow-hidden rounded-xl bg-white"
+                className="group flex h-full items-stretch overflow-hidden rounded-lg bg-white transition-shadow hover:shadow-[0_10px_30px_-12px_rgb(20_23_28/0.18)] lg:flex-col"
               >
-                <div className="flex-1 p-7">
-                  <h3 className="type-sub">{service.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted">{service.text}</p>
-                  <span className="mt-5 inline-block font-semibold text-accent-text underline-offset-4 group-hover:underline">
-                    Learn more
-                  </span>
-                </div>
-                <div style={{ background: `linear-gradient(#fff, ${service.tint} 75%)` }}>
+                <div
+                  className="flex w-28 shrink-0 items-center lg:order-2 lg:block lg:w-full"
+                  style={{ background: `linear-gradient(#fff, ${service.tint} 75%)` }}
+                >
                   <Image
                     src={service.image}
                     alt=""
                     width={1100}
                     height={700}
-                    sizes="(min-width: 640px) 23rem, 82vw"
+                    sizes="(min-width: 1024px) 20vw, 14rem"
                     className="film-on-page aspect-[11/7] w-full object-cover"
                   />
+                </div>
+                <div className="flex-1 p-4 lg:pb-3">
+                  <h3 className="type-item underline-offset-4 group-hover:underline">{service.title}</h3>
+                  <p className="mt-1 text-sm leading-normal text-muted">{service.text}</p>
                 </div>
               </Link>
             </li>

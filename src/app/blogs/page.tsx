@@ -55,7 +55,7 @@ export default async function BlogsPage() {
           ) : (
             <>
               <BlogCard post={posts[0]} lead />
-              <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-9 grid gap-x-6 gap-y-8 border-t border-border pt-9 sm:grid-cols-2 lg:grid-cols-3">
                 {posts.slice(1).map((post) => (
                   <li key={post.slug}>
                     <BlogCard post={post} />

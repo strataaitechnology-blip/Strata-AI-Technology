@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 
@@ -5,17 +6,19 @@ interface PageHeroProps {
   title: string;
   description: string;
   breadcrumbs?: Array<{ label: string; href?: string }>;
+  /** A picture beside the title on larger screens. */
+  aside?: ReactNode;
 }
 
 /** Compact hero for inner pages with clean enterprise styling. */
-export function PageHero({ title, description, breadcrumbs = [] }: PageHeroProps) {
+export function PageHero({ title, description, breadcrumbs = [], aside }: PageHeroProps) {
   return (
     <section
       aria-labelledby="page-heading"
       className="bg-surface-strong"
     >
-      <Container className="pb-12 pt-10 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
-        <nav aria-label="Breadcrumb" className="mb-6">
+      <Container className="pb-9 pt-8 sm:pb-10 sm:pt-9 xl:pb-12 xl:pt-11">
+        <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
             <li>
               <Link
@@ -51,15 +54,15 @@ export function PageHero({ title, description, breadcrumbs = [] }: PageHeroProps
             ))}
           </ol>
         </nav>
-        <h1
-          id="page-heading"
-          className="max-w-4xl type-page text-primary"
-        >
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl type-lead text-muted">
-          {description}
-        </p>
+        <div className={aside ? "grid items-center gap-6 md:grid-cols-[1fr_19rem] md:gap-12" : undefined}>
+          <div>
+            <h1 id="page-heading" className="max-w-4xl type-page text-primary">
+              {title}
+            </h1>
+            <p className="mt-3 max-w-2xl type-lead text-muted">{description}</p>
+          </div>
+          {aside}
+        </div>
       </Container>
     </section>
   );

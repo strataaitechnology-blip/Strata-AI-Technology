@@ -5,35 +5,32 @@ import type { Project } from "@/types";
 
 interface ProjectCardProps {
   project: Project;
-  /** "wide" puts the text beside the picture on larger screens. */
-  layout?: "stacked" | "wide" | "small";
+  /** "row" puts the text beside the picture. "small" leaves the description out. */
+  layout?: "stacked" | "row" | "small";
 }
 
 export function ProjectCard({ project, layout = "stacked" }: ProjectCardProps) {
-  const small = layout === "small";
-  const wide = layout === "wide";
+  const row = layout === "row";
 
   return (
-    <article className={cn("group relative", wide && "md:grid md:grid-cols-2 md:items-center md:gap-8")}>
-      <div className="overflow-hidden rounded-xl bg-surface-strong">
+    <article className={cn("group relative", row && "sm:grid sm:grid-cols-[2fr_3fr] sm:items-center sm:gap-5")}>
+      <div className="overflow-hidden rounded-lg bg-surface-strong">
         <Image
           src={project.image.src}
           alt={project.image.alt}
           width={project.image.width}
           height={project.image.height}
           sizes={
-            small
-              ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              : "(min-width: 768px) 50vw, 100vw"
+            layout === "stacked"
+              ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           }
           className="aspect-[7/5] w-full object-cover"
         />
       </div>
-      <div className={cn(small ? "mt-4" : "mt-5", wide && "md:mt-0 md:pl-4")}>
+      <div className={cn("mt-3", row && "sm:mt-0")}>
         <p className="text-sm text-muted">{project.industry}</p>
-        <h3
-          className={cn("mt-1", small ? "type-item" : "type-sub")}
-        >
+        <h3 className={cn("mt-0.5", layout === "stacked" ? "type-sub" : "type-item")}>
           <Link
             href={`/portfolio/${project.slug}`}
             className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -41,9 +38,7 @@ export function ProjectCard({ project, layout = "stacked" }: ProjectCardProps) {
             {project.name}
           </Link>
         </h3>
-        {small ? null : (
-          <p className="mt-2 max-w-xl type-body text-muted">{project.description}</p>
-        )}
+        {layout === "small" ? null : <p className="mt-1.5 type-body text-muted">{project.description}</p>}
       </div>
     </article>
   );

@@ -48,12 +48,12 @@ export default function ServicesIndexPage() {
           <h2 id="service-list-heading" className="sr-only">
             Service list
           </h2>
-          <ul className="grid gap-6 lg:grid-cols-2">
+          <ul className="grid gap-5 lg:grid-cols-2">
             {servicePages.map((page) => (
               <li key={page.slug}>
-                <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
+                <article className="flex h-full flex-col rounded-lg border border-border bg-card p-5 shadow-xs sm:p-8">
                   <h3 className="type-sub text-primary">{page.title}</h3>
-                  <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                     {page.heroDescription}
                   </p>
                   <div className="mt-6">

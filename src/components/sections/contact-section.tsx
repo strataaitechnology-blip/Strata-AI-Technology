@@ -8,17 +8,17 @@ export function ContactSection() {
   const { email, phone, address, city } = siteConfig.contact;
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-surface-strong py-14 sm:py-20">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <section id="contact" aria-labelledby="contact-heading" className="bg-surface-strong py-10 sm:py-12 xl:py-14">
+      <Container className="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
         <div>
           <h2 id="contact-heading" className="type-section">
             Tell us what you need
           </h2>
-          <p className="mt-4 max-w-md type-lead text-muted">
+          <p className="mt-3 max-w-md type-lead text-muted">
             A few lines is enough. Someone from our team will reply within 24 hours with honest advice
             and a next step.
           </p>
-          <address className="mt-7 space-y-1.5 not-italic">
+          <address className="mt-5 space-y-1 type-body not-italic">
             {email ? (
               <a
                 href={`mailto:${email}`}
@@ -34,12 +34,12 @@ export function ContactSection() {
             ) : null}
             <p>{address ?? city}</p>
           </address>
-          <SocialLinks className="mt-8" />
+          <SocialLinks className="mt-5" />
         </div>
-        <div className="bg-background p-6 sm:p-10">
+        <div className="rounded-lg bg-background p-5 sm:p-7">
           {/* The form reads ?service= from the address, which only the browser knows. Without this
               boundary the whole page would wait for it and be sent as "Loading…". */}
-          <Suspense fallback={<div aria-hidden="true" className="min-h-[56.5rem] sm:min-h-[41rem]" />}>
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[50.5rem] sm:min-h-[36.2rem]" />}>
             <ContactForm />
           </Suspense>
         </div>

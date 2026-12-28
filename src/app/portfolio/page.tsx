@@ -37,18 +37,15 @@ export default function PortfolioPage() {
           <h2 id="built-heading" className="type-section">
             What we&rsquo;ve built
           </h2>
-          <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {builtProjects.map((project, index) => {
-              const alone = builtProjects.length % 2 === 1 && index === builtProjects.length - 1;
-              return (
-                <li key={project.slug} className={alone ? "md:col-span-2" : undefined}>
-                  <ProjectCard project={project} layout={alone ? "wide" : "stacked"} />
-                </li>
-              );
-            })}
+          <ul className="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {builtProjects.map((project) => (
+              <li key={project.slug}>
+                <ProjectCard project={project} />
+              </li>
+            ))}
           </ul>
           {builtProjects.some((project) => project.imageIsIllustration) ? (
-            <p className="mt-10 text-sm text-muted">App pictures are illustrations of how each app works.</p>
+            <p className="mt-6 text-sm text-muted">App pictures are illustrations of how each app works.</p>
           ) : null}
         </Container>
       </Section>
@@ -59,14 +56,14 @@ export default function PortfolioPage() {
             <h2 id="concepts-heading" className="type-section">
               Concept designs
             </h2>
-            <p className="mt-3 max-w-2xl type-lead text-muted">
+            <p className="mt-2 max-w-2xl type-body text-muted">
               We designed these to show what we could build for a business like yours. They use sample
               content and weren&rsquo;t made for a client.
             </p>
-            <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
+            <ul className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
               {conceptProjects.map((project) => (
                 <li key={project.slug}>
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} layout="row" />
                 </li>
               ))}
             </ul>

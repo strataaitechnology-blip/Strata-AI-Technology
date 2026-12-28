@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { homePhoto } from "@/data/home";
 
 const titleClass =
-  "text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.032em]";
+  "text-[clamp(2.125rem,3.6vw,3.375rem)] font-semibold leading-[1.08] tracking-[-0.032em]";
 const textClass =
   "type-lead mt-5 max-w-[29rem] text-foreground/80";
 

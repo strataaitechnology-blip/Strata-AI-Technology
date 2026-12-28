@@ -10,13 +10,13 @@ export function CtaBand({
   contactHref?: string;
 }) {
   return (
-    <section aria-labelledby="cta-heading" className="bg-surface-strong py-14 sm:py-20">
-      <Container className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+    <section aria-labelledby="cta-heading" className="bg-surface-strong py-10 sm:py-12 xl:py-14">
+      <Container className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         <div className="max-w-2xl">
           <h2 id="cta-heading" className="type-section">
             Ready to make your business run smoother?
           </h2>
-          <p className="mt-4 type-lead text-muted">
+          <p className="mt-2 type-lead text-muted">
             Tell us your idea or the problem that slows you down. We will help you choose the simplest
             way to build it.
           </p>

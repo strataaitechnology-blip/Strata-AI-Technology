@@ -86,7 +86,7 @@ function LegalBlocks({
 /** Renders a long-form legal page with a table of contents. */
 export function LegalDocument({ sections }: LegalDocumentProps) {
   return (
-    <section aria-label="Document" className="py-14 sm:py-20">
+    <section aria-label="Document" className="py-10 sm:py-12 xl:py-14">
       <Container className="grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-28">

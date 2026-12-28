@@ -58,7 +58,7 @@ export default function AboutPage() {
             width={1200}
             height={1200}
             sizes="(min-width: 1024px) 32rem, 100vw"
-            className="w-full max-w-lg rounded-xl"
+            className="mx-auto w-full max-w-sm rounded-lg"
           />
         </Container>
       </Section>
@@ -66,19 +66,19 @@ export default function AboutPage() {
       <Section labelledBy="mission-vision-heading" tone="muted">
         <Container>
           <h2 id="mission-vision-heading" className="sr-only">
-            Mission and vision
+            Vision and aim
           </h2>
-          <ul className="grid gap-6 sm:grid-cols-2">
+          <ul className="grid gap-5 sm:grid-cols-2">
             {[
-              { ...about.mission, icon: Target },
               { ...about.vision, icon: Eye },
+              { ...about.mission, icon: Target },
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <li key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+                <li key={item.title} className="rounded-lg border border-border bg-card p-5 shadow-xs">
                   <Icon className="h-6 w-6 text-accent" strokeWidth={1.8} />
                   <h3 className="mt-4 type-item text-primary">{item.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
                 </li>
               );
             })}
@@ -94,12 +94,12 @@ export default function AboutPage() {
           >
             How we approach real-world problems
           </h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step) => (
-              <li key={step.id} className="rounded-2xl border border-border bg-card p-5">
+              <li key={step.id} className="rounded-lg border border-border bg-card p-5">
                 <p className="text-sm font-semibold text-accent-text">{step.step}</p>
                 <h3 className="mt-2 type-item text-primary">{step.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{step.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -114,12 +114,12 @@ export default function AboutPage() {
           >
             Technical expertise
           </h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {technologyGroups.map((group) => (
-              <li key={group.id} className="rounded-2xl border border-border bg-card p-6">
+              <li key={group.id} className="rounded-lg border border-border bg-card p-5">
                 <h3 className="type-item text-primary">{group.title}</h3>
-                <p className="mt-2 text-[0.95rem] text-muted">{group.description}</p>
-                <ul className="mt-4 space-y-1.5 text-[0.95rem] text-muted">
+                <p className="mt-2 text-sm text-muted">{group.description}</p>
+                <ul className="mt-4 space-y-1.5 text-sm text-muted">
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -138,11 +138,11 @@ export default function AboutPage() {
           >
             Research and development principles
           </h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {principles.map((principle) => (
-              <li key={principle.id} className="rounded-2xl border border-border bg-card p-6">
+              <li key={principle.id} className="rounded-lg border border-border bg-card p-5">
                 <h3 className="type-item text-primary">{principle.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{principle.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{principle.description}</p>
               </li>
             ))}
           </ul>

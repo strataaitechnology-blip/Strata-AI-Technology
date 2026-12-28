@@ -2,18 +2,18 @@ import type { ArticleBlock } from "@/types";
 
 export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
-    <div className="mt-10 text-[1.0625rem] leading-[1.75] text-foreground">
+    <div className="mt-5 text-base leading-[1.7] text-foreground">
       {blocks.map((block, index) => {
         if ("heading" in block) {
           return (
-            <h2 key={index} className="type-sub mb-3 mt-10">
+            <h2 key={index} className="type-sub mb-2 mt-8">
               {block.heading}
             </h2>
           );
         }
         if ("list" in block) {
           return (
-            <ul key={index} className="mb-5 list-disc space-y-2 pl-6 marker:text-accent">
+            <ul key={index} className="mb-4 list-disc space-y-2 pl-6 marker:text-accent">
               {block.list.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -22,7 +22,7 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
         }
         if ("sources" in block) {
           return (
-            <div key={index} className="mt-12 border-t border-border-strong pt-6 text-base">
+            <div key={index} className="mt-9 border-t border-border-strong pt-5 text-[0.9375rem]">
               <h2 className="font-semibold">Sources</h2>
               <ul className="mt-2 space-y-1">
                 {block.sources.map(({ label, href }) => (
@@ -42,7 +42,7 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           );
         }
         return (
-          <p key={index} className="mb-5">
+          <p key={index} className="mb-4">
             {block.text}
           </p>
         );

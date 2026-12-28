@@ -58,6 +58,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         title={post.title}
         description={post.description}
         breadcrumbs={[{ label: "Blogs", href: "/blogs" }, { label: post.title }]}
+        aside={
+          <div className="relative aspect-[3/2] overflow-hidden rounded-lg">
+            <Image
+              src={post.coverUrl}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 19rem, 100vw"
+              className="object-cover"
+              preload
+            />
+          </div>
+        }
       />
 
       <Section labelledBy="blog-article-heading">
@@ -72,16 +84,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h2 id="blog-article-heading" className="sr-only">
             {post.title}
           </h2>
-          <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-xl bg-surface">
-            <Image
-              src={post.coverUrl}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="object-cover"
-              preload
-            />
-          </div>
           {post.body ? <ArticleBody blocks={post.body} /> : null}
           {post.pdfUrl ? (
             <>
@@ -123,7 +125,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <h2 id="more-articles-heading" className="type-section">
               More articles
             </h2>
-            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((item) => (
                 <li key={item.slug}>
                   <BlogCard post={item} />

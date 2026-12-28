@@ -70,6 +70,7 @@ export const projects: Project[] = [
     ],
     service: "Web Development",
     serviceId: "web-development",
+    featured: true,
     image: {
       src: "/images/projects/strata-website-screens.jpg",
       alt: "The STRATA AI Technologies homepage on a tablet and a phone",

@@ -73,14 +73,14 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           >
             {page.benefitsHeading}
           </h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {page.benefits.map((benefit) => (
               <li
                 key={benefit.title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-xs"
+                className="rounded-lg border border-border bg-card p-5 shadow-xs"
               >
                 <h3 className="type-item text-primary">{benefit.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {benefit.description}
                 </p>
               </li>
@@ -97,14 +97,14 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           >
             {page.useCasesHeading}
           </h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {page.useCases.map((useCase) => (
               <li
                 key={useCase.title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-xs"
+                className="rounded-lg border border-border bg-card p-5 shadow-xs"
               >
                 <h3 className="type-item text-primary">{useCase.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {useCase.description}
                 </p>
               </li>
@@ -121,7 +121,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           >
             {page.deliverablesHeading}
           </h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {page.deliverables.map((item) => (
               <li
                 key={item.name}
@@ -134,7 +134,7 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
                 />
                 <div>
                   <h3 className="text-sm font-semibold text-primary">{item.name}</h3>
-                  <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
                     {item.description}
                   </p>
                 </div>
@@ -152,12 +152,12 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
           >
             Our development approach
           </h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step) => (
-              <li key={step.id} className="rounded-2xl border border-border bg-card p-5">
+              <li key={step.id} className="rounded-lg border border-border bg-card p-5">
                 <p className="text-sm font-semibold text-accent-text">{step.step}</p>
                 <h3 className="mt-2 text-base font-semibold text-primary">{step.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{step.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -173,17 +173,17 @@ export function ServiceLanding({ page }: { page: ServicePage }) {
             >
               Related services
             </h2>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={servicePagePath(item.slug)}
-                    className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-200 hover:border-accent/40 hover:shadow-panel"
+                    className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 shadow-xs transition-all duration-200 hover:border-accent/40 hover:shadow-panel"
                   >
                     <h3 className="type-item text-primary group-hover:text-accent-text">
                       {item.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                       {item.heroDescription}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-accent-text">

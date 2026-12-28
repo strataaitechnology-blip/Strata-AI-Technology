@@ -10,14 +10,14 @@ export function Closing() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/80 to-transparent"
       />
-      <Container className="py-20 sm:py-24">
+      <Container className="py-12 sm:py-14">
         <h2 id="closing-heading" className="max-w-md type-page">
           Have something in mind?
         </h2>
-        <p className="mt-4 max-w-md type-lead text-muted">
+        <p className="mt-3 max-w-md type-lead text-muted">
           Tell us about it. You&rsquo;ll hear back within 24 hours, with honest advice and a next step.
         </p>
-        <ButtonLink href="/#contact" size="lg" className="mt-9">
+        <ButtonLink href="/#contact" size="lg" className="mt-6">
           Start your project
         </ButtonLink>
       </Container>

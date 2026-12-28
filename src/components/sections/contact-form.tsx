@@ -26,7 +26,7 @@ function formatBytes(bytes: number): string {
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputBase =
-  "w-full rounded-xl border border-border bg-background px-4 text-[0.95rem] text-foreground transition-all duration-200 placeholder:text-subtle hover:border-accent/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:outline-none";
+  "w-full rounded-lg border border-border bg-background px-4 text-[0.95rem] text-foreground transition-all duration-200 placeholder:text-subtle hover:border-accent/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:outline-none";
 
 /* ── Custom blue-highlighted service select ─────────────────── */
 interface ServiceSelectProps {
@@ -188,7 +188,7 @@ function ServiceSelect({ value, onChange, hasError, id, ...aria }: ServiceSelect
           aria-label="Select a service"
           onKeyDown={onListKeyDown}
           tabIndex={-1}
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-64 overflow-y-auto rounded-xl border border-border bg-background py-1.5 shadow-lg"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-64 overflow-y-auto rounded-lg border border-border bg-background py-1.5 shadow-lg"
         >
           {dropdownOptions.map((option, i) => {
             const isSelected = option.value === value;
@@ -434,7 +434,7 @@ export function ContactForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-busy={status === "submitting"} suppressHydrationWarning className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate aria-busy={status === "submitting"} suppressHydrationWarning className="grid gap-4 sm:grid-cols-2">
       {submitted && errorCount > 0 ? (
         <p role="alert" className="flex items-start gap-2 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger sm:col-span-2">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -443,19 +443,19 @@ export function ContactForm() {
       ) : null}
 
       <Field id="contact-fullName" label="Your Name" error={errors.fullName}>
-        <input type="text" autoComplete="name" required aria-required="true" placeholder="Your name" {...fieldProps("fullName")} className={cn(fieldProps("fullName").className, "h-12")} />
+        <input type="text" autoComplete="name" required aria-required="true" placeholder="Your name" {...fieldProps("fullName")} className={cn(fieldProps("fullName").className, "h-11")} />
       </Field>
 
       <Field id="contact-email" label="Email Address" error={errors.email}>
-        <input type="email" autoComplete="email" inputMode="email" required aria-required="true" placeholder="name@company.com" {...fieldProps("email")} className={cn(fieldProps("email").className, "h-12")} />
+        <input type="email" autoComplete="email" inputMode="email" required aria-required="true" placeholder="name@company.com" {...fieldProps("email")} className={cn(fieldProps("email").className, "h-11")} />
       </Field>
 
       <Field id="contact-phone" label="Phone Number" optional error={errors.phone}>
-        <input type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 (555) 000-0000" {...fieldProps("phone")} className={cn(fieldProps("phone").className, "h-12")} />
+        <input type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 (555) 000-0000" {...fieldProps("phone")} className={cn(fieldProps("phone").className, "h-11")} />
       </Field>
 
       <Field id="contact-company" label="Company / Business Name" optional error={errors.company}>
-        <input type="text" autoComplete="organization" placeholder="Your business name" {...fieldProps("company")} className={cn(fieldProps("company").className, "h-12")} />
+        <input type="text" autoComplete="organization" placeholder="Your business name" {...fieldProps("company")} className={cn(fieldProps("company").className, "h-11")} />
       </Field>
 
       <Field id="contact-service" label="Service You Need" error={errors.service} className="sm:col-span-2">
@@ -470,7 +470,7 @@ export function ContactForm() {
       </Field>
 
       <Field id="contact-message" label="How Can We Help?" error={errors.message} className="sm:col-span-2">
-        <textarea rows={6} required aria-required="true" placeholder="Tell us about your project, what you want to achieve, or any questions you have." {...fieldProps("message")} className={cn(fieldProps("message").className, "resize-y py-3 leading-relaxed")} />
+        <textarea rows={4} required aria-required="true" placeholder="Tell us about your project, what you want to achieve, or any questions you have." {...fieldProps("message")} className={cn(fieldProps("message").className, "resize-y py-3 leading-relaxed")} />
       </Field>
 
       {/* ── File Attachment ──────────────────────────────────── */}
@@ -501,7 +501,7 @@ export function ContactForm() {
             onClick={() => fileInputRef.current?.click()}
             disabled={status === "submitting"}
             className={cn(
-              "mt-2 flex w-full cursor-pointer items-center gap-2.5 rounded-xl border border-dashed border-border-strong bg-background px-4 py-3 text-sm text-muted transition-all duration-200",
+              "mt-2 flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-dashed border-border-strong bg-background px-4 py-3 text-sm text-muted transition-all duration-200",
               "hover:border-accent/50 hover:bg-accent/5 hover:text-accent-text",
               "disabled:cursor-not-allowed disabled:opacity-60"
             )}
@@ -514,7 +514,7 @@ export function ContactForm() {
 
         {/* Selected file pill — shown once a file is chosen */}
         {attachedFile && (
-          <div className="mt-2 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-4 py-3">
+          <div className="mt-2 flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/5 px-4 py-3">
             <Paperclip className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-foreground">{attachedFile.name}</p>

@@ -21,7 +21,7 @@ export function Section({ children, id, labelledBy, tone = "default", className 
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        "relative py-14 sm:py-16 lg:py-20",
+        "relative py-10 sm:py-12 xl:py-14",
         tone === "muted" && "bg-surface",
         tone === "dark" && "force-dark",
         className,

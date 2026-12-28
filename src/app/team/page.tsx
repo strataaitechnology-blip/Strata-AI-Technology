@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
-import { Areas, developers, leaders, Portrait } from "@/components/sections/team-list";
+import { Profiles, VisionAndAim } from "@/components/sections/team-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -10,9 +10,9 @@ import { buildMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Our Team",
+  title: "Leadership and Vision",
   description:
-    "Meet the STRATA AI Technologies team: Fazal, Director, Dr Nabeela Kausar, CEO with a PhD in Artificial Intelligence, and our developers Adnan, Munib and Azher.",
+    "Dr. Nabeela Kausar, CEO at Strata AI, holds a PhD in Artificial Intelligence and leads STRATA AI Technologies in Islamabad.",
   path: "/team",
 });
 
@@ -35,63 +35,26 @@ export default function TeamPage() {
         ])}
       />
       <PageHero
-        title="The people behind STRATA"
-        description="We are a small team, so you will know who is working on your project and what each person is responsible for."
+        title="Leadership and vision"
+        description="Who leads Strata AI Technologies, and what we are working towards."
         breadcrumbs={[{ label: "Team" }]}
       />
 
       <Section labelledBy="leadership-heading">
         <Container>
-          <h2 id="leadership-heading" className="type-section">
-            Leadership
+          <h2 id="leadership-heading" className="sr-only">
+            Our leadership
           </h2>
-          <ul className="mt-8 space-y-12 lg:space-y-14">
-            {leaders.map((member) => (
-              <li
-                key={member.id}
-                className="grid gap-7 sm:grid-cols-[10rem_1fr] sm:gap-9 lg:grid-cols-[13rem_1fr_17rem] lg:gap-12"
-              >
-                <Portrait
-                  member={member}
-                  className="w-32 self-start sm:w-full"
-                  sizes="(min-width: 1024px) 13rem, 10rem"
-                />
-                <div>
-                  <h3 className="type-sub">{member.name}</h3>
-                  <p className="mt-1 font-medium text-accent-text">{member.role}</p>
-                  {member.credential ? <p className="mt-0.5 font-medium">{member.credential}</p> : null}
-                  <p className="mt-4 max-w-xl type-body text-muted">{member.bio}</p>
-                </div>
-                <div className="sm:col-start-2 lg:col-start-3">
-                  <p className="pb-3 font-semibold">Responsible for</p>
-                  <Areas member={member} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <Profiles />
         </Container>
       </Section>
 
-      <Section labelledBy="development-heading" className="border-t border-border">
+      <Section labelledBy="vision-heading" className="border-t border-border">
         <Container>
-          <h2 id="development-heading" className="type-section">
-            Development
+          <h2 id="vision-heading" className="sr-only">
+            Our vision and aim
           </h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-14 sm:mt-12 lg:grid-cols-3">
-            {developers.map((member) => (
-              <li key={member.id} className="flex flex-col">
-                <div className="flex items-end gap-5">
-                  <Portrait member={member} className="w-24" sizes="6rem" />
-                  <div>
-                    <h3 className="type-item">{member.name}</h3>
-                    <p className="mt-0.5 text-[0.95rem] font-medium text-accent-text">{member.role}</p>
-                  </div>
-                </div>
-                <p className="mb-6 mt-5 type-body text-muted">{member.bio}</p>
-                <Areas member={member} className="mt-auto" />
-              </li>
-            ))}
-          </ul>
+          <VisionAndAim />
         </Container>
       </Section>
 
@@ -103,15 +66,15 @@ export default function TeamPage() {
           <h2 id="promises-heading" className="max-w-2xl type-section">
             What you can count on
           </h2>
-          <dl className="mt-10 grid gap-x-10 gap-y-9 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map(({ title, text }) => (
-              <div key={title} className="border-t border-[#14171c]/25 pt-5">
+              <div key={title} className="border-t border-[#14171c]/25 pt-4">
                 <dt className="type-item">{title}</dt>
-                <dd className="mt-1.5 leading-relaxed text-[#3b4250]">{text}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-[#3b4250]">{text}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-10 text-[#3b4250]">
+          <p className="mt-6 text-sm text-[#3b4250]">
             Ownership and confidentiality are set out in our{" "}
             <Link href="/terms-and-conditions" className="font-medium text-foreground underline underline-offset-4">
               terms and conditions
