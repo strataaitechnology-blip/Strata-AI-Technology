@@ -13,9 +13,9 @@ interface Slide {
   name: string;
   /**
    * The film: its width divided by its height, its length (the slide stays for one full play),
-   * and how tall it may be on a large screen so that it clears the menu and the arrows.
+   * and how tall and wide it may be on a large screen so that it clears the words, the menu and the arrows.
    */
-  film: { name: string; ratio: number; seconds: number; height: string; inset?: boolean };
+  film: { name: string; ratio: number; seconds: number; height: string; width: string; inset?: boolean };
   /** Wall behind the film: a file name in /public/images/art. */
   wall: string;
   /** Used in place of the video when set. */
@@ -85,11 +85,18 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                 shown={active}
                 // The next film is fetched while this one plays, so it can start at once.
                 preload={active || (auto && index === (current + 1) % slides.length) ? "auto" : "none"}
-                style={{ "--ratio": slide.film.ratio, "--tall": slide.film.height, aspectRatio: slide.film.ratio } as CSSProperties}
+                style={
+                  {
+                    "--ratio": slide.film.ratio,
+                    "--tall": slide.film.height,
+                    "--wide": slide.film.width,
+                    aspectRatio: slide.film.ratio,
+                  } as CSSProperties
+                }
                 className={cn(
                   "film-on-page absolute bottom-[6.25rem] max-sm:inset-x-0 max-sm:mx-auto max-sm:w-[min(100%,calc(var(--ratio)*18rem))]",
                   "sm:bottom-24 sm:h-[19rem]",
-                  "lg:bottom-auto lg:top-[51%] lg:h-auto lg:w-[min(57vw,calc(var(--ratio)*var(--tall)))] lg:-translate-y-1/2",
+                  "lg:bottom-auto lg:top-[51%] lg:h-auto lg:w-[min(var(--wide),calc(var(--ratio)*var(--tall)))] lg:-translate-y-1/2",
                   // A film that fades out on both sides may stand clear of the edge.
                   slide.film.inset
                     ? "sm:right-[4vw] lg:top-[48%] [@media(min-width:1180px)_and_(max-height:700px)]:right-[14vw]"
