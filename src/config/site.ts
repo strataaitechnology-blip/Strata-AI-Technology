@@ -96,6 +96,8 @@ export const siteConfig = {
     email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "info@strataaitechnologies.com",
     phone: readEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE),
     address: readEnv(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
+    /** WhatsApp number, digits only with the country code. Used by the button on every page. */
+    whatsapp: "447808453009",
     /** City-level only. Street address is never invented. */
     city: "Islamabad, Pakistan",
   },

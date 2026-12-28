@@ -64,7 +64,7 @@ function FooterColumn({
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background" suppressHydrationWarning>
-      <Container className="pb-7 pt-10 lg:pt-12">
+      <Container className="pb-20 pt-10 sm:pb-7 lg:pt-12">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
           <div className="max-w-sm">
             <Logo compact={false} />
@@ -81,7 +81,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-2 border-t border-border pt-6 sm:max-2xl:pr-28 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} STRATA AI Technologies. All rights
             reserved.

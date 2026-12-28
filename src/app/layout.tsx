@@ -4,6 +4,7 @@ import { MotionProvider } from "@/components/animations/motion-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { ogImageUrl, productionSiteUrl, siteConfig } from "@/config/site";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </main>
             <Footer />
+            <WhatsAppButton />
           </MotionProvider>
         </ThemeProvider>
 

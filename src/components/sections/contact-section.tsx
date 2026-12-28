@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Container } from "@/components/ui/container";
+import { whatsappHref } from "@/components/ui/whatsapp-button";
 import { ContactForm } from "@/components/sections/contact-form";
 import { siteConfig } from "@/config/site";
 
@@ -32,6 +33,14 @@ export function ContactSection() {
                 {phone}
               </a>
             ) : null}
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-fit font-medium underline decoration-border-strong underline-offset-[6px] hover:decoration-accent"
+            >
+              Message us on WhatsApp
+            </a>
             <p>{address ?? city}</p>
           </address>
           <SocialLinks className="mt-5" />
